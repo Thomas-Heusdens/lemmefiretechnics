@@ -181,5 +181,10 @@
         "description": "Opleidingen voor bedrijven en particulieren: Eerste Interventieploeg (EIP), Dringende Geneeskundige Hulp (DGH) en brandpreventie."
       }
     }
+  },
+  "not_found": {
+    "title": "Pagina niet gevonden",
+    "text": "Deze pagina bestaat niet of werd verplaatst.",
+    "back": "Terug naar de startpagina"
   }
 }

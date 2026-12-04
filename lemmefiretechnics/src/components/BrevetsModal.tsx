@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { X, FileText, Download, Shield, ArrowLeft, Loader2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { useEffect, useMemo, useState } from 'react';
+import { X, FileText, Download, Shield, ArrowLeft } from 'lucide-react';
+import { getAllBrevets } from '../lib/content';
 import { useTranslation } from 'react-i18next'; // Import translation hook
 
 interface Brevet {
@@ -18,8 +18,6 @@ interface BrevetsModalProps {
 }
 
 export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
-  const [loading, setLoading] = useState(true);
-  const [groupedBrevets, setGroupedBrevets] = useState<Record<string, Brevet[]>>({});
   const [selectedPdf, setSelectedPdf] = useState<Brevet | null>(null);
 
   const { t, i18n } = useTranslation();
@@ -41,42 +39,18 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
     }
   }, [isOpen]);
 
-  // Fetch Brevets from Supabase
-  useEffect(() => {
-    if (isOpen && Object.keys(groupedBrevets).length === 0) {
-      const fetchBrevets = async () => {
-        setLoading(true);
-        try {
-          const { data, error } = await supabase
-            .from('brevets')
-            .select('*')
-            // Order by French category initially, we'll group dynamically later
-            .order('category_fr', { ascending: true }) 
-            .order('name_fr', { ascending: true });
-
-          if (error) throw error;
-
-          if (data) {
-            const grouped = data.reduce((acc, brevet) => {
-              // Group by the localized category name
-              const cat = getContent(brevet, 'category') || 'Autres';
-              
-              if (!acc[cat]) acc[cat] = [];
-              acc[cat].push(brevet);
-              return acc;
-            }, {} as Record<string, Brevet[]>);
-            
-            setGroupedBrevets(grouped);
-          }
-        } catch (err) {
-          console.error('Error fetching brevets:', err);
-        } finally {
-          setLoading(false);
-        }
-      };
-      fetchBrevets();
-    }
-  }, [isOpen, currentLang]); // Re-fetch/Re-group when language changes
+  // Brevets grouped by their category in the current language
+  const groupedBrevets = useMemo(
+    () =>
+      getAllBrevets().reduce((acc, brevet) => {
+        const cat = getContent(brevet, 'category') || 'Autres';
+        if (!acc[cat]) acc[cat] = [];
+        acc[cat].push(brevet);
+        return acc;
+      }, {} as Record<string, Brevet[]>),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currentLang]
+  );
 
   const handleClose = () => {
     setSelectedPdf(null);
@@ -124,12 +98,7 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
         {/* Content Area */}
         <div className="flex-1 overflow-hidden relative bg-gray-950">
           
-          {loading ? (
-            <div className="flex flex-col items-center justify-center h-full space-y-4">
-              <Loader2 className="w-8 h-8 text-red-500 animate-spin" />
-              <p className="text-gray-400">{t('common.loading', 'Chargement...')}</p>
-            </div>
-          ) : selectedPdf ? (
+          {selectedPdf ? (
             // PDF VIEW
             <div className="w-full h-full flex flex-col">
               <div className="px-6 py-3 bg-gray-900/50 border-b border-gray-800 flex justify-between items-center text-sm">

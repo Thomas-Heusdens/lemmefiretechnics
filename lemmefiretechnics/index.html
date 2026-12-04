@@ -5,6 +5,30 @@
     <link rel="icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!--
+      Language redirect, before anything paints. French is at /, Dutch at /nl/.
+      - A language picked in the switcher (localStorage "lft_lang", see src/lib/locale.ts) always wins.
+      - Otherwise a Dutch browser landing on a French URL goes to the Dutch page.
+      Crawlers have no stored choice and no Dutch browser language, so they are never redirected
+      and can index both versions.
+    -->
+    <script>
+      (function () {
+        try {
+          var p = location.pathname;
+          var isNl = p === '/nl' || p.indexOf('/nl/') === 0;
+          var pref = localStorage.getItem('lft_lang');
+          if (!pref) {
+            var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            if (/^nl/i.test(n) && !isNl) pref = 'nl';
+          }
+          var rest = location.search + location.hash;
+          if (pref === 'nl' && !isNl) location.replace('/nl' + (p === '/' ? '' : p) + rest);
+          else if (pref === 'fr' && isNl) location.replace((p.slice(3) || '/') + rest);
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-T03Z8QFS50"></script>
     <script>
@@ -16,31 +40,127 @@
     </script>
     <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/183df0ea8c622ab122e68c40/script.js"></script>
     
+    <meta name="theme-color" content="#dc2626" />
+
+    <!--
+      Fallback tags for crawlers and link previews that don't run JavaScript.
+      data-rh="true" lets react-helmet-async (src/components/SEO.tsx) replace them
+      per page instead of adding duplicates next to them.
+    -->
     <title>Lemme Fire Technics</title>
-    <meta name="description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils. Découvrez nos cours certifiés en Belgique." />
-    
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.lemmefiretechnics.be/" />
-    <meta property="og:title" content="Lemme Fire Technics - Formation Incendie & Secours" />
-    <meta property="og:description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils. Découvrez nos cours certifiés en Belgique." />
-    <meta property="og:image" content="https://www.lemmefiretechnics.be/feu/hero.webp" />
+    <meta data-rh="true" name="description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils. Découvrez nos cours certifiés en Belgique." />
 
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.lemmefiretechnics.be/" />
-    <meta property="twitter:title" content="Lemme Fire Technics" />
-    <meta property="twitter:description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils." />
-    <meta property="twitter:image" content="https://www.lemmefiretechnics.be/feu/hero.webp" />
+    <meta data-rh="true" property="og:type" content="website" />
+    <meta data-rh="true" property="og:site_name" content="Lemme Fire Technics" />
+    <meta data-rh="true" property="og:url" content="https://www.lemmefiretechnics.be/" />
+    <meta data-rh="true" property="og:title" content="Lemme Fire Technics - Formation Incendie & Secours" />
+    <meta data-rh="true" property="og:description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils. Découvrez nos cours certifiés en Belgique." />
+    <meta data-rh="true" property="og:image" content="https://www.lemmefiretechnics.be/og-default.jpg" />
+    <meta data-rh="true" property="og:locale" content="fr_BE" />
 
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:title" content="Lemme Fire Technics - Formation Incendie & Secours" />
+    <meta data-rh="true" name="twitter:description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils." />
+    <meta data-rh="true" name="twitter:image" content="https://www.lemmefiretechnics.be/og-default.jpg" />
+
+    <!-- The one and only organisation schema: SEO.tsx deliberately doesn't output any. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "LEMME FIRE TECHNICS",
-      "url": "https://www.lemmefiretechnics.be",
-      "logo": "https://www.lemmefiretechnics.be/logo.png", 
-      "sameAs": [
-        "https://www.instagram.com/lemmefiretechnics/",
-        "https://www.youtube.com/@Lemmefiretechnics"
+      "@graph": [
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://www.lemmefiretechnics.be/#org",
+          "name": "Lemme Fire Technics",
+          "legalName": "Lemme Fire Technics BV",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "KBO/BCE",
+            "value": "0803.889.973"
+          },
+          "url": "https://www.lemmefiretechnics.be/",
+          "logo": "https://www.lemmefiretechnics.be/logo.png",
+          "image": "https://www.lemmefiretechnics.be/og-default.jpg",
+          "description": "Formations en sécurité incendie, secours technique et premiers secours pour pompiers professionnels, entreprises et particuliers, partout en Belgique et à l'étranger. Formations données en français, néerlandais et anglais.",
+          "email": "david.leemans@fire.brussels",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "BE"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Belgique"
+          },
+          "knowsLanguage": [
+            "fr",
+            "nl",
+            "en"
+          ],
+          "knowsAbout": [
+            "Sécurité incendie",
+            "CFBT",
+            "Secours routier",
+            "Désincarcération",
+            "Sauvetage-déblaiement",
+            "Équipier de Première Intervention",
+            "Premiers secours"
+          ],
+          "founder": {
+            "@id": "https://www.lemmefiretechnics.be/#david"
+          },
+          "hasMap": "https://maps.google.com/?cid=17346167682129348058",
+          "sameAs": [
+            "https://maps.google.com/?cid=17346167682129348058",
+            "https://www.instagram.com/lemmefiretechnics/",
+            "https://www.youtube.com/@Lemmefiretechnics"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.lemmefiretechnics.be/#david",
+          "name": "David Leemans",
+          "jobTitle": "Sergent sapeur-pompier et formateur en sécurité incendie",
+          "worksFor": {
+            "@id": "https://www.lemmefiretechnics.be/#org"
+          },
+          "knowsLanguage": [
+            "fr",
+            "nl",
+            "en"
+          ],
+          "hasCredential": [
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Brevet Adjudant (OFF1)",
+              "credentialCategory": "Brevet de grade pompier",
+              "url": "https://www.lemmefiretechnics.be/brevet/brevet_pompier/adj.pdf"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "CFBT Niveau 2",
+              "credentialCategory": "Spécialisation",
+              "url": "https://www.lemmefiretechnics.be/brevet/brevet_specialisation/cfbt/lvl2.pdf"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Secours Routier Niveau 2",
+              "credentialCategory": "Spécialisation",
+              "url": "https://www.lemmefiretechnics.be/brevet/brevet_specialisation/sr/st2.pdf"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "ILS (Immediate Life Support)",
+              "credentialCategory": "Spécialisation",
+              "url": "https://www.lemmefiretechnics.be/brevet/brevet_specialisation/ams/ILS.pdf"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Formation Pédagogique (FOROP)",
+              "credentialCategory": "Pédagogie",
+              "url": "https://www.lemmefiretechnics.be/brevet/brevet_pedagogique/forop.pdf"
+            }
+          ]
+        }
       ]
     }
     </script>

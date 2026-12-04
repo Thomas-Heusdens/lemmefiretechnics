@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
-import { X, Loader2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { useState, useEffect, useMemo } from 'react';
+import { X } from 'lucide-react';
+import { getGalleryRows } from '../lib/content';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 
@@ -18,10 +18,21 @@ type Category = {
 };
 
 // Standard Fisher-Yates shuffle algorithm for truly random mixing
-const shuffleArray = <T,>(array: T[]): T[] => {
+// Seeded (mulberry32) so the prerendered page and the hydrated page shuffle identically.
+// Change the seed for a different (but stable) mixed order of the photos.
+const GALLERY_SEED = 20261204;
+const shuffleArray = <T,>(array: T[], seed: number): T[] => {
+  let a = seed >>> 0;
+  const random = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
   return shuffled;
@@ -101,11 +112,9 @@ export default function Gallery() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language.split('-')[0];
 
-  const [images, setImages] = useState<GalleryImage[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
+  const rows = getGalleryRows();
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [filter, setFilter] = useState<string>('all');
-  const [loading, setLoading] = useState(true);
 
   const getContent = (obj: any, field: string) => {
     if (!obj) return '';
@@ -120,98 +129,57 @@ export default function Gallery() {
     }
   }, [selectedImage]);
 
-  useEffect(() => {
-    const fetchGalleryData = async () => {
-      try {
-        setLoading(true);
+  // Built from the raw rows at render time, so switching language needs no refetch.
+  const { images, categories } = useMemo(() => {
+    const formations: any[] = rows?.formations ?? [];
+    const levels: any[] = rows?.levels ?? [];
+    const extras: any[] = rows?.extras ?? [];
+    const dynamicImages: GalleryImage[] = [];
 
-        const { data: formations } = await supabase
-          .from('formations')
-          .select('id, image_url, name_fr, name_nl, image_desc_fr, image_desc_nl');
+    // Build dynamic categories from formations
+    const dynamicCategories: Category[] = [
+      { id: 'all', label: t('gallery.cat_all', 'Tout') },
+      { id: 'equipment', label: t('gallery.cat_equipment', 'Équipement') },
+    ];
+    // ONLY add formation to our filters, skip adding its image to prevent duplicates
+    formations.forEach((f) => {
+      dynamicCategories.push({ id: f.id, label: getContent(f, 'name') });
+    });
 
-        const { data: levels } = await supabase
-          .from('formation_levels')
-          .select('id, image_url, name_fr, name_nl, image_desc_fr, image_desc_nl, formation_id');
-
-        const { data: extras } = await supabase
-          .from('level_images')
-          .select('id, image_url, description_fr, description_nl, level_id'); 
-
-        let dynamicImages: GalleryImage[] = [];
-        
-        // Build dynamic categories from formations
-        const dynamicCategories: Category[] = [
-          { id: 'all', label: t('gallery.cat_all', 'Tout') },
-          { id: 'equipment', label: t('gallery.cat_equipment', 'Équipement') }
-        ];
-
-        if (formations) {
-          formations.forEach((f: any) => {
-            // ONLY add formation to our filters, skip adding its image to prevent duplicates
-            dynamicCategories.push({
-              id: f.id,
-              label: getContent(f, 'name')
-            });
-          });
-        }
-        
-        setCategories(dynamicCategories);
-
-        // Map levels to their parent formations for fast lookup
-        const levelToFormation: Record<string, string> = {};
-
-        if (levels) {
-          levels.forEach((l: any) => {
-            if (l.formation_id) {
-              levelToFormation[l.id] = l.formation_id;
-            }
-
-            if (l.image_url) {
-              dynamicImages.push({
-                id: `level-${l.id}`,
-                url: l.image_url,
-                title: getContent(l, 'name'),
-                description: getContent(l, 'image_desc'),
-                category: l.formation_id, 
-              });
-            }
-          });
-        }
-
-        if (extras) {
-          extras.forEach((e: any) => {
-            const parentFormationId = levelToFormation[e.level_id];
-            if (e.image_url && parentFormationId) {
-              dynamicImages.push({
-                id: `extra-${e.id}`,
-                url: e.image_url,
-                title: t('gallery.extra_image_title', 'Galerie'),
-                description: getContent(e, 'description'),
-                category: parentFormationId, 
-              });
-            }
-          });
-        }
-        
-        // Combine all images
-        const allImages = [...STATIC_IMAGES, ...dynamicImages];
-        
-        // Bulletproof Deduplication: Ensure no two images have the exact same URL
-        const uniqueImages = Array.from(new Map(allImages.map(img => [img.url, img])).values());
-        
-        // Apply the shuffle algorithm to the clean list
-        const mixedImages = shuffleArray(uniqueImages);
-        
-        setImages(mixedImages);
-
-      } catch (error) {
-        console.error("Error loading gallery:", error);
-      } finally {
-        setLoading(false);
+    // Map levels to their parent formations for fast lookup
+    const levelToFormation: Record<string, string> = {};
+    levels.forEach((l) => {
+      if (l.formation_id) levelToFormation[l.id] = l.formation_id;
+      if (l.image_url) {
+        dynamicImages.push({
+          id: `level-${l.id}`,
+          url: l.image_url,
+          title: getContent(l, 'name'),
+          description: getContent(l, 'image_desc'),
+          category: l.formation_id,
+        });
       }
-    };
+    });
 
-    fetchGalleryData();
+    extras.forEach((e) => {
+      const parentFormationId = levelToFormation[e.level_id];
+      if (e.image_url && parentFormationId) {
+        dynamicImages.push({
+          id: `extra-${e.id}`,
+          url: e.image_url,
+          title: t('gallery.extra_image_title', 'Galerie'),
+          description: getContent(e, 'description'),
+          category: parentFormationId,
+        });
+      }
+    });
+
+    // Bulletproof Deduplication: Ensure no two images have the exact same URL
+    const allImages = [...STATIC_IMAGES, ...dynamicImages];
+    const uniqueImages = Array.from(new Map(allImages.map((img) => [img.url, img])).values());
+
+    return { images: shuffleArray(uniqueImages, GALLERY_SEED), categories: dynamicCategories };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentLang, t]);
 
   const filteredImages = filter === 'all'
@@ -224,13 +192,6 @@ export default function Gallery() {
     return category ? category.label : categoryId;
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center pt-20">
-        <Loader2 className="w-10 h-10 text-red-600 animate-spin" />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">

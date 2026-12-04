@@ -1,13 +1,12 @@
 import { forwardRef } from 'react';
 import { Users, GraduationCap, CheckCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useLocale } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
 
-interface FormationsProps {
-  onCategorySelect: (category: 'civilian' | 'firefighter') => void;
-}
-
-const Formations = forwardRef<HTMLDivElement, FormationsProps>(({ onCategorySelect }, ref) => {
+const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
   const { t } = useTranslation();
+  const { to } = useLocale();
 
   // Helper to render check list items
   const renderListItem = (text: string, colorClass: string) => (
@@ -80,12 +79,12 @@ const Formations = forwardRef<HTMLDivElement, FormationsProps>(({ onCategorySele
                 {renderListItem(t('home_formations.pro.point_4'), "text-red-500")}
               </div>
               
-              <button
-                onClick={() => onCategorySelect('firefighter')}
-                className="w-full py-3 md:py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-red-900/50 text-sm md:text-base mt-auto"
+              <Link
+                to={to('/formations/firefighter')}
+                className="block text-center w-full py-3 md:py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-red-900/50 text-sm md:text-base mt-auto"
               >
                 {t('home_formations.pro.btn')}
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -129,12 +128,12 @@ const Formations = forwardRef<HTMLDivElement, FormationsProps>(({ onCategorySele
                 {renderListItem(t('home_formations.civil.point_4'), "text-orange-500")}
               </div>
 
-              <button
-                onClick={() => onCategorySelect('civilian')}
-                className="w-full py-3 md:py-4 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-orange-900/50 text-sm md:text-base mt-auto"
+              <Link
+                to={to('/formations/civilian')}
+                className="block text-center w-full py-3 md:py-4 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-orange-900/50 text-sm md:text-base mt-auto"
               >
                 {t('home_formations.civil.btn')}
-              </button>
+              </Link>
             </div>
           </div>
         </div>

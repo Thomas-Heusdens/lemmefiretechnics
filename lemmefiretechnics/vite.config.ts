@@ -7,4 +7,9 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
+  ssr: {
+    // CommonJS package with no ESM named exports: bundle it into the prerender build
+    // (vite build --ssr) instead of importing it from node_modules at runtime.
+    noExternal: ['react-helmet-async'],
+  },
 });

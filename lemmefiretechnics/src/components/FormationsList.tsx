@@ -1,42 +1,26 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import { ArrowRight, Lock, Loader2, ChevronLeft } from 'lucide-react';
+import { useState } from 'react';
+import { getFormationsList } from '../lib/content';
+import { useLocale } from '../lib/locale';
+import { ArrowRight, Lock, ChevronLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 import BrevetsModal from './BrevetsModal';
 
-// Updated Interface to match DB (with _fr and _nl)
-interface Formation {
-  id: string;
-  category: string;
-  image_url: string;
-  has_levels: boolean;
-  brevet_id: string;
-  // Dynamic fields
-  name_fr: string;
-  name_nl: string;
-  description_fr: string;
-  description_nl: string;
-}
-
-interface Brevet {
-  id: string;
-  name_fr: string;
-  name_nl: string;
-  description_fr: string;
-  description_nl: string;
-}
+import type { Formation } from '../data/formations';
+import type { Brevet } from '../data/brevets';
 
 interface FormationsListProps {
   category: 'civilian' | 'firefighter';
-  onSelectFormation: (formationId: string) => void;
   onBack: () => void;
 }
 
-export default function FormationsList({ category, onSelectFormation, onBack }: FormationsListProps) {
-  const [formations, setFormations] = useState<Formation[]>([]);
-  const [brevets, setBrevets] = useState<Record<string, Brevet>>({});
-  const [loading, setLoading] = useState(true);
+export default function FormationsList({ category, onBack }: FormationsListProps) {
+  const { formations, brevets } = getFormationsList(category) as {
+    formations: Formation[];
+    brevets: Record<string, Brevet>;
+  };
+  const { to } = useLocale();
   const [isModalOpen, setIsModalOpen] = useState(false);
   
   const { t, i18n } = useTranslation();
@@ -51,55 +35,6 @@ export default function FormationsList({ category, onSelectFormation, onBack }: 
     const val = obj[`${field}_${currentLang}`];
     return val || obj[`${field}_fr`]; // Fallback to FR if NL is missing
   };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const { data: formationsData } = await supabase
-          .from('formations')
-          .select('*')
-          .eq('category', category)
-          .order('name_fr'); // Default order
-
-        if (formationsData) {
-          setFormations(formationsData);
-
-          const brevetsSet = new Set(
-            formationsData.filter(f => f.brevet_id).map(f => f.brevet_id)
-          );
-
-          if (brevetsSet.size > 0) {
-            const { data: brevetsData } = await supabase
-              .from('brevets')
-              .select('*')
-              .in('id', Array.from(brevetsSet));
-
-            if (brevetsData) {
-              const brevetsMap = Object.fromEntries(
-                brevetsData.map(b => [b.id, b])
-              );
-              setBrevets(brevetsMap);
-            }
-          }
-        }
-      } catch (error) {
-        console.error('Error loading formations:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [category]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20 flex flex-col items-center justify-center space-y-4">
-        <Loader2 className="w-10 h-10 text-red-600 animate-spin" />
-        <div className="text-gray-400 font-medium">{t('common.loading', 'Chargement...')}</div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">
@@ -190,10 +125,10 @@ export default function FormationsList({ category, onSelectFormation, onBack }: 
                   )}
 
                   <div className="mt-auto">
-                    <div onClick={() => onSelectFormation(formation.id)} className="w-full cursor-pointer py-3 bg-white/5 hover:bg-red-600 text-white font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group/btn border border-white/5 hover:border-red-500">
+                    <Link to={to(`/formation/${formation.slug}`)} className="w-full py-3 bg-white/5 hover:bg-red-600 text-white font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group/btn border border-white/5 hover:border-red-500">
                       <span className="mr-2">{t('formations_list.see_details', 'Voir les détails')}</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                    </div>
+                    </Link>
                   </div>
                 </div>
               </div>

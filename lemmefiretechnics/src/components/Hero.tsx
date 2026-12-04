@@ -1,16 +1,14 @@
 import { ArrowRight, Award, Users, BookOpen } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useLocale } from '../lib/locale';
 import BrevetsModal from './BrevetsModal';
 import { useTranslation } from 'react-i18next'; // 1. Import
 
-interface HeroProps {
-  onScrollToContact: () => void;
-  onScrollToFormations: () => void;
-}
-
-export default function Hero({ onScrollToContact, onScrollToFormations }: HeroProps) {
+export default function Hero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t } = useTranslation(); // 2. Hook
+  const { to } = useLocale();
 
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
@@ -40,19 +38,19 @@ export default function Hero({ onScrollToContact, onScrollToFormations }: HeroPr
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mb-8 md:mb-12 justify-center w-full sm:w-auto animate-in fade-in slide-in-from-bottom-10 duration-700 delay-300">
-            <button
-              onClick={onScrollToFormations}
+            <Link
+              to={to('/formations')}
               className="group px-8 py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg shadow-red-900/50 hover:shadow-red-900/70"
             >
               <span>{t('hero.cta_formations')}</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-            <button 
-              onClick={onScrollToContact}
-              className="px-8 py-4 bg-white/5 hover:bg-white/10 backdrop-blur-sm text-white font-semibold rounded-lg transition-all duration-300 border border-white/10 hover:border-white/30"
+            </Link>
+            <Link
+              to={to('/contact')}
+              className="px-8 py-4 bg-white/5 hover:bg-white/10 backdrop-blur-sm text-white font-semibold rounded-lg transition-all duration-300 border border-white/10 hover:border-white/30 text-center"
             >
               {t('hero.cta_contact')}
-            </button>
+            </Link>
           </div>
         </div>
           

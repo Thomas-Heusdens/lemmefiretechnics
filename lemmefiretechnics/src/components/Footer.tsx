@@ -1,22 +1,14 @@
-import { Flame, Mail, Instagram, Phone, Youtube } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Mail, Instagram, Youtube } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useLocale } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
 
 export default function Footer() {
-  const navigate = useNavigate();
   const { t } = useTranslation(); // Initialize hook
+  const { to } = useLocale();
 
-  const handleLinkClick = (path: string, hash?: string) => {
-    navigate(path);
-    if (hash) {
-      setTimeout(() => {
-        const element = document.getElementById(hash);
-        element?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    } else {
-      window.scrollTo(0, 0);
-    }
-  };
+  // Footer links are real <Link>s so crawlers can follow them; scroll to top like before.
+  const scrollTop = () => window.scrollTo(0, 0);
 
   return (
     <footer className="bg-black border-t border-red-900/30">
@@ -48,36 +40,40 @@ export default function Footer() {
             <h3 className="text-white font-semibold mb-4">{t('footer.quick_links')}</h3>
             <ul className="space-y-2">
               <li>
-                <button
-                  onClick={() => handleLinkClick('/')}
+                <Link
+                  to={to('/')}
+                  onClick={scrollTop}
                   className="text-gray-400 hover:text-red-400 text-sm transition-colors"
                 >
                   {t('nav.home')}
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => handleLinkClick('/formations/firefighter')}
+                <Link
+                  to={to('/formations/firefighter')}
+                  onClick={scrollTop}
                   className="text-gray-400 hover:text-red-400 text-sm transition-colors"
                 >
                   {t('home_formations.pro.title')}
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => handleLinkClick('/formations/civilian')}
+                <Link
+                  to={to('/formations/civilian')}
+                  onClick={scrollTop}
                   className="text-gray-400 hover:text-red-400 text-sm transition-colors"
                 >
                   {t('home_formations.civil.title')}
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => handleLinkClick('/gallery')}
+                <Link
+                  to={to('/gallery')}
+                  onClick={scrollTop}
                   className="text-gray-400 hover:text-red-400 text-sm transition-colors"
                 >
                   {t('nav.gallery')}
-                </button>
+                </Link>
               </li>
             </ul>
           </div>

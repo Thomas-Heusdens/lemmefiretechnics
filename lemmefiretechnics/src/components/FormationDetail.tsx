@@ -1,61 +1,36 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import { ChevronLeft, ChevronRight, Lock, Clock, Calendar, TrendingUp, Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { getFormationDetail } from '../lib/content';
+import { ChevronLeft, ChevronRight, Lock, Clock, Calendar, TrendingUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import SEO from './SEO';
+import { Helmet } from 'react-helmet-async';
+import { Link, useLocation } from 'react-router-dom';
+import { useLocale } from '../lib/locale';
+import SEO, { SITE_URL } from './SEO';
 import BrevetsModal from './BrevetsModal';
+import NotFound from './NotFound';
 
-// Updated Interfaces to match DB Schema
-interface FormationLevel {
-  id: string;
-  formation_id: string;
-  display_order: number;
-  sessions_per_week: number;
-  image_url: string;
-  gallery_urls?: string[];
-  video_url: string;
-  // Multilingual Fields
-  name_fr: string; name_nl: string;
-  description_fr: string; description_nl: string;
-  duration_fr: string; duration_nl: string;
-  goals_fr: string; goals_nl: string;
-  competencies_fr: string[]; competencies_nl: string[];
-}
-
-interface Formation {
-  id: string;
-  category: string;
-  image_url: string;
-  brevet_id: string;
-  // Multilingual Fields
-  name_fr: string; name_nl: string;
-  description_fr: string; description_nl: string;
-}
-
-interface Brevet {
-  id: string;
-  // Multilingual Fields
-  name_fr: string; name_nl: string;
-  description_fr: string; description_nl: string;
-}
+import type { Formation, FormationLevel } from '../data/formations';
+import type { Brevet } from '../data/brevets';
 
 interface FormationDetailProps {
+  /** The formation's slug, from the URL. */
   formationId: string;
-  onSelectLevel: (levelData: any) => void; 
   onBack: () => void;
 }
 
-export default function FormationDetail({ formationId, onSelectLevel, onBack }: FormationDetailProps) {
-  const [formation, setFormation] = useState<Formation | null>(null);
-  const [levels, setLevels] = useState<FormationLevel[]>([]);
-  const [brevet, setBrevet] = useState<Brevet | null>(null);
+export default function FormationDetail({ formationId, onBack }: FormationDetailProps) {
+  const data = getFormationDetail(formationId);
+  const formation = data.formation as Formation | null;
+  const levels = data.levels as FormationLevel[];
+  const brevet = data.brevet as Brevet | null;
   const [currentLevelIndex, setCurrentLevelIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language.split('-')[0]; // 'fr' or 'nl'
+  const { pathname } = useLocation();
+  const { to } = useLocale();
 
   // Helper to get translated content safely
   const getContent = (obj: any, field: string) => {
@@ -63,48 +38,6 @@ export default function FormationDetail({ formationId, onSelectLevel, onBack }: 
     const val = obj[`${field}_${currentLang}`];
     return val || obj[`${field}_fr`]; // Fallback to French
   };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const { data: formationData, error: formationError } = await supabase
-          .from('formations')
-          .select('*')
-          .eq('id', formationId)
-          .maybeSingle();
-
-        if (formationError) throw formationError;
-
-        if (formationData) {
-          setFormation(formationData);
-
-          const { data: levelsData, error: levelsError } = await supabase
-            .from('formation_levels')
-            .select('*')
-            .eq('formation_id', formationId)
-            .order('display_order', { ascending: true });
-          
-          if (levelsError) throw levelsError;
-          if (levelsData) setLevels(levelsData);
-
-          if (formationData.brevet_id) {
-            const { data: brevetData } = await supabase
-              .from('brevets')
-              .select('*')
-              .eq('id', formationData.brevet_id)
-              .maybeSingle();
-            
-            if (brevetData) setBrevet(brevetData);
-          }
-        }
-      } catch (error) {
-        console.error('Erreur chargement formation:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-  }, [formationId]);
 
   const changeLevel = (direction: 'next' | 'prev') => {
     if (isAnimating) return;
@@ -120,16 +53,8 @@ export default function FormationDetail({ formationId, onSelectLevel, onBack }: 
     }, 300);
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center space-y-4">
-        <Loader2 className="w-10 h-10 text-red-600 animate-spin" />
-        <p className="text-gray-400 font-medium">{t('common.loading', 'Chargement...')}</p>
-      </div>
-    );
-  }
-
-  if (!formation) return null;
+  // Unknown or deleted formation id
+  if (!formation) return <NotFound />;
 
   const currentLevel = levels[currentLevelIndex];
   const hasMultipleLevels = levels.length > 1;
@@ -139,12 +64,42 @@ export default function FormationDetail({ formationId, onSelectLevel, onBack }: 
   const levelDesc = getContent(currentLevel, 'description');
   const levelDuration = getContent(currentLevel, 'duration');
 
+  // Course structured data (schema.org) so search engines understand what is taught.
+  // Every formation can be given in French, Dutch or English.
+  const teaches = [
+    ...new Set(
+      levels.flatMap((l) => ((l as any)[`competencies_${currentLang}`] || l.competencies_fr || []) as string[])
+    ),
+  ].filter(Boolean);
+  const courseSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: getContent(formation, 'name'),
+    description: getContent(formation, 'description'),
+    url: `${SITE_URL}${pathname}`,
+    image: formation.image_url ? `${SITE_URL}${formation.image_url}` : undefined,
+    inLanguage: ['fr', 'nl', 'en'],
+    provider: { '@id': `${SITE_URL}/#org` },
+    ...(teaches.length > 0 && { teaches }),
+    ...(levels.length > 0 && {
+      hasPart: levels.map((l) => ({
+        '@type': 'Course',
+        name: getContent(l, 'name'),
+        description: getContent(l, 'description'),
+        provider: { '@id': `${SITE_URL}/#org` },
+      })),
+    }),
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">
       <SEO 
         title={getContent(formation, 'name')} 
         description={getContent(formation, 'description')}
       />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(courseSchema)}</script>
+      </Helmet>
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <button
           onClick={onBack}
@@ -329,20 +284,12 @@ export default function FormationDetail({ formationId, onSelectLevel, onBack }: 
                           </div>
                         </div>
 
-                        <button
-                          onClick={() => formation && onSelectLevel({ 
-                              ...currentLevel, 
-                              formationName: getContent(formation, 'name'),
-                              level: currentLevel.display_order,
-                              imageUrl: currentLevel.image_url,
-                              videoUrl: currentLevel.video_url,
-                              galleryUrls: currentLevel.gallery_urls,
-                              sessionsPerWeek: currentLevel.sessions_per_week
-                          })}
-                          className="w-full py-3 md:py-4 bg-red-600 hover:bg-red-700 text-white text-sm md:text-base font-bold rounded-xl transition-all duration-300 shadow-lg shadow-red-900/20 hover:shadow-red-900/40 hover:-translate-y-1 relative z-20 active:scale-95"
+                        <Link
+                          to={to(`/formation/${formation.slug}/level/${currentLevel.display_order}`)}
+                          className="block text-center w-full py-3 md:py-4 bg-red-600 hover:bg-red-700 text-white text-sm md:text-base font-bold rounded-xl transition-all duration-300 shadow-lg shadow-red-900/20 hover:shadow-red-900/40 hover:-translate-y-1 relative z-20 active:scale-95"
                         >
                           {t('formation_detail.view_program', "VOIR LE PROGRAMME & S'INSCRIRE")}
-                        </button>
+                        </Link>
                       </>
                     )}
                   </div>
