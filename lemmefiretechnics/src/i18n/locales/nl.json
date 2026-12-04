@@ -23,8 +23,8 @@
     "authenticity_text": "Alle hier getoonde brevetten zijn digitale kopieën conform de originelen."
   },
   "hero": {
-    "badge": "Professionele Brandweeropleiding & Educatie",
-    "title_start": "Beheers de Kunst van",
+    "badge": "Door een Brusselse beroepsbrandweerman",
+    "title_start": "Opleidingen",
     "title_end": "Brandveiligheid",
     "description": "Specifieke opleidingen voor brandweerlieden en burgers, gebaseerd op concrete terreinexpertise. Ik ben overal in België actief met op maat gemaakte privéprogramma's.",
     "cta_formations": "Bekijk opleidingen",
@@ -111,7 +111,11 @@
     "desc_firefighter": "Geavanceerde technische vervolmakingsmodules specifiek ontworpen voor operationele brandweerlieden.",
     "brevet_required": "Vereist Brevet",
     "see_details": "Bekijk details",
-    "no_formations": "Momenteel geen opleidingen beschikbaar in deze categorie."
+    "no_formations": "Momenteel geen opleidingen beschikbaar in deze categorie.",
+    "h1_civilian_start": "Brand- en EHBO-opleidingen",
+    "h1_civilian_end": "voor Bedrijven",
+    "h1_firefighter_start": "Bijscholing",
+    "h1_firefighter_end": "voor Brandweerlieden"
   },
   "formation_detail": {
     "back_formations": "Terug naar opleidingen",
@@ -160,28 +164,29 @@
   },
   "seo": {
     "home": {
-      "description": "David Leemans: Professionele opleidingen voor brandweer en burgers. Brevetten, brandveiligheid, technische hulpverlening en crisisbeheer in België."
+      "title": "Opleiding brandbestrijding & EHBO – Brussel",
+      "description": "Brandopleidingen, EHBO en technische hulpverlening door een Brusselse beroepsbrandweerman. Voor bedrijven, particulieren en brandweer, in heel België."
     },
     "contact": {
-      "title": "Contact",
-      "description": "Neem contact op met David Leemans voor uw opleidingen in brandveiligheid. Vul het formulier in voor brandweer, burgers en bedrijven in heel België."
+      "title": "Brandopleiding aanvragen – Contact",
+      "description": "Vraag een brandopleiding of EHBO-cursus aan voor uw bedrijf of brandweerpost. David Leemans antwoordt per e-mail. In heel België."
     },
     "formations": {
-      "title": "Opleidingen",
-      "description": "Ontdek onze opleidingen in brandveiligheid voor brandweer en burgers. Privéprogramma's op maat, gebaseerd op 20 jaar terreinervaring in heel België."
+      "title": "Overzicht brandopleidingen",
+      "description": "Al onze opleidingen: eerste interventieploeg, EHBO en reanimatie, CFBT, bevrijding uit voertuigen. Op maat, in het NL, FR of EN, in heel België."
     },
     "gallery": {
-      "title": "Fotogalerij",
-      "description": "Ontdek onze praktische oefeningen in beeld: real fire training, bevrijding, GRIMP en geavanceerd materiaal."
+      "title": "Foto's van brandopleidingen",
+      "description": "Onze oefeningen in beeld: echte branden, bevrijding uit voertuigen, brandblussers, EHBO en brandweermateriaal."
     },
     "formations_list": {
       "pro": {
-        "title": "Opleidingen Professionele Brandweer",
-        "description": "Catalogus technische opleidingen voor brandweerlieden: CFBT, Technische Hulpverlening, Deurforcering en USAR."
+        "title": "Bijscholing brandweer: CFBT, bevrijding, USAR",
+        "description": "Bijscholing voor beroepsbrandweerlieden: CFBT (brandgedrag), bevrijding uit voertuigen, deurforcering en USAR, door een Brusselse beroepsbrandweerman."
       },
       "civil": {
-        "title": "Opleidingen Civiele Veiligheid",
-        "description": "Opleidingen voor bedrijven en particulieren: Eerste Interventieploeg (EIP), Dringende Geneeskundige Hulp (DGH) en brandpreventie."
+        "title": "Brandopleiding & EHBO voor bedrijven",
+        "description": "Brand- en EHBO-opleidingen voor bedrijven en particulieren: eerste interventieploeg (EPI), brandblussers, reanimatie en AED. In heel België."
       }
     }
   },

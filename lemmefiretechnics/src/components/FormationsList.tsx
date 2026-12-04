@@ -57,11 +57,9 @@ export default function FormationsList({ category, onBack }: FormationsListProps
 
         <div className="text-center mb-8 md:mb-16 space-y-4">
           <h1 className="text-3xl md:text-5xl font-bold">
-            <span className="text-white">{t('formations_list.title_prefix', 'Formations')} </span>
+            <span className="text-white">{t(`formations_list.h1_${category}_start`)} </span>
             <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
-              {category === 'civilian' 
-                ? t('formations_list.title_civilian', 'Civiles') 
-                : t('formations_list.title_firefighter', 'Pompiers')}
+              {t(`formations_list.h1_${category}_end`)}
             </span>
           </h1>
           <p className="text-base md:text-lg text-gray-400 max-w-4xl mx-auto leading-relaxed">

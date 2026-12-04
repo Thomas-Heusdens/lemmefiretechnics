@@ -23,9 +23,9 @@
     "authenticity_text": "All certificates shown here are certified digital copies of the originals."
   },
   "hero": {
-    "badge": "Professional Fire Training and Education",
-    "title_start": "Master the Art of",
-    "title_end": "Fire Safety",
+    "badge": "Taught by a Brussels professional firefighter",
+    "title_start": "Fire Safety",
+    "title_end": "Training",
     "description": "Specialised training for firefighters and civilians, built on real field experience. I teach throughout Belgium and abroad, with private programmes tailored to your needs.",
     "cta_formations": "View courses",
     "cta_contact": "Contact me",
@@ -111,7 +111,11 @@
     "desc_firefighter": "Advanced technical modules designed specifically for operational firefighters.",
     "brevet_required": "Applicable Certificate",
     "see_details": "See details",
-    "no_formations": "No courses available in this category at the moment."
+    "no_formations": "No courses available in this category at the moment.",
+    "h1_civilian_start": "Fire Safety & First Aid Training",
+    "h1_civilian_end": "for Companies",
+    "h1_firefighter_start": "Advanced Training",
+    "h1_firefighter_end": "for Firefighters"
   },
   "formation_detail": {
     "back_formations": "Back to courses",
@@ -160,28 +164,29 @@
   },
   "seo": {
     "home": {
-      "description": "David Leemans: professional fire safety training for firefighters, companies and civilians. Certified courses in firefighting, technical rescue and first aid, in Belgium and abroad."
+      "title": "Fire Safety & First Aid Training – Brussels",
+      "description": "Fire safety, first aid and technical rescue training by a Brussels professional firefighter. For companies, individuals and fire services across Belgium."
     },
     "contact": {
-      "title": "Contact",
-      "description": "Contact David Leemans for fire safety training. Fill in the form for firefighter, civilian and company courses, in Belgium and abroad."
+      "title": "Request a Fire Safety Course – Contact",
+      "description": "Request fire safety or first aid training for your company or fire station. David Leemans replies by email. Across Belgium and abroad."
     },
     "formations": {
-      "title": "Courses",
-      "description": "Fire safety courses for firefighters and civilians. Private, tailor-made programmes built on 20 years of field experience in Belgium."
+      "title": "Fire Safety Course Catalogue",
+      "description": "All our courses: fire warden, first aid and CPR, CFBT, vehicle extrication. Tailor-made, in English, French or Dutch, across Belgium and abroad."
     },
     "gallery": {
-      "title": "Photo Gallery",
-      "description": "Our hands-on exercises in pictures: live fire, vehicle extrication, rope rescue and state-of-the-art equipment."
+      "title": "Fire Training Photos",
+      "description": "Our training exercises in pictures: live fire, vehicle extrication, fire extinguishers, first aid and firefighting equipment."
     },
     "formations_list": {
       "pro": {
-        "title": "Courses for Professional Firefighters",
-        "description": "Technical training for firefighters: CFBT, road rescue, forcible entry and urban search and rescue (USAR)."
+        "title": "Firefighter Training: CFBT, Extrication, USAR",
+        "description": "Advanced training for professional firefighters: CFBT (fire behaviour), vehicle extrication, forcible entry and USAR, by a Brussels professional firefighter."
       },
       "civil": {
-        "title": "Fire Safety Courses for Civilians",
-        "description": "Training for companies and individuals: first response fire team, first aid and fire prevention."
+        "title": "Fire Safety & First Aid Training for Companies",
+        "description": "Fire safety and first aid training for companies and individuals: fire warden (first response team), extinguishers, CPR and AED. Across Belgium."
       }
     }
   },

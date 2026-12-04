@@ -94,9 +94,9 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">
-      <SEO 
-        title={getContent(formation, 'name')} 
-        description={getContent(formation, 'description')}
+      <SEO
+        title={getContent(formation, 'seo_title') || getContent(formation, 'name')}
+        description={getContent(formation, 'seo_description') || getContent(formation, 'description')}
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(courseSchema)}</script>
@@ -133,7 +133,7 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
                     : t('common.civilian', 'Civil')}
                 </div>
                 <h1 className="text-xl md:text-3xl font-bold text-white mb-2">
-                  {getContent(formation, 'name')}
+                  {getContent(formation, 'h1') || getContent(formation, 'name')}
                 </h1>
               </div>
             </div>

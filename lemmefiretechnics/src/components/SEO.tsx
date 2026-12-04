@@ -16,6 +16,7 @@ interface SEOProps {
 export const SITE_URL = 'https://www.lemmefiretechnics.be';
 const SITE_NAME = 'Lemme Fire Technics';
 const DEFAULT_IMAGE = '/og-default.jpg';
+const MAX_TITLE = 66;
 
 // The organisation JSON-LD lives once, statically, in index.html.
 // Helmet replaces the static tags in index.html that carry data-rh="true",
@@ -24,7 +25,10 @@ export default function SEO({ title, description, image, type = 'website', noind
   const { pathname } = useLocation();
   const currentLang = langFromPath(pathname);
 
-  const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+  // Google shows about 60-65 characters of a title: the site name is added only when it
+  // fits, so the keywords at the start are never cut off.
+  const fullTitle =
+    title.includes(SITE_NAME) || title.length + SITE_NAME.length + 3 > MAX_TITLE ? title : `${title} | ${SITE_NAME}`;
 
   // Path only: query strings (gclid, utm_*, fbclid…) and hashes must never end up in the canonical.
   const pageUrl = `${SITE_URL}${pathname}`;

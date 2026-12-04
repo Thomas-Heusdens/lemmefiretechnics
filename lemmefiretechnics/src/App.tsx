@@ -79,7 +79,7 @@ function Home() {
       ? { title: t('seo.contact.title'), description: t('seo.contact.description') }
       : path === '/formations'
       ? { title: t('seo.formations.title'), description: t('seo.formations.description') }
-      : { title: 'Lemme Fire Technics', description: t('seo.home.description') };
+      : { title: t('seo.home.title'), description: t('seo.home.description') };
 
   return (
     <>

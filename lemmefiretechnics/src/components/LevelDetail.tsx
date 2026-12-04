@@ -130,9 +130,9 @@ export default function LevelDetail({
 
   return (
     <div className="fixed inset-0 z-50 bg-gray-950 animate-in fade-in duration-300 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-red-900 scrollbar-track-black">
-      <SEO 
-        title={`${title} | ${formationName}`}
-        description={description}
+      <SEO
+        title={getContent('seo_title') || `${title} | ${formationName}`}
+        description={getContent('seo_description') || description}
       />
       {videoSchemas.length > 0 && (
         <Helmet>
@@ -154,7 +154,7 @@ export default function LevelDetail({
       {/* HEADER */}
       <div className="relative max-w-7xl mx-auto pt-20 md:pt-16 px-5 sm:px-6 lg:px-8 pb-6 md:pb-8">
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight drop-shadow-lg">
-            {title}
+            {getContent('h1') || title}
           </h1>
 
           <div className="flex flex-wrap items-center gap-2 md:gap-3">

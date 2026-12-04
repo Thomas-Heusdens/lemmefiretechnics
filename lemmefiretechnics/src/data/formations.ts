@@ -17,6 +17,13 @@ export interface Formation {
   image_desc_fr: string | null; image_desc_nl: string | null; image_desc_en: string | null;
   /** Instructor certificate shown on the formation ("Brevet applicable"), see brevets.ts. */
   brevet_id: string | null;
+  /**
+   * Search engines: <title> (the site name is added when it fits), meta description, and
+   * the page's H1 (null = use the name). Written around what people search for.
+   */
+  seo_title_fr: string; seo_title_nl: string; seo_title_en: string;
+  seo_description_fr: string; seo_description_nl: string; seo_description_en: string;
+  h1_fr: string | null; h1_nl: string | null; h1_en: string | null;
 }
 
 export interface FormationVideo {
@@ -41,6 +48,13 @@ export interface FormationLevel {
   image_desc_fr: string | null; image_desc_nl: string | null; image_desc_en: string | null;
   /** Clips shown on the level page: web versions in public/videos (scripts/optimize-videos.mjs). */
   videos: FormationVideo[];
+  /**
+   * Search engines: <title> (the site name is added when it fits), meta description, and
+   * the page's H1 (null = use the name). Written around what people search for.
+   */
+  seo_title_fr: string; seo_title_nl: string; seo_title_en: string;
+  seo_description_fr: string; seo_description_nl: string; seo_description_en: string;
+  h1_fr: string | null; h1_nl: string | null; h1_en: string | null;
 }
 
 export const formations: Formation[] = [
@@ -60,7 +74,16 @@ export const formations: Formation[] = [
     "brevet_id": "4a5edac1-3771-4054-bcea-557223efc29c",
     "image_desc_fr": null,
     "image_desc_nl": null,
-    "image_desc_en": null
+    "image_desc_en": null,
+    "seo_title_fr": "Formation premiers secours & RCP (DEA) en entreprise",
+    "seo_description_fr": "Formation premiers secours en entreprise ou pour particuliers : RCP, défibrillateur (DEA), hémorragies et position latérale de sécurité. 1 jour, en Belgique.",
+    "h1_fr": "Formation Premiers Secours & RCP",
+    "seo_title_nl": "EHBO-opleiding & reanimatie (AED) voor bedrijven",
+    "seo_description_nl": "EHBO-opleiding voor bedrijven en particulieren: reanimatie, AED, bloedingen stelpen en stabiele zijligging. 1 dag, in heel België.",
+    "h1_nl": "EHBO-opleiding & Reanimatie",
+    "seo_title_en": "First Aid & CPR Training (AED) for Companies",
+    "seo_description_en": "First aid training for companies and individuals: CPR, using an AED, stopping severe bleeding and the recovery position. One day, across Belgium.",
+    "h1_en": "First Aid & CPR Training"
   },
   {
     "id": "8ea1c6ef-d7a6-4fc6-958c-03a369251434",
@@ -78,7 +101,16 @@ export const formations: Formation[] = [
     "brevet_id": "9031d96b-7263-4d8a-97c2-0893d7b1424a",
     "image_desc_fr": null,
     "image_desc_nl": null,
-    "image_desc_en": null
+    "image_desc_en": null,
+    "seo_title_fr": "Formation CFBT – comportement du feu pour pompiers",
+    "seo_description_fr": "Formation CFBT niveau 2 pour pompiers : lecture des fumées, door entry, techniques de lance, flashover et backdraft. 3 jours, avec un pompier professionnel.",
+    "h1_fr": "Formation Lutte Contre l'Incendie (CFBT)",
+    "seo_title_nl": "CFBT-opleiding brandgedrag voor brandweer",
+    "seo_description_nl": "CFBT-opleiding niveau 2 voor brandweerlieden: rooklezen, deurprocedure, straalpijptechnieken, flashover en backdraft. 3 dagen, met een beroepsbrandweerman.",
+    "h1_nl": "Opleiding Brandbestrijding (CFBT)",
+    "seo_title_en": "CFBT Training – Fire Behaviour for Firefighters",
+    "seo_description_en": "CFBT level 2 for firefighters: reading smoke, door entry, nozzle techniques, flashover and backdraft. 3 days with a professional firefighter.",
+    "h1_en": "Firefighting Training (CFBT)"
   },
   {
     "id": "88d74f67-1fce-4004-902d-bf7476ed97fc",
@@ -96,7 +128,16 @@ export const formations: Formation[] = [
     "brevet_id": "a3cfc8fb-60a1-44c5-9667-95f8bc436fd3",
     "image_desc_fr": null,
     "image_desc_nl": null,
-    "image_desc_en": null
+    "image_desc_en": null,
+    "seo_title_fr": "Formation désincarcération & secours technique",
+    "seo_description_fr": "Formations de secours technique pour pompiers : désincarcération sur véhicules légers, forcement de porte et USAR Light (sauvetage-déblaiement).",
+    "h1_fr": "Formation Secours Technique & Désincarcération",
+    "seo_title_nl": "Opleiding technische hulpverlening & bevrijding",
+    "seo_description_nl": "Technische hulpverlening voor brandweerlieden: bevrijding uit lichte voertuigen, deurforcering en USAR Light (redden en ruimen).",
+    "h1_nl": "Opleiding Technische Hulpverlening & Bevrijding",
+    "seo_title_en": "Vehicle Extrication & Technical Rescue Training",
+    "seo_description_en": "Technical rescue training for firefighters: extrication from light vehicles, forcible entry and USAR Light (urban search and rescue).",
+    "h1_en": "Technical Rescue & Vehicle Extrication Training"
   },
   {
     "id": "ce1ec79f-9576-43bf-b129-3f21b8c45952",
@@ -114,7 +155,16 @@ export const formations: Formation[] = [
     "brevet_id": "3b046c77-6a92-4d2c-9bb3-e766074ef873",
     "image_desc_fr": null,
     "image_desc_nl": null,
-    "image_desc_en": null
+    "image_desc_en": null,
+    "seo_title_fr": "Formation EPI – Équipier de première intervention",
+    "seo_description_fr": "Formation équipier de première intervention en entreprise, en 3 niveaux : extincteurs et évacuation, RIA, puis chef d'équipe. Sur site, partout en Belgique.",
+    "h1_fr": "Formation Équipier de Première Intervention (EPI)",
+    "seo_title_nl": "Opleiding eerste interventieploeg (EPI)",
+    "seo_description_nl": "Opleiding eerste interventieploeg voor bedrijven in 3 niveaus: brandblussers en evacuatie, brandhaspels, dan ploegleider. Ter plaatse, in heel België.",
+    "h1_nl": "Opleiding Eerste Interventieploeg (EPI)",
+    "seo_title_en": "Fire Warden Training – First Response Fire Team",
+    "seo_description_en": "Fire warden training for companies in 3 levels: extinguishers and evacuation, fire hose reels, then team leader. On site, across Belgium.",
+    "h1_en": "Fire Warden Training (First Response Team)"
   }
 ];
 
@@ -175,7 +225,16 @@ export const formationLevels: FormationLevel[] = [
         "title_nl": "Evacuatie met een brancard",
         "title_en": "Stretcher evacuation"
       }
-    ]
+    ],
+    "seo_title_fr": "Formation RCP, DEA & premiers soins – 1 jour",
+    "seo_description_fr": "Formation RCP et premiers soins en 1 jour : massage cardiaque, utilisation du défibrillateur (DEA), arrêt des hémorragies et position latérale de sécurité.",
+    "h1_fr": "Formation RCP & Premiers Soins",
+    "seo_title_nl": "Cursus reanimatie, AED & EHBO – 1 dag",
+    "seo_description_nl": "EHBO en reanimatie in 1 dag: hartmassage, gebruik van de AED, bloedingen stelpen en stabiele zijligging. Voor bedrijven en particulieren.",
+    "h1_nl": "Cursus Reanimatie & EHBO",
+    "seo_title_en": "CPR, AED & First Aid Course – 1 Day",
+    "seo_description_en": "First aid and CPR in one day: chest compressions, using an AED, stopping severe bleeding and the recovery position. For companies and individuals.",
+    "h1_en": "CPR & First Aid Course"
   },
   {
     "id": "aba4279b-e422-4a10-985e-d6aaa0a8ed2e",
@@ -224,7 +283,16 @@ export const formationLevels: FormationLevel[] = [
     "image_desc_fr": null,
     "image_desc_nl": null,
     "image_desc_en": null,
-    "videos": []
+    "videos": [],
+    "seo_title_fr": "Formation USAR Light – sauvetage-déblaiement",
+    "seo_description_fr": "USAR Light en 1 semaine : marquage INSARAG, étaiement d'urgence, levage de charges et percement de béton pour sauver des victimes en milieu effondré.",
+    "h1_fr": null,
+    "seo_title_nl": "USAR Light-opleiding: redden en ruimen",
+    "seo_description_nl": "USAR Light in 1 week: INSARAG-markering, noodstuttingen, lasten heffen en beton boren om slachtoffers uit ingestorte gebouwen te redden.",
+    "h1_nl": null,
+    "seo_title_en": "USAR Light Training – Urban Search & Rescue",
+    "seo_description_en": "USAR Light in one week: INSARAG marking, emergency shoring, lifting heavy loads and concrete breaching to rescue casualties from collapsed buildings.",
+    "h1_en": null
   },
   {
     "id": "54a2d01a-28da-47a6-bf7d-0ffc048dd09c",
@@ -300,7 +368,16 @@ export const formationLevels: FormationLevel[] = [
         "title_nl": "Bevrijdingschallenge",
         "title_en": "Extrication challenge"
       }
-    ]
+    ],
+    "seo_title_fr": "Formation désincarcération – secours routier",
+    "seo_description_fr": "Désincarcération sur véhicules légers en 3 jours : stabilisation, techniques de découpe, gestion des airbags et extraction de la victime dans la golden hour.",
+    "h1_fr": "Désincarcération – Secours Routier Léger",
+    "seo_title_nl": "Opleiding bevrijding uit voertuigen",
+    "seo_description_nl": "Bevrijding uit lichte voertuigen in 3 dagen: stabilisatie, kniptechnieken, airbagbeheer en het slachtoffer bevrijden binnen het golden hour.",
+    "h1_nl": "Bevrijding uit Lichte Voertuigen",
+    "seo_title_en": "Vehicle Extrication Training – Road Rescue",
+    "seo_description_en": "Light vehicle extrication in 3 days: stabilisation, cutting techniques, airbag management and casualty extraction within the golden hour.",
+    "h1_en": "Vehicle Extrication – Light Vehicle Road Rescue"
   },
   {
     "id": "1653dc25-b51a-4ef3-ac8a-1e82a70f7483",
@@ -355,7 +432,16 @@ export const formationLevels: FormationLevel[] = [
         "title_nl": "Deurforcering",
         "title_en": "Forcible entry"
       }
-    ]
+    ],
+    "seo_title_fr": "Formation forcement de porte (Halligan)",
+    "seo_description_fr": "Forcement de porte en 2 jours : outil Halligan et hache, portes blindées, serrures, techniques destructives et non destructives, travail en binôme.",
+    "h1_fr": null,
+    "seo_title_nl": "Opleiding deurforcering (Halligan)",
+    "seo_description_nl": "Deurforcering in 2 dagen: Halligan en bijl, gepantserde deuren, sloten, destructieve en niet-destructieve technieken, werken in duo.",
+    "h1_nl": null,
+    "seo_title_en": "Forcible Entry Training (Halligan Tool)",
+    "seo_description_en": "Forcible entry in 2 days: Halligan tool and axe, security doors, locks, destructive and non-destructive techniques, working in pairs.",
+    "h1_en": null
   },
   {
     "id": "b442005f-e701-4325-aabf-4ba9ac0ac211",
@@ -428,7 +514,16 @@ export const formationLevels: FormationLevel[] = [
         "title_nl": "Aanval op een echte brand",
         "title_en": "Live fire attack"
       }
-    ]
+    ],
+    "seo_title_fr": "CFBT niveau 2 : flashover & backdraft",
+    "seo_description_fr": "CFBT niveau 2 en 3 jours : lecture des fumées, door entry, techniques de lance et hydraulique pour maîtriser flashover et backdraft en sécurité.",
+    "h1_fr": null,
+    "seo_title_nl": "CFBT niveau 2: flashover & backdraft",
+    "seo_description_nl": "CFBT niveau 2 in 3 dagen: rooklezen, deurprocedure, straalpijptechnieken en hydraulica om flashover en backdraft veilig te beheersen.",
+    "h1_nl": null,
+    "seo_title_en": "CFBT Level 2: Flashover & Backdraft",
+    "seo_description_en": "CFBT level 2 in 3 days: reading smoke, door entry, nozzle techniques and hydraulics to handle flashover and backdraft safely.",
+    "h1_en": null
   },
   {
     "id": "47511ad2-a19f-455c-ac7e-caaff59d2b46",
@@ -486,7 +581,16 @@ export const formationLevels: FormationLevel[] = [
         "title_nl": "Brand in frituurolie",
         "title_en": "Cooking oil fire"
       }
-    ]
+    ],
+    "seo_title_fr": "Formation EPI niveau 1 : extincteurs & évacuation",
+    "seo_description_fr": "EPI niveau 1 en 1 jour : triangle du feu, types d'extincteurs et manipulation, donner l'alerte et évacuer. Formation incendie de base pour votre personnel.",
+    "h1_fr": "EPI Niveau 1 – Extincteurs & Évacuation",
+    "seo_title_nl": "EPI niveau 1: brandblussers & evacuatie",
+    "seo_description_nl": "EPI niveau 1 in 1 dag: vuurdriehoek, soorten brandblussers en hun gebruik, alarm slaan en evacueren. Basisopleiding brandbestrijding voor uw personeel.",
+    "h1_nl": "EPI Niveau 1 – Brandblussers & Evacuatie",
+    "seo_title_en": "Fire Warden Level 1: Extinguishers & Evacuation",
+    "seo_description_en": "Fire warden level 1 in one day: the fire triangle, types of extinguisher and how to use them, raising the alarm and evacuating. Basic fire training for staff.",
+    "h1_en": "Fire Warden Level 1 – Extinguishers & Evacuation"
   },
   {
     "id": "e586c99d-118d-4be4-a9d5-1fd5c18220e2",
@@ -534,7 +638,16 @@ export const formationLevels: FormationLevel[] = [
     "image_desc_fr": null,
     "image_desc_nl": null,
     "image_desc_en": null,
-    "videos": []
+    "videos": [],
+    "seo_title_fr": "Formation EPI niveau 2 : RIA & feux d'hydrocarbures",
+    "seo_description_fr": "EPI niveau 2 en 3 jours : utilisation des RIA, feux d'hydrocarbures, initiation à l'ARI et travail en binôme. La suite de la formation incendie en entreprise.",
+    "h1_fr": "EPI Niveau 2 – RIA & Feux d'Hydrocarbures",
+    "seo_title_nl": "EPI niveau 2: brandhaspels & vloeistofbranden",
+    "seo_description_nl": "EPI niveau 2 in 3 dagen: gebruik van brandhaspels, koolwaterstofbranden, initiatie ademlucht en werken in duo. Het vervolg van de brandopleiding in uw bedrijf.",
+    "h1_nl": "EPI Niveau 2 – Brandhaspels & Vloeistofbranden",
+    "seo_title_en": "Fire Warden Level 2: Hose Reels & Liquid Fires",
+    "seo_description_en": "Fire warden level 2 in 3 days: using fire hose reels, hydrocarbon fires, an introduction to breathing apparatus and working in pairs.",
+    "h1_en": "Fire Warden Level 2 – Hose Reels & Liquid Fires"
   },
   {
     "id": "7f612cdf-8a05-4d19-b9ca-fff0bb7c3547",
@@ -585,6 +698,15 @@ export const formationLevels: FormationLevel[] = [
     "image_desc_fr": null,
     "image_desc_nl": null,
     "image_desc_en": null,
-    "videos": []
+    "videos": [],
+    "seo_title_fr": "Formation chef d'équipe EPI (niveau 3)",
+    "seo_description_fr": "Formation chef d'équipe de première intervention : leadership sous stress, plan d'urgence interne, communications et scénarios complexes avec ARI.",
+    "h1_fr": null,
+    "seo_title_nl": "Opleiding ploegleider EPI (niveau 3)",
+    "seo_description_nl": "Opleiding ploegleider eerste interventie: leiderschap onder stress, intern noodplan, communicatie en complexe scenario's met ademlucht.",
+    "h1_nl": null,
+    "seo_title_en": "Fire Team Leader Training (Level 3)",
+    "seo_description_en": "Fire team leader training: leadership under stress, internal emergency plan, communications and complex scenarios with breathing apparatus.",
+    "h1_en": "Fire Warden Level 3 – Team Leader"
   }
 ];
