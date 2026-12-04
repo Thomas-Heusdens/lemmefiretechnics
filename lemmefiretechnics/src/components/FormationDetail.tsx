@@ -3,7 +3,9 @@ import { usePrerenderedData } from '../lib/prerenderData';
 import { fetchFormationDetail } from '../lib/queries';
 import { ChevronLeft, ChevronRight, Lock, Clock, Calendar, TrendingUp, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import SEO from './SEO';
+import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import SEO, { SITE_URL } from './SEO';
 import BrevetsModal from './BrevetsModal';
 import NotFound from './NotFound';
 
@@ -60,6 +62,7 @@ export default function FormationDetail({ formationId, onSelectLevel, onBack }: 
 
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language.split('-')[0]; // 'fr' or 'nl'
+  const { pathname } = useLocation();
 
   // Helper to get translated content safely
   const getContent = (obj: any, field: string) => {
@@ -102,12 +105,42 @@ export default function FormationDetail({ formationId, onSelectLevel, onBack }: 
   const levelDesc = getContent(currentLevel, 'description');
   const levelDuration = getContent(currentLevel, 'duration');
 
+  // Course structured data (schema.org) so search engines understand what is taught.
+  // Every formation can be given in French, Dutch or English.
+  const teaches = [
+    ...new Set(
+      levels.flatMap((l) => ((l as any)[`competencies_${currentLang}`] || l.competencies_fr || []) as string[])
+    ),
+  ].filter(Boolean);
+  const courseSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: getContent(formation, 'name'),
+    description: getContent(formation, 'description'),
+    url: `${SITE_URL}${pathname}`,
+    image: formation.image_url ? `${SITE_URL}${formation.image_url}` : undefined,
+    inLanguage: ['fr', 'nl', 'en'],
+    provider: { '@id': `${SITE_URL}/#org` },
+    ...(teaches.length > 0 && { teaches }),
+    ...(levels.length > 0 && {
+      hasPart: levels.map((l) => ({
+        '@type': 'Course',
+        name: getContent(l, 'name'),
+        description: getContent(l, 'description'),
+        provider: { '@id': `${SITE_URL}/#org` },
+      })),
+    }),
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">
       <SEO 
         title={getContent(formation, 'name')} 
         description={getContent(formation, 'description')}
       />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(courseSchema)}</script>
+      </Helmet>
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <button
           onClick={onBack}
