@@ -13,6 +13,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import Gallery from './components/Gallery';
+import Privacy from './components/Privacy';
 import FormationsList from './components/FormationsList';
 import FormationDetail from './components/FormationDetail';
 import LevelDetail from './components/LevelDetail';
@@ -107,6 +108,7 @@ const PAGES: { path: string; element: JSX.Element }[] = [
   { path: '/contact', element: <Home /> },
   { path: '/formations', element: <Home /> },
   { path: '/gallery', element: <Gallery /> },
+  { path: '/privacy', element: <Privacy /> },
   { path: '/formations/:category', element: <FormationsListWrapper /> },
   { path: '/formation/:formationId', element: <FormationDetailWrapper /> },
   { path: '/formation/:formationId/level/:levelId', element: <LevelDetailWrapper /> },

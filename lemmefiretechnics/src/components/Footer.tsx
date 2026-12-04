@@ -133,6 +133,10 @@ export default function Footer() {
               >
                 {t('cookies.footer_link')}
               </button>
+              {' · '}
+              <Link to={to('/privacy')} className="underline hover:text-gray-300 transition-colors">
+                {t('privacy.link')}
+              </Link>
             </p>
             <p className="text-gray-500 text-sm">
                 {t('footer.created_by')}{' '}

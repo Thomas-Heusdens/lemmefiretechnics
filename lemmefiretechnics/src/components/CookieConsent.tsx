@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { useLocale } from '../lib/locale';
 import { OPEN_CONSENT_EVENT, readConsent, saveConsent } from '../lib/consent';
 
 // Cookie banner. Rules it follows (GDPR, Belgian Data Protection Authority):
@@ -32,6 +34,7 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
 
 export default function CookieConsent() {
   const { t } = useTranslation();
+  const { to } = useLocale();
   const [open, setOpen] = useState(false);
   const [details, setDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -107,6 +110,10 @@ export default function CookieConsent() {
             >
               {t('cookies.google_link')}
             </a>
+            {' · '}
+            <Link to={to('/privacy')} className="underline hover:text-gray-300">
+              {t('privacy.link')}
+            </Link>
           </p>
         </div>
       )}

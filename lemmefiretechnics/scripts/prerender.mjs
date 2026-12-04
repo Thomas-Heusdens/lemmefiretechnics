@@ -29,6 +29,7 @@ const pages = [
   '/contact',
   '/formations',
   '/gallery',
+  '/privacy',
   '/formations/firefighter',
   '/formations/civilian',
   ...getContentPaths(), // every /formation/<slug> and /formation/<slug>/level/<n>

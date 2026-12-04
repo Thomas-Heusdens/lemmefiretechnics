@@ -2,7 +2,8 @@ import { forwardRef, useState } from 'react';
 import { Send, Mail, MapPin, Loader2, ChevronDown } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { getAllFormations } from '../lib/content';
-import { localized, type Lang } from '../lib/locale';
+import { Link } from 'react-router-dom';
+import { localized, useLocale, type Lang } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
 import { responsiveImage } from '../lib/images';
 
@@ -14,6 +15,7 @@ interface FormationOption {
 
 const Contact = forwardRef<HTMLDivElement>((_, ref) => {
   const { t, i18n } = useTranslation();
+  const { to } = useLocale();
   const currentLang = i18n.language.split('-')[0]; // 'fr', 'nl' or 'en'
 
   const [formData, setFormData] = useState({
@@ -287,6 +289,13 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
                   <p className="text-red-400 text-sm">{t('contact.error_msg')}</p>
                 </div>
               )}
+
+              <p className="text-xs text-gray-500 leading-relaxed">
+                {t('contact.privacy_note')}{' '}
+                <Link to={to('/privacy')} className="underline hover:text-gray-300">
+                  {t('privacy.link')}
+                </Link>
+              </p>
 
               <button
                 type="submit"

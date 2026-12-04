@@ -100,7 +100,8 @@
     "success_msg": "Merci ! Votre message a bien été envoyé. Nous vous recontacterons bientôt.",
     "error_msg": "Une erreur est survenue. Veuillez réessayer ou nous envoyer un e-mail directement.",
     "sending": "Envoi en cours...",
-    "send_btn": "Envoyer le Message"
+    "send_btn": "Envoyer le Message",
+    "privacy_note": "Vos données servent uniquement à répondre à votre demande."
   },
   "formations_list": {
     "back_home": "Retour à l'accueil",
@@ -217,5 +218,8 @@
     "title": "En vidéo",
     "play": "Lire la vidéo",
     "youtube_note": "Lire sur YouTube (YouTube peut déposer des cookies)"
+  },
+  "privacy": {
+    "link": "Politique de confidentialité"
   }
 }

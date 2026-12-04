@@ -100,7 +100,8 @@
     "success_msg": "Bedankt! Uw bericht is verzonden. We nemen binnenkort contact met u op.",
     "error_msg": "Er is een fout opgetreden. Probeer het opnieuw of stuur ons direct een e-mail.",
     "sending": "Verzenden...",
-    "send_btn": "Verstuur Bericht"
+    "send_btn": "Verstuur Bericht",
+    "privacy_note": "Uw gegevens dienen enkel om uw aanvraag te beantwoorden."
   },
   "formations_list": {
     "back_home": "Terug naar start",
@@ -217,5 +218,8 @@
     "title": "In beeld",
     "play": "Video afspelen",
     "youtube_note": "Afspelen op YouTube (YouTube kan cookies plaatsen)"
+  },
+  "privacy": {
+    "link": "Privacybeleid"
   }
 }

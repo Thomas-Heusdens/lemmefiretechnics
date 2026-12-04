@@ -27,7 +27,7 @@ export const LANG_PREF_KEY = 'lft_lang';
 // everywhere. "/formations" and "/contact" stay as they are in French: Google Ads
 // campaigns land on them.
 const SEGMENTS: Record<Lang, Record<string, string>> = {
-  fr: { gallery: 'galerie', level: 'niveau', firefighter: 'pompiers', civilian: 'civils' },
+  fr: { gallery: 'galerie', level: 'niveau', firefighter: 'pompiers', civilian: 'civils', privacy: 'confidentialite' },
   nl: {
     gallery: 'galerij', formations: 'opleidingen', formation: 'opleiding', level: 'niveau',
     firefighter: 'brandweer', civilian: 'burgers',

@@ -100,7 +100,8 @@
     "success_msg": "Thank you! Your message has been sent. We will get back to you soon.",
     "error_msg": "Something went wrong. Please try again or email us directly.",
     "sending": "Sending...",
-    "send_btn": "Send Message"
+    "send_btn": "Send Message",
+    "privacy_note": "Your details are only used to answer your request."
   },
   "formations_list": {
     "back_home": "Back to home",
@@ -217,5 +218,8 @@
     "title": "On video",
     "play": "Play video",
     "youtube_note": "Play on YouTube (YouTube may set cookies)"
+  },
+  "privacy": {
+    "link": "Privacy policy"
   }
 }
