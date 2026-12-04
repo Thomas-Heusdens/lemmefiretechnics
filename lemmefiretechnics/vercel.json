@@ -1,10 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/formation/:formationId/level/:levelId", "destination": "/spa.html" },
-    { "source": "/nl/formation/:formationId/level/:levelId", "destination": "/spa.html" },
-    { "source": "/formation/:formationId", "destination": "/spa.html" },
-    { "source": "/nl/formation/:formationId", "destination": "/spa.html" }
+  "redirects": [
+    { "source": "/formation/366afffa-0a7e-440a-a511-71685ff01333/:rest*", "destination": "/formation/aide-medicale-urgente/:rest*", "permanent": true },
+    { "source": "/formation/8ea1c6ef-d7a6-4fc6-958c-03a369251434/:rest*", "destination": "/formation/lutte-contre-incendie/:rest*", "permanent": true },
+    { "source": "/formation/88d74f67-1fce-4004-902d-bf7476ed97fc/:rest*", "destination": "/formation/secours-technique/:rest*", "permanent": true },
+    { "source": "/formation/ce1ec79f-9576-43bf-b129-3f21b8c45952/:rest*", "destination": "/formation/equipier-premiere-intervention/:rest*", "permanent": true },
+    { "source": "/nl/formation/366afffa-0a7e-440a-a511-71685ff01333/:rest*", "destination": "/nl/formation/aide-medicale-urgente/:rest*", "permanent": true },
+    { "source": "/nl/formation/8ea1c6ef-d7a6-4fc6-958c-03a369251434/:rest*", "destination": "/nl/formation/lutte-contre-incendie/:rest*", "permanent": true },
+    { "source": "/nl/formation/88d74f67-1fce-4004-902d-bf7476ed97fc/:rest*", "destination": "/nl/formation/secours-technique/:rest*", "permanent": true },
+    { "source": "/nl/formation/ce1ec79f-9576-43bf-b129-3f21b8c45952/:rest*", "destination": "/nl/formation/equipier-premiere-intervention/:rest*", "permanent": true }
   ]
 }

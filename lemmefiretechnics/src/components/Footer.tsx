@@ -1,4 +1,4 @@
-import { Flame, Mail, Instagram, Phone, Youtube } from 'lucide-react';
+import { Mail, Instagram, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook

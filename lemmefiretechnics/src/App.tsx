@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import SEO from './components/SEO';
 import NotFound from './components/NotFound';
 import { langFromPath, stripLang, useLocale } from './lib/locale';
+import { getFormationDetail, getLevel } from './lib/content';
 
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
@@ -180,41 +181,41 @@ function FormationDetailWrapper() {
   const { to } = useLocale();
 
   if (!formationId) return null;
+  const { formation } = getFormationDetail(formationId);
 
   return (
     <FormationDetail
       formationId={formationId}
-      onSelectLevel={(levelData) => {
-          navigate(to(`/formation/${formationId}/level/${levelData.level}`), { state: levelData });
-      }}
-      onBack={() => navigate(-1)} 
+      // Explicit parent page, not history.back(): visitors often land here straight from Google.
+      onBack={() => navigate(to(formation ? `/formations/${formation.category}` : '/formations'))}
     />
   );
 }
 
 function LevelDetailWrapper() {
-   const { state } = useLocation(); 
-   const navigate = useNavigate();
-   const { to } = useLocale();
+  const { formationId, levelId } = useParams<{ formationId: string; levelId: string }>();
+  const navigate = useNavigate();
+  const { lang, to } = useLocale();
 
-   if (!state) {
-       useEffect(() => { navigate(-1); }, [navigate]);
-       return null; 
-   }
+  const found = formationId && levelId ? getLevel(formationId, Number(levelId)) : null;
+  if (!found) return <NotFound />;
+  const { formation, level } = found;
 
-   const handleEnroll = () => {
-       navigate(to('/contact'));
-   };
-
-   return (
-    <div className="pt-20"> 
-       <LevelDetail
-          {...state}
-          onClose={() => navigate(-1)}
-          onEnroll={handleEnroll}
-       />
+  return (
+    <div className="pt-20">
+      <LevelDetail
+        {...level}
+        formationName={lang === 'nl' ? formation.name_nl || formation.name_fr : formation.name_fr}
+        level={level.display_order}
+        imageUrl={level.image_url}
+        videoUrl={level.video_url ?? undefined}
+        galleryUrls={level.gallery_urls ?? undefined}
+        sessionsPerWeek={level.sessions_per_week ?? 0}
+        onClose={() => navigate(to(`/formation/${formation.slug}`))}
+        onEnroll={() => navigate(to('/contact'))}
+      />
     </div>
-   );
+  );
 }
 
 export default App;

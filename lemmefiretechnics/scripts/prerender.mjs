@@ -5,12 +5,10 @@
 // Writes into dist/:
 //   <route>.html       one per page, French at /, Dutch under /nl (Vercel cleanUrls
 //                       serves dist/nl/contact.html at /nl/contact, no trailing slash)
-//   spa.html            empty shell for pages that can't be prerendered (see vercel.json)
-//   404.html            served by Vercel with a real 404 status
+//   404.html            served by Vercel with a real 404 status for any unknown URL
 //   sitemap.xml         every prerendered page with its FR/NL alternates
 //
-// Formation pages come from Supabase at build time: a formation added later only gets
-// its prerendered page on the next deploy (until then it still works via spa.html).
+// Formation and level pages come from the content files in src/data.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -20,12 +18,11 @@ const SITE_URL = 'https://www.lemmefiretechnics.be';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 
-const { render, fetchAllFormationIds } = await import(
+const { render, getContentPaths } = await import(
   pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href
 );
 
 // Page paths without language prefix. Keep in sync with PAGES in src/App.tsx.
-const formationIds = await fetchAllFormationIds();
 const pages = [
   '/',
   '/contact',
@@ -33,7 +30,7 @@ const pages = [
   '/gallery',
   '/formations/firefighter',
   '/formations/civilian',
-  ...formationIds.map((id) => `/formation/${id}`),
+  ...getContentPaths(), // every /formation/<slug> and /formation/<slug>/level/<n>
 ];
 const localize = (p, lang) => (lang === 'fr' ? p : p === '/' ? '/nl' : `/nl${p}`);
 
@@ -45,18 +42,12 @@ if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.htm
 const stripFallbackTags = (html) =>
   html.replace(/\s*<title>[^<]*<\/title>/, '').replace(/\s*<meta data-rh="true"[^>]*>/g, '');
 
-// JSON inside <script>: escape "<" so data can never close the tag.
-const serialize = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
-
-async function writePage(url, outFile) {
-  const { html, head, htmlAttributes, data } = await render(url);
+async function writePage(url, outFile, rootAttrs = '') {
+  const { html, head, htmlAttributes } = await render(url);
   const page = stripFallbackTags(template)
     .replace(/<html[^>]*>/, `<html ${htmlAttributes}>`)
     .replace('</head>', `${head}\n  </head>`)
-    .replace(
-      '<div id="root"></div>',
-      `<div id="root">${html}</div>\n    <script>window.__PRERENDER_DATA__=${serialize(data)}</script>`
-    )
+    .replace('<div id="root"></div>', `<div id="root"${rootAttrs}>${html}</div>`)
     // React/Helmet write the prop name "hrefLang". HTML is case-insensitive, but some
     // SEO checkers only match the lowercase spelling.
     .replace(/ hrefLang=/g, ' hreflang=');
@@ -67,9 +58,6 @@ async function writePage(url, outFile) {
 const fileFor = (url) =>
   url === '/' ? path.join(dist, 'index.html') : path.join(dist, ...url.split('/').filter(Boolean)) + '.html';
 
-// The plain template first, before dist/index.html is overwritten by the home page.
-await fs.writeFile(path.join(dist, 'spa.html'), template);
-
 const urls = [];
 for (const p of pages) {
   for (const lang of ['fr', 'nl']) {
@@ -79,7 +67,9 @@ for (const p of pages) {
   }
 }
 
-await writePage('/404', path.join(dist, '404.html'));
+// Vercel serves this one file for every unknown URL, French or Dutch, so the browser
+// renders it afresh (src/main.tsx) instead of hydrating markup that may not match.
+await writePage('/404', path.join(dist, '404.html'), ' data-render-fresh');
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -99,4 +89,4 @@ ${pages
 `;
 await fs.writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 
-console.log(`Prerendered ${urls.length} pages (+ 404.html, spa.html, sitemap.xml)`);
+console.log(`Prerendered ${urls.length} pages (+ 404.html, sitemap.xml)`);

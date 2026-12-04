@@ -1,7 +1,7 @@
-import { forwardRef, useState, useEffect } from 'react';
-import { Send, Mail, Phone, MapPin, Loader2, ChevronDown } from 'lucide-react';
+import { forwardRef, useState } from 'react';
+import { Send, Mail, MapPin, Loader2, ChevronDown } from 'lucide-react';
 import emailjs from '@emailjs/browser';
-import { supabase } from '../lib/supabase';
+import { getAllFormations } from '../lib/content';
 import { useTranslation } from 'react-i18next'; // Import hook
 
 interface FormationOption {
@@ -23,7 +23,6 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
     message: '',
   });
 
-  const [availableFormations, setAvailableFormations] = useState<FormationOption[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
@@ -31,34 +30,12 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
   const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
   const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-  // Fetch formations dynamically based on language
-  useEffect(() => {
-    const fetchFormations = async () => {
-      try {
-        // Select both names to decide which one to use
-        const { data, error } = await supabase
-          .from('formations')
-          .select(`id, category, name_fr, name_nl`)
-          .order('name_fr');
-        
-        if (error) throw error;
-        
-        if (data) {
-          // Map to a cleaner object using the current language preference
-          const mappedData = data.map((f: any) => ({
-            id: f.id,
-            category: f.category,
-            name: currentLang === 'nl' ? f.name_nl : f.name_fr
-          }));
-          setAvailableFormations(mappedData);
-        }
-      } catch (err) {
-        console.error('Error fetching formations:', err);
-      }
-    };
-
-    fetchFormations();
-  }, [currentLang]); // Re-fetch if language changes
+  // Formations for the "specific formation" dropdown, in the current language
+  const availableFormations: FormationOption[] = getAllFormations().map((f) => ({
+    id: f.id,
+    category: f.category,
+    name: currentLang === 'nl' ? f.name_nl || f.name_fr : f.name_fr,
+  }));
 
   const getFilteredFormations = () => {
     if (formData.program === 'professional') {

@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { X, Loader2 } from 'lucide-react';
-import { usePrerenderedData } from '../lib/prerenderData';
-import { fetchGalleryRows } from '../lib/queries';
+import { X } from 'lucide-react';
+import { getGalleryRows } from '../lib/content';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 
@@ -20,6 +19,8 @@ type Category = {
 
 // Standard Fisher-Yates shuffle algorithm for truly random mixing
 // Seeded (mulberry32) so the prerendered page and the hydrated page shuffle identically.
+// Change the seed for a different (but stable) mixed order of the photos.
+const GALLERY_SEED = 20261204;
 const shuffleArray = <T,>(array: T[], seed: number): T[] => {
   let a = seed >>> 0;
   const random = () => {
@@ -111,7 +112,7 @@ export default function Gallery() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language.split('-')[0];
 
-  const { data: rows, loading } = usePrerenderedData('gallery', fetchGalleryRows);
+  const rows = getGalleryRows();
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [filter, setFilter] = useState<string>('all');
 
@@ -177,9 +178,9 @@ export default function Gallery() {
     const allImages = [...STATIC_IMAGES, ...dynamicImages];
     const uniqueImages = Array.from(new Map(allImages.map((img) => [img.url, img])).values());
 
-    return { images: shuffleArray(uniqueImages, rows?.seed ?? 1), categories: dynamicCategories };
+    return { images: shuffleArray(uniqueImages, GALLERY_SEED), categories: dynamicCategories };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, currentLang, t]);
+  }, [currentLang, t]);
 
   const filteredImages = filter === 'all'
     ? images
@@ -191,13 +192,6 @@ export default function Gallery() {
     return category ? category.label : categoryId;
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center pt-20">
-        <Loader2 className="w-10 h-10 text-red-600 animate-spin" />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">

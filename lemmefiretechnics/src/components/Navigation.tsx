@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Flame, ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
+import { ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LANG_PREF_KEY, localizePath, useLocale, type Lang } from '../lib/locale';
