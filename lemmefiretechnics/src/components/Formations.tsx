@@ -3,6 +3,7 @@ import { Users, GraduationCap, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
+import { responsiveImage } from '../lib/images';
 
 const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
   const { t } = useTranslation();
@@ -62,7 +63,7 @@ const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
 
               <div className="relative h-40 md:h-48 mb-6 rounded-xl overflow-hidden shrink-0">
                 <img
-                  src="/st_vl/car_in_truck.jpg"
+                  {...responsiveImage('/st_vl/car_in_truck.jpg', '(min-width: 768px) 50vw, 100vw')}
                   alt="Car dismantling"
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
@@ -111,7 +112,7 @@ const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
 
               <div className="relative h-40 md:h-48 mb-6 rounded-xl overflow-hidden shrink-0">
                 <img
-                  src="/cours/entreprise.jpeg"
+                  {...responsiveImage('/cours/entreprise.jpeg', '(min-width: 768px) 50vw, 100vw')}
                   alt="Civilian fire safety training"
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"

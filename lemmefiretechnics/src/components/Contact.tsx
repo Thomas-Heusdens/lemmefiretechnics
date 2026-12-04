@@ -4,6 +4,7 @@ import emailjs from '@emailjs/browser';
 import { getAllFormations } from '../lib/content';
 import { localized, type Lang } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
+import { responsiveImage } from '../lib/images';
 
 interface FormationOption {
   id: string;
@@ -145,7 +146,7 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
 
             <div className="relative flex-1 w-full min-h-[250px] lg:min-h-0 rounded-2xl overflow-hidden group">
               <img
-                  src="/groupe/group_with_masker.jpg"
+                  {...responsiveImage('/groupe/group_with_masker.jpg', '(min-width: 1024px) 40vw, 100vw')}
                   alt="group photo"
                   className="absolute inset-0 w-full h-full object-cover"
                   loading="lazy"

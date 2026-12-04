@@ -3,6 +3,7 @@ import { ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LANGS, LANG_PREF_KEY, localizePath, useLocale, type Lang } from '../lib/locale';
+import { responsiveImage } from '../lib/images';
 
 const LANG_NAMES: Record<Lang, string> = { fr: 'Français', nl: 'Nederlands', en: 'English' };
 
@@ -100,10 +101,10 @@ export default function Navigation() {
           <Link to={to('/')} onClick={closeMenus} className="flex items-center space-x-2 md:space-x-3">
           <div className="relative flex items-center justify-center">
             <img 
-              src="/logo.png" 
+              {...responsiveImage('/logo.png', '40px')} 
               alt="Lemme Fire Technics Logo" 
               className="w-8 h-8 md:w-10 md:h-10 object-contain relative z-10" 
-              loading='lazy'
+              
             />
             <div className="absolute inset-0 bg-red-600 blur-xl opacity-50"></div>
           </div>

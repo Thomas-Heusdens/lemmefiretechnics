@@ -2,6 +2,7 @@ import { Flame, Lightbulb, ChevronLeft, ChevronRight, ShieldCheck, Crosshair } f
 import { useState } from 'react';
 import BrevetsModal from './BrevetsModal';
 import { useTranslation } from 'react-i18next'; // Import translation hook
+import { responsiveImage } from '../lib/images';
 
 const chinaImages = [
   "/chine/cours_3.jpeg",
@@ -44,7 +45,7 @@ export default function WhatWeDo() {
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 mb-8">
           <div className="relative h-80 md:h-[500px] lg:h-full rounded-2xl overflow-hidden group shadow-2xl shadow-black/50">
             <img
-                src="/david/david_main.jpeg"
+                {...responsiveImage('/david/david_main.jpeg', '(min-width: 1024px) 50vw, 100vw')}
                 alt="David Leemans"
                 className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
@@ -141,7 +142,7 @@ export default function WhatWeDo() {
                   }`}
                 >
                   <img
-                    src={img}
+                    {...responsiveImage(img, '(min-width: 1024px) 50vw, 100vw')}
                     alt={`Experience China ${index + 1}`}
                     className="w-full h-full object-cover"
                     loading="lazy"

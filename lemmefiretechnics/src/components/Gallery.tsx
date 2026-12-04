@@ -4,6 +4,7 @@ import { getGalleryRows } from '../lib/content';
 import type { Lang } from '../lib/locale';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
+import { responsiveImage } from '../lib/images';
 
 type GalleryImage = {
   id: string;
@@ -38,6 +39,11 @@ const shuffleArray = <T,>(array: T[], seed: number): T[] => {
   }
   return shuffled;
 };
+
+// Thumbnail grid: 3 / 2 / 1 columns. On phones the slot is declared at 2/3 of the screen,
+// so 3x screens get ~2x density: no visible difference on a thumbnail, half the bytes
+// (the gallery is the heaviest page). The full photo opens on tap.
+const GRID_SIZES = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 67vw';
 
 // Equipment photos that aren't attached to a formation in src/data.
 const STATIC_IMAGES: (Omit<GalleryImage, 'title'> & { titles: Record<Lang, string> })[] = [
@@ -241,7 +247,7 @@ export default function Gallery() {
               className="relative group cursor-pointer overflow-hidden rounded-xl aspect-square border border-white/10 shadow-md shadow-black/50"
             >
               <img
-                src={image.url}
+                {...responsiveImage(image.url, GRID_SIZES)}
                 alt={image.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 loading="lazy"
@@ -273,7 +279,7 @@ export default function Gallery() {
             {/* Image Container */}
             <div className="flex-1 relative flex items-center justify-center bg-black">
                 <img
-                  src={selectedImage.url}
+                  {...responsiveImage(selectedImage.url, '100vw')}
                   alt={selectedImage.title}
                   className="max-h-[60vh] md:max-h-[90vh] w-full object-contain" 
                   loading="lazy"

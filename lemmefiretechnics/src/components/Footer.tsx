@@ -2,6 +2,7 @@ import { Mail, Instagram, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
+import { responsiveImage } from '../lib/images';
 
 export default function Footer() {
   const { t } = useTranslation(); // Initialize hook
@@ -20,7 +21,7 @@ export default function Footer() {
             <div className="flex items-center space-x-2 md:space-x-3 mb-4">
               <div className="relative flex-shrink-0">
                 <img 
-                  src="/logo.png" 
+                  {...responsiveImage('/logo.png', '40px')} loading="lazy" 
                   alt="Lemme Fire Technics Logo" 
                   className="w-8 h-8 md:w-10 md:h-10 object-contain relative z-10" 
                 />

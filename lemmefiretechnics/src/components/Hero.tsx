@@ -2,6 +2,7 @@ import { ArrowRight, Award, Users, BookOpen } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../lib/locale';
+import { responsiveImage } from '../lib/images';
 import BrevetsModal from './BrevetsModal';
 import { useTranslation } from 'react-i18next'; // 1. Import
 
@@ -12,7 +13,16 @@ export default function Hero() {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-      <div className="absolute inset-0 z-0" style={{ backgroundImage: 'url("/feu/hero.webp")', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <div className="absolute inset-0 z-0">
+        {/* The largest element of the home page: a real <img> (not a CSS background) so the
+            browser finds it right away and loads it first, at the size the screen needs.
+            Lowercase fetchpriority: React 18 doesn't know the camelCase prop yet. */}
+        <img
+          {...responsiveImage('/feu/hero.webp', '100vw')}
+          {...{ fetchpriority: 'high' }}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-red-900/40"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black"></div>
       </div>

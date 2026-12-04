@@ -11,6 +11,7 @@ import NotFound from './NotFound';
 
 import type { Formation, FormationLevel } from '../data/formations';
 import type { Brevet } from '../data/brevets';
+import { imageUrl, responsiveImage } from '../lib/images';
 
 interface FormationDetailProps {
   /** The formation's slug, from the URL. */
@@ -77,7 +78,7 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
     name: getContent(formation, 'name'),
     description: getContent(formation, 'description'),
     url: `${SITE_URL}${pathname}`,
-    image: formation.image_url ? `${SITE_URL}${formation.image_url}` : undefined,
+    image: formation.image_url ? `${SITE_URL}${imageUrl(formation.image_url)}` : undefined,
     inLanguage: ['fr', 'nl', 'en'],
     provider: { '@id': `${SITE_URL}/#org` },
     ...(teaches.length > 0 && { teaches }),
@@ -117,7 +118,7 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
           <div className="space-y-4 md:space-y-8">
             <div className="relative h-80 rounded-3xl overflow-hidden shadow-2xl border border-white/10">
               <img
-                src={formation.image_url}
+                {...responsiveImage(formation.image_url, '(min-width: 1024px) 50vw, 100vw')}
                 alt={getContent(formation, 'name')}
                 className="w-full h-full object-cover"
                 loading="lazy"
@@ -188,7 +189,7 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
                     className={`w-full h-full transition-opacity duration-500 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}
                   >
                     <img
-                      src={currentLevel.image_url}
+                      {...responsiveImage(currentLevel.image_url, '(min-width: 1024px) 50vw, 100vw')}
                       alt={levelName}
                       className="w-full h-full object-cover"
                       loading="lazy"

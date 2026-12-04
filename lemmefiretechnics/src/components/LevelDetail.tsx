@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { X, CheckCircle2, Calendar, Clock, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight, Target } from 'lucide-react';
 import { useTranslation } from 'react-i18next'; // 1. Import hook
 import SEO from './SEO';
+import { responsiveImage } from '../lib/images';
 
 interface LevelDetailProps {
   // DB Fields (New Multilingual Schema)
@@ -163,7 +164,7 @@ export default function LevelDetail({
               <div className="absolute inset-0">
                   <img 
                       key={imagesToUse[selectedImageIndex]}
-                      src={imagesToUse[selectedImageIndex]} 
+                      {...responsiveImage(imagesToUse[selectedImageIndex], '(min-width: 1024px) 34vw, 100vw')}
                       alt="Gallery" 
                       className="w-full h-full object-cover transition-opacity duration-500" 
                       loading="lazy"

@@ -9,6 +9,7 @@ import BrevetsModal from './BrevetsModal';
 
 import type { Formation } from '../data/formations';
 import type { Brevet } from '../data/brevets';
+import { responsiveImage } from '../lib/images';
 
 interface FormationsListProps {
   category: 'civilian' | 'firefighter';
@@ -79,7 +80,7 @@ export default function FormationsList({ category, onBack }: FormationsListProps
               >
                 <div className="relative h-56 overflow-hidden">
                   <img
-                    src={formation.image_url}
+                    {...responsiveImage(formation.image_url, '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')}
                     alt={getContent(formation, 'name')}
                     className="w-full h-full object-cover"
                     loading="lazy"
