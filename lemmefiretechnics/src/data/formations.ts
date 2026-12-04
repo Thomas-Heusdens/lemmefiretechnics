@@ -4,8 +4,12 @@
 
 export interface Formation {
   id: string;
-  /** Used in the URL: /formation/<slug>. Changing it breaks existing links (add a redirect in vercel.json). */
-  slug: string;
+  /**
+   * URL slugs: /formation/<slug> (French, also the internal id used in links),
+   * /nl/opleiding/<slug_nl>, /en/course/<slug_en>. Changing one breaks existing links:
+   * add a redirect in vercel.json.
+   */
+  slug: string; slug_nl: string; slug_en: string;
   category: 'firefighter' | 'civilian';
   name_fr: string; name_nl: string; name_en: string;
   description_fr: string; description_nl: string; description_en: string;
@@ -18,7 +22,7 @@ export interface Formation {
 export interface FormationLevel {
   id: string;
   formation_id: string;
-  /** Used in the URL: /formation/<slug>/level/<display_order>. */
+  /** Used in the URL: /formation/<slug>/niveau/<display_order> (level in English). */
   display_order: number;
   name_fr: string; name_nl: string; name_en: string;
   duration_fr: string; duration_nl: string; duration_en: string;
@@ -36,6 +40,8 @@ export const formations: Formation[] = [
   {
     "id": "366afffa-0a7e-440a-a511-71685ff01333",
     "slug": "aide-medicale-urgente",
+    "slug_nl": "dringende-geneeskundige-hulpverlening",
+    "slug_en": "emergency-first-aid",
     "name_fr": "Aide Médicale Urgente",
     "name_nl": "Dringende Geneeskundige Hulpverlening",
     "name_en": "Emergency First Aid",
@@ -52,6 +58,8 @@ export const formations: Formation[] = [
   {
     "id": "8ea1c6ef-d7a6-4fc6-958c-03a369251434",
     "slug": "lutte-contre-incendie",
+    "slug_nl": "brandbestrijding",
+    "slug_en": "firefighting",
     "name_fr": "Lutte Contre l'Incendie",
     "name_nl": "Brandbestrijding",
     "name_en": "Firefighting",
@@ -68,6 +76,8 @@ export const formations: Formation[] = [
   {
     "id": "88d74f67-1fce-4004-902d-bf7476ed97fc",
     "slug": "secours-technique",
+    "slug_nl": "technische-hulpverlening",
+    "slug_en": "technical-rescue",
     "name_fr": "Secours Technique",
     "name_nl": "Technische Hulpverlening",
     "name_en": "Technical Rescue",
@@ -84,6 +94,8 @@ export const formations: Formation[] = [
   {
     "id": "ce1ec79f-9576-43bf-b129-3f21b8c45952",
     "slug": "equipier-premiere-intervention",
+    "slug_nl": "eerste-interventieploeg",
+    "slug_en": "first-response-fire-team",
     "name_fr": "Équipier de Première Intervention",
     "name_nl": "Eerste Interventieploeglid",
     "name_en": "First Response Fire Team",

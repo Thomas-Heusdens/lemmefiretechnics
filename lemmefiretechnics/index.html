@@ -5,30 +5,33 @@
     <link rel="icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Prerendered pages get their title, meta and hreflang links here (scripts/prerender.mjs). -->
+    <!--app-head-->
+
     <!--
-      Language redirect, before anything paints. French is at /, Dutch at /nl/, English at /en/.
+      Language redirect, before anything paints. French is at /, Dutch at /nl/, English at /en/,
+      and URLs are translated, so the target is read from this page's own hreflang links above.
       - A language picked in the switcher (localStorage "lft_lang", see src/lib/locale.ts) always wins.
-      - Otherwise a Dutch browser landing on a French URL goes to the Dutch page.
+      - Otherwise a Dutch browser landing on a French page goes to the Dutch page.
       - English browsers are NOT redirected: Googlebot renders pages with an English browser,
         and many Belgians use one while reading French or Dutch.
       Crawlers have no stored choice and no Dutch browser language, so they are never redirected
-      and can index every version.
+      and can index every version. Pages without hreflang links (404, dev server) never redirect.
     -->
     <script>
       (function () {
         try {
-          var p = location.pathname;
-          var m = /^\/(nl|en)(\/|$)/.exec(p);
+          var m = /^\/(nl|en)(\/|$)/.exec(location.pathname);
           var cur = m ? m[1] : 'fr';
           var pref = localStorage.getItem('lft_lang');
           if (!pref && cur === 'fr') {
             var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
             if (/^nl/i.test(n)) pref = 'nl';
           }
-          if (!pref || pref === cur || !/^(fr|nl|en)$/.test(pref)) return;
-          var base = cur === 'fr' ? p : p.slice(3) || '/';
-          var target = pref === 'fr' ? base : '/' + pref + (base === '/' ? '' : base);
-          location.replace(target + location.search + location.hash);
+          if (!pref || pref === cur) return;
+          var hreflang = { fr: 'fr-BE', nl: 'nl-BE', en: 'en' }[pref];
+          var link = hreflang && document.querySelector('link[rel="alternate"][hreflang="' + hreflang + '"]');
+          if (link) location.replace(new URL(link.href).pathname + location.search + location.hash);
         } catch (e) {}
       })();
     </script>

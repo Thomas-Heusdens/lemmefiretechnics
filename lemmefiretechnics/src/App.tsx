@@ -3,7 +3,7 @@ import { Routes, Route, useLocation, useNavigate, useParams } from 'react-router
 import { useTranslation } from 'react-i18next';
 import SEO from './components/SEO';
 import NotFound from './components/NotFound';
-import { LANGS, langFromPath, localizePath, localized, stripLang, useLocale } from './lib/locale';
+import { LANGS, internalSegment, internalSlug, langFromPath, localizePath, localized, stripLang, useLocale } from './lib/locale';
 import { getFormationDetail, getLevel } from './lib/content';
 
 import Navigation from './components/Navigation';
@@ -98,7 +98,8 @@ function Home() {
 }
 
 // --- MAIN APP COMPONENT ---
-// Pages, without their language prefix. Each one also exists under /nl and /en (see Routes below).
+// Pages as internal paths (see src/lib/locale.ts). Each one is registered once per language,
+// with its translated URL: /galerie, /nl/galerij, /en/gallery… (see Routes below).
 // Keep in sync with the route list in scripts/prerender.mjs.
 const PAGES: { path: string; element: JSX.Element }[] = [
   { path: '/', element: <Home /> },
@@ -141,10 +142,7 @@ function App() {
 
       <div className="flex-1">
         <Routes>
-          {PAGES.map(({ path, element }) => (
-            <Route key={path} path={path} element={element} />
-          ))}
-          {LANGS.filter((l) => l !== 'fr').flatMap((l) =>
+          {LANGS.flatMap((l) =>
             PAGES.map(({ path, element }) => (
               <Route key={`${l}${path}`} path={localizePath(path, l)} element={element} />
             ))
@@ -160,9 +158,11 @@ function App() {
 
 // --- WRAPPERS ---
 function FormationsListWrapper() {
-  const { category } = useParams<{ category: 'civilian' | 'firefighter' }>();
+  const params = useParams<{ category: string }>();
   const navigate = useNavigate();
-  const { to } = useLocale();
+  const { lang, to } = useLocale();
+  // The URL holds the translated category (pompiers, brandweer, firefighters…).
+  const category = params.category && internalSegment(params.category, lang);
 
   // Unknown category: real 404 instead of a silent redirect home
   if (category !== 'civilian' && category !== 'firefighter') {
@@ -178,11 +178,13 @@ function FormationsListWrapper() {
 }
 
 function FormationDetailWrapper() {
-  const { formationId } = useParams<{ formationId: string }>();
+  const params = useParams<{ formationId: string }>();
   const navigate = useNavigate();
-  const { to } = useLocale();
+  const { lang, to } = useLocale();
 
-  if (!formationId) return null;
+  // The URL holds the slug of its own language; components work with the French (internal) one.
+  const formationId = params.formationId && internalSlug(params.formationId, lang);
+  if (!formationId) return <NotFound />;
   const { formation } = getFormationDetail(formationId);
 
   return (
@@ -195,9 +197,11 @@ function FormationDetailWrapper() {
 }
 
 function LevelDetailWrapper() {
-  const { formationId, levelId } = useParams<{ formationId: string; levelId: string }>();
+  const params = useParams<{ formationId: string; levelId: string }>();
   const navigate = useNavigate();
   const { lang, to } = useLocale();
+  const formationId = params.formationId && internalSlug(params.formationId, lang);
+  const levelId = params.levelId;
 
   const found = formationId && levelId ? getLevel(formationId, Number(levelId)) : null;
   if (!found) return <NotFound />;

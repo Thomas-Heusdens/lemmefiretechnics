@@ -18,11 +18,12 @@ const SITE_URL = 'https://www.lemmefiretechnics.be';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 
-const { render, getContentPaths } = await import(
+const { render, getContentPaths, localizePath: localize, LANGS, HREFLANG } = await import(
   pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href
 );
 
-// Page paths without language prefix. Keep in sync with PAGES in src/App.tsx.
+// Internal page paths (src/lib/locale.ts): localize() turns each into its translated URL
+// per language. Keep in sync with PAGES in src/App.tsx.
 const pages = [
   '/',
   '/contact',
@@ -32,13 +33,10 @@ const pages = [
   '/formations/civilian',
   ...getContentPaths(), // every /formation/<slug> and /formation/<slug>/level/<n>
 ];
-// Same rules as src/lib/locale.ts.
-const LANGS = ['fr', 'nl', 'en'];
-const HREFLANG = { fr: 'fr-BE', nl: 'nl-BE', en: 'en' };
-const localize = (p, lang) => (lang === 'fr' ? p : p === '/' ? `/${lang}` : `/${lang}${p}`);
-
 const template = await fs.readFile(path.join(dist, 'index.html'), 'utf-8');
-if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.html: root element not found');
+for (const marker of ['<div id="root"></div>', '<!--app-head-->']) {
+  if (!template.includes(marker)) throw new Error(`dist/index.html: ${marker} not found`);
+}
 
 // Fallback tags that Helmet would replace in the browser: dropped from prerendered pages,
 // which get their own per-page tags instead.
@@ -49,7 +47,8 @@ async function writePage(url, outFile, rootAttrs = '') {
   const { html, head, htmlAttributes } = await render(url);
   const page = stripFallbackTags(template)
     .replace(/<html[^>]*>/, `<html ${htmlAttributes}>`)
-    .replace('</head>', `${head}\n  </head>`)
+    // Before the language-redirect script in index.html, which reads the hreflang links.
+    .replace('<!--app-head-->', head)
     .replace('<div id="root"></div>', `<div id="root"${rootAttrs}>${html}</div>`)
     // React/Helmet write the prop name "hrefLang". HTML is case-insensitive, but some
     // SEO checkers only match the lowercase spelling.
