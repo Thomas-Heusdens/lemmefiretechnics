@@ -187,5 +187,23 @@
     "title": "Pagina niet gevonden",
     "text": "Deze pagina bestaat niet of werd verplaatst.",
     "back": "Terug naar de startpagina"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "Met uw toestemming gebruiken we cookies van Google om bezoeken te tellen en onze advertentiecampagnes te meten. Zonder toestemming wordt niets geplaatst en werkt de site precies hetzelfde.",
+    "necessary_title": "Noodzakelijk",
+    "necessary_text": "Uw taal- en cookiekeuze, opgeslagen op dit toestel. Geen cookie, niets wordt gedeeld.",
+    "always_on": "Altijd actief",
+    "analytics_title": "Statistieken (Google Analytics)",
+    "analytics_text": "Bekeken pagina's en herkomst van bezoekers, in totaalcijfers. Cookies _ga en _ga_*, 2 jaar bewaard.",
+    "ads_title": "Advertentiemeting (Google Ads)",
+    "ads_text": "Nagaan of onze Google-advertenties tot een contactaanvraag leiden. Cookies _gcl_*, 90 dagen bewaard.",
+    "google_note": "Deze cookies worden geplaatst door Google Ireland Ltd.",
+    "google_link": "Hoe Google cookies gebruikt",
+    "refuse": "Weigeren",
+    "accept": "Accepteren",
+    "customize": "Aanpassen",
+    "save": "Mijn keuze opslaan",
+    "footer_link": "Cookies"
   }
 }

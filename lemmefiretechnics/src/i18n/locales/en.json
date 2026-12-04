@@ -187,5 +187,23 @@
     "title": "Page not found",
     "text": "This page does not exist or has been moved.",
     "back": "Back to home"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "With your consent, we use Google cookies to count visits and measure our ad campaigns. Without it, nothing is stored and the site works exactly the same.",
+    "necessary_title": "Necessary",
+    "necessary_text": "Your language and cookie choices, stored on this device. No cookie, nothing shared.",
+    "always_on": "Always on",
+    "analytics_title": "Statistics (Google Analytics)",
+    "analytics_text": "Pages viewed and where visitors come from, as overall figures. Cookies _ga and _ga_*, kept for 2 years.",
+    "ads_title": "Ad measurement (Google Ads)",
+    "ads_text": "Whether our Google ads lead to a contact request. Cookies _gcl_*, kept for 90 days.",
+    "google_note": "These cookies are set by Google Ireland Ltd.",
+    "google_link": "How Google uses cookies",
+    "refuse": "Refuse",
+    "accept": "Accept",
+    "customize": "Customise",
+    "save": "Save my choices",
+    "footer_link": "Cookies"
   }
 }

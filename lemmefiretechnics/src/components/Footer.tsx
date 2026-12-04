@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLocale } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
 import { responsiveImage } from '../lib/images';
+import { OPEN_CONSENT_EVENT } from '../lib/consent';
 
 export default function Footer() {
   const { t } = useTranslation(); // Initialize hook
@@ -124,6 +125,14 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-gray-500 text-sm">
               &copy; {new Date().getFullYear()} LEMME FIRE TECHNICS. {t('footer.copyright')}
+              {' · '}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+                className="underline hover:text-gray-300 transition-colors"
+              >
+                {t('cookies.footer_link')}
+              </button>
             </p>
             <p className="text-gray-500 text-sm">
                 {t('footer.created_by')}{' '}

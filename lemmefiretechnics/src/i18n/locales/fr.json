@@ -187,5 +187,23 @@
     "title": "Page introuvable",
     "text": "Cette page n'existe pas ou a été déplacée.",
     "back": "Retour à l'accueil"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "Avec votre accord, nous utilisons des cookies de Google pour compter les visites et mesurer nos campagnes publicitaires. Sans accord, rien n'est installé et le site fonctionne exactement de la même façon.",
+    "necessary_title": "Nécessaires",
+    "necessary_text": "Votre choix de langue et de cookies, enregistré sur cet appareil. Aucun cookie, rien n'est partagé.",
+    "always_on": "Toujours actifs",
+    "analytics_title": "Statistiques (Google Analytics)",
+    "analytics_text": "Pages consultées et provenance des visiteurs, en chiffres globaux. Cookies _ga et _ga_*, conservés 2 ans.",
+    "ads_title": "Mesure publicitaire (Google Ads)",
+    "ads_text": "Savoir si nos annonces Google mènent à une demande de contact. Cookies _gcl_*, conservés 90 jours.",
+    "google_note": "Ces cookies sont déposés par Google Ireland Ltd.",
+    "google_link": "Comment Google utilise les cookies",
+    "refuse": "Refuser",
+    "accept": "Accepter",
+    "customize": "Personnaliser",
+    "save": "Enregistrer mes choix",
+    "footer_link": "Cookies"
   }
 }

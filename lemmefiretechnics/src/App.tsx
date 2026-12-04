@@ -11,6 +11,7 @@ import Hero from './components/Hero';
 import WhatWeDo from './components/WhatWeDo';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CookieConsent from './components/CookieConsent';
 import Gallery from './components/Gallery';
 import FormationsList from './components/FormationsList';
 import FormationDetail from './components/FormationDetail';
@@ -152,6 +153,7 @@ function App() {
       </div>
 
       <Footer />
+      <CookieConsent />
     </div>
   );
 }
