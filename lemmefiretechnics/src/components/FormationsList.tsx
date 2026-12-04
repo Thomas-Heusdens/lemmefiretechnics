@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { ArrowRight, Lock, Loader2, ChevronLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 import BrevetsModal from './BrevetsModal';
@@ -29,11 +30,10 @@ interface Brevet {
 
 interface FormationsListProps {
   category: 'civilian' | 'firefighter';
-  onSelectFormation: (formationId: string) => void;
   onBack: () => void;
 }
 
-export default function FormationsList({ category, onSelectFormation, onBack }: FormationsListProps) {
+export default function FormationsList({ category, onBack }: FormationsListProps) {
   const [formations, setFormations] = useState<Formation[]>([]);
   const [brevets, setBrevets] = useState<Record<string, Brevet>>({});
   const [loading, setLoading] = useState(true);
@@ -190,10 +190,10 @@ export default function FormationsList({ category, onSelectFormation, onBack }: 
                   )}
 
                   <div className="mt-auto">
-                    <div onClick={() => onSelectFormation(formation.id)} className="w-full cursor-pointer py-3 bg-white/5 hover:bg-red-600 text-white font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group/btn border border-white/5 hover:border-red-500">
+                    <Link to={`/formation/${formation.id}`} className="w-full py-3 bg-white/5 hover:bg-red-600 text-white font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group/btn border border-white/5 hover:border-red-500">
                       <span className="mr-2">{t('formations_list.see_details', 'Voir les détails')}</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                    </div>
+                    </Link>
                   </div>
                 </div>
               </div>

@@ -16,31 +16,58 @@
     </script>
     <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/183df0ea8c622ab122e68c40/script.js"></script>
     
+    <meta name="theme-color" content="#dc2626" />
+
+    <!--
+      Fallback tags for crawlers and link previews that don't run JavaScript.
+      data-rh="true" lets react-helmet-async (src/components/SEO.tsx) replace them
+      per page instead of adding duplicates next to them.
+    -->
     <title>Lemme Fire Technics</title>
-    <meta name="description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils. Découvrez nos cours certifiés en Belgique." />
-    
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.lemmefiretechnics.be/" />
-    <meta property="og:title" content="Lemme Fire Technics - Formation Incendie & Secours" />
-    <meta property="og:description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils. Découvrez nos cours certifiés en Belgique." />
-    <meta property="og:image" content="https://www.lemmefiretechnics.be/feu/hero.webp" />
+    <meta data-rh="true" name="description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils. Découvrez nos cours certifiés en Belgique." />
 
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.lemmefiretechnics.be/" />
-    <meta property="twitter:title" content="Lemme Fire Technics" />
-    <meta property="twitter:description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils." />
-    <meta property="twitter:image" content="https://www.lemmefiretechnics.be/feu/hero.webp" />
+    <meta data-rh="true" property="og:type" content="website" />
+    <meta data-rh="true" property="og:site_name" content="Lemme Fire Technics" />
+    <meta data-rh="true" property="og:url" content="https://www.lemmefiretechnics.be/" />
+    <meta data-rh="true" property="og:title" content="Lemme Fire Technics - Formation Incendie & Secours" />
+    <meta data-rh="true" property="og:description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils. Découvrez nos cours certifiés en Belgique." />
+    <meta data-rh="true" property="og:image" content="https://www.lemmefiretechnics.be/og-default.jpg" />
+    <meta data-rh="true" property="og:locale" content="fr_BE" />
 
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:title" content="Lemme Fire Technics - Formation Incendie & Secours" />
+    <meta data-rh="true" name="twitter:description" content="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils." />
+    <meta data-rh="true" name="twitter:image" content="https://www.lemmefiretechnics.be/og-default.jpg" />
+
+    <!-- The one and only organisation schema: SEO.tsx deliberately doesn't output any. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "LEMME FIRE TECHNICS",
-      "url": "https://www.lemmefiretechnics.be",
-      "logo": "https://www.lemmefiretechnics.be/logo.png", 
-      "sameAs": [
-        "https://www.instagram.com/lemmefiretechnics/",
-        "https://www.youtube.com/@Lemmefiretechnics"
+      "@graph": [
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://www.lemmefiretechnics.be/#org",
+          "name": "Lemme Fire Technics",
+          "url": "https://www.lemmefiretechnics.be/",
+          "logo": "https://www.lemmefiretechnics.be/logo.png",
+          "image": "https://www.lemmefiretechnics.be/og-default.jpg",
+          "description": "Formations en sécurité incendie et secours pour pompiers professionnels, entreprises et particuliers en Belgique.",
+          "email": "david.leemans@fire.brussels",
+          "address": { "@type": "PostalAddress", "addressCountry": "BE" },
+          "areaServed": { "@type": "Country", "name": "Belgique" },
+          "founder": { "@id": "https://www.lemmefiretechnics.be/#david" },
+          "sameAs": [
+            "https://www.instagram.com/lemmefiretechnics/",
+            "https://www.youtube.com/@Lemmefiretechnics"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.lemmefiretechnics.be/#david",
+          "name": "David Leemans",
+          "jobTitle": "Sergent pompier et formateur en sécurité incendie",
+          "worksFor": { "@id": "https://www.lemmefiretechnics.be/#org" }
+        }
       ]
     }
     </script>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Flame, ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 export default function Navigation() {
@@ -11,13 +11,12 @@ export default function Navigation() {
   const [isLangOpen, setIsLangOpen] = useState(false); 
   
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef<HTMLAnchorElement>(null);
   
   // Refs pour le dropdown langue
   const langDropdownRef = useRef<HTMLDivElement>(null);
   const langButtonRef = useRef<HTMLButtonElement>(null);
 
-  const navigate = useNavigate();
   const location = useLocation();
   const { t, i18n } = useTranslation(); // Hook de traduction
 
@@ -68,8 +67,8 @@ export default function Navigation() {
     };
   }, [isFormationOpen, isLangOpen]);
 
-  const handleNavClick = (path: string) => {
-    navigate(path);
+  // Menu items are real <Link>s (crawlable hrefs); clicking one only needs to close the menus.
+  const closeMenus = () => {
     setIsMobileMenuOpen(false);
     setIsFormationOpen(false);
   };
@@ -85,7 +84,7 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           
-          <div className="flex items-center space-x-2 md:space-x-3 cursor-pointer" onClick={() => handleNavClick('/')}>
+          <Link to="/" onClick={closeMenus} className="flex items-center space-x-2 md:space-x-3">
           <div className="relative flex items-center justify-center">
             <img 
               src="/logo.png" 
@@ -98,34 +97,34 @@ export default function Navigation() {
           <span className="text-base md:text-xl font-bold bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent truncate">
             LEMME FIRE TECHNICS
           </span>
-        </div>
+        </Link>
 
           {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => handleNavClick('/')}
+            <Link
+              to="/" onClick={closeMenus}
               className={`text-sm font-medium transition-colors ${
                 location.pathname === '/' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
               }`}
             >
               {t('nav.home')}
-            </button>
+            </Link>
 
             <div
               className="relative"
               onMouseEnter={() => setIsFormationOpen(true)}
               onMouseLeave={() => setIsFormationOpen(false)}
             >
-              <button
+              <Link
                 ref={buttonRef}
-                onClick={() => handleNavClick('/formations')}
+                to="/formations" onClick={closeMenus}
                 className={`flex items-center space-x-1 text-sm font-medium transition-colors ${
                   isFormationsActive ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
                 }`}
               >
                 <span>{t('nav.formations')}</span>
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isFormationOpen ? 'rotate-180' : ''}`} />
-              </button>
+              </Link>
 
               {isFormationOpen && (
                 <div
@@ -133,40 +132,40 @@ export default function Navigation() {
                   className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-48"
                 >
                   <div className="bg-gray-900 border border-red-900/30 rounded-lg shadow-xl shadow-black/50 overflow-hidden">
-                    <button
-                      onClick={() => handleNavClick('/formations/firefighter')}
-                      className="w-full text-center px-4 py-3 text-sm text-gray-300 hover:bg-red-900/20 hover:text-red-400 transition-colors border-b border-gray-800"
+                    <Link
+                      to="/formations/firefighter" onClick={closeMenus}
+                      className="block w-full text-center px-4 py-3 text-sm text-gray-300 hover:bg-red-900/20 hover:text-red-400 transition-colors border-b border-gray-800"
                     >
                       {t('nav.firefighters')}
-                    </button>
-                    <button
-                      onClick={() => handleNavClick('/formations/civilian')}
-                      className="w-full text-center px-4 py-3 text-sm text-gray-300 hover:bg-red-900/20 hover:text-red-400 transition-colors"
+                    </Link>
+                    <Link
+                      to="/formations/civilian" onClick={closeMenus}
+                      className="block w-full text-center px-4 py-3 text-sm text-gray-300 hover:bg-red-900/20 hover:text-red-400 transition-colors"
                     >
                       {t('nav.civilians')}
-                    </button>
+                    </Link>
                   </div>
                 </div>
               )}
             </div>
 
-            <button
-              onClick={() => handleNavClick('/gallery')}
+            <Link
+              to="/gallery" onClick={closeMenus}
               className={`text-sm font-medium transition-colors ${
                 location.pathname === '/gallery' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
               }`}
             >
               {t('nav.gallery')}
-            </button>
+            </Link>
 
-            <button
-              onClick={() => handleNavClick('/contact')}
+            <Link
+              to="/contact" onClick={closeMenus}
               className={`text-sm font-medium transition-colors ${
                 location.pathname === '/contact' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
               }`}
             >
               {t('nav.contact')}
-            </button>
+            </Link>
 
             {/* --- LANGUE DROPDOWN (DESKTOP) --- */}
             <div className="relative ml-4">
@@ -230,32 +229,32 @@ export default function Navigation() {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-black/95 border-t border-red-900/30 backdrop-blur-xl animate-in slide-in-from-top-5 duration-200">
           <div className="px-4 py-8 flex flex-col items-center space-y-6">
-            <button onClick={() => handleNavClick('/')} className="text-lg font-medium tracking-wide text-gray-300">
+            <Link to="/" onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
               {t('nav.home')}
-            </button>
+            </Link>
             <div className="w-12 h-px bg-gray-800/80"></div>
             <div className="flex flex-col items-center space-y-4">
-              <button
-                onClick={() => handleNavClick('/formations')}
+              <Link
+                to="/formations" onClick={closeMenus}
                 className="text-xs font-semibold text-gray-500 hover:text-red-400 uppercase tracking-[0.2em] transition-colors"
               >
                 {t('nav.formations')}
-              </button>
-              <button onClick={() => handleNavClick('/formations/firefighter')} className="text-lg font-medium text-gray-300">
+              </Link>
+              <Link to="/formations/firefighter" onClick={closeMenus} className="text-lg font-medium text-gray-300">
                 {t('nav.firefighters')}
-              </button>
-              <button onClick={() => handleNavClick('/formations/civilian')} className="text-lg font-medium text-gray-300">
+              </Link>
+              <Link to="/formations/civilian" onClick={closeMenus} className="text-lg font-medium text-gray-300">
                 {t('nav.civilians')}
-              </button>
+              </Link>
             </div>
             <div className="w-12 h-px bg-gray-800/80"></div>
-            <button onClick={() => handleNavClick('/gallery')} className="text-lg font-medium tracking-wide text-gray-300">
+            <Link to="/gallery" onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
               {t('nav.gallery')}
-            </button>
+            </Link>
             <div className="w-12 h-px bg-gray-800/80"></div>
-            <button onClick={() => handleNavClick('/contact')} className="text-lg font-medium tracking-wide text-gray-300">
+            <Link to="/contact" onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
               {t('nav.contact')}
-            </button>
+            </Link>
           </div>
         </div>
       )}

@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 interface SEOProps {
@@ -8,69 +9,46 @@ interface SEOProps {
   type?: 'website' | 'article';
 }
 
+export const SITE_URL = 'https://www.lemmefiretechnics.be';
+const SITE_NAME = 'Lemme Fire Technics';
+const DEFAULT_IMAGE = '/og-default.jpg';
+
+// The organisation JSON-LD lives once, statically, in index.html.
+// Helmet replaces the static tags in index.html that carry data-rh="true",
+// so each page ends up with exactly one title/description/canonical/og set.
 export default function SEO({ title, description, image, type = 'website' }: SEOProps) {
   const { i18n } = useTranslation();
+  const { pathname } = useLocation();
   const currentLang = i18n.language.split('-')[0]; // 'fr' or 'nl'
-  
-  // ⚠️ CHANGE THIS to your real domain when you buy it
-  const siteUrl = 'https://lemmefiretechnics.vercel.app'; 
-  const siteName = 'Lemme Fire Technics';
-  
-  // Logic: Only add suffix if the title is NOT the site name
-  const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 
-  // Default image if a specific page doesn't have one
-  const metaImage = image ? (image.startsWith('http') ? image : `${siteUrl}${image}`) : `${siteUrl}/og-default.jpg`;
+  const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
 
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "name": "Lemme Fire Technics",
-    "url": siteUrl,
-    "logo": `${siteUrl}/logo.png`,
-    "description": "Formation et éducation professionnelles à la sécurité incendie.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "BE"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+32-456-789-012",
-      "contactType": "customer service"
-    }
-  };
+  // Path only: query strings (gclid, utm_*, fbclid…) and hashes must never end up in the canonical.
+  const pageUrl = `${SITE_URL}${pathname}`;
+
+  const imagePath = image ?? DEFAULT_IMAGE;
+  const metaImage = imagePath.startsWith('http') ? imagePath : `${SITE_URL}${imagePath}`;
 
   return (
     <Helmet>
-      {/* 1. Dynamic HTML Attributes */}
       <html lang={currentLang} />
-      
-      {/* 2. Standard Metadata */}
+
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <meta name="robots" content="index, follow" />
-      <meta name="theme-color" content="#dc2626" />
-      <link rel="canonical" href={window.location.href} />
+      <link rel="canonical" href={pageUrl} />
 
-      {/* 3. Open Graph (Facebook, LinkedIn, WhatsApp) */}
       <meta property="og:type" content={type} />
-      <meta property="og:site_name" content={siteName} />
+      <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={metaImage} />
-      <meta property="og:url" content={window.location.href} />
-      <meta property="og:locale" content={currentLang === 'fr' ? 'fr_BE' : 'nl_BE'} />
+      <meta property="og:url" content={pageUrl} />
+      <meta property="og:locale" content={currentLang === 'nl' ? 'nl_BE' : 'fr_BE'} />
 
-      {/* 4. Twitter Cards */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={metaImage} />
-
-      {/* 5. JSON-LD Schema Script */}
-      <script type="application/ld+json">
-        {JSON.stringify(schemaData)}
-      </script>
     </Helmet>
   );
 }

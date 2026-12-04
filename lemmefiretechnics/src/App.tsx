@@ -69,14 +69,6 @@ function Home() {
     return () => clearInterval(id);
   }, [location]);
 
-  const scrollToFormations = () => scrollToRef(formationsRef);
-  const scrollToContact = () => scrollToRef(contactRef);
-
-  const navigate = useNavigate();
-  const handleCategorySelect = (category: 'civilian' | 'firefighter') => {
-     navigate(`/formations/${category}`);
-  };
-
   const pageSeo =
     location.pathname === '/contact'
       ? { title: t('seo.contact.title'), description: t('seo.contact.description') }
@@ -90,15 +82,10 @@ function Home() {
         title={pageSeo.title}
         description={pageSeo.description}
       />
-      <Hero 
-        onScrollToContact={scrollToContact} 
-        onScrollToFormations={scrollToFormations} 
-      />
+      {/* Hero CTAs link to /formations and /contact; the effect above scrolls to the section. */}
+      <Hero />
       <WhatWeDo />
-      <Formations 
-        ref={formationsRef} 
-        onCategorySelect={handleCategorySelect}
-      />
+      <Formations ref={formationsRef} />
       <div ref={contactRef}>
         <Contact />
       </div>
@@ -119,13 +106,10 @@ function App() {
 
   return (
     <div className="min-h-screen bg-black flex flex-col">
-      {/* 5. INSERT GLOBAL FALLBACK SEO HERE 
-          This ensures every page has at least a basic title/image if you forget to add specific ones.
-      */}
-      <SEO 
-        title="Lemme Fire Technics" 
+      {/* Global fallback: page-level <SEO> components further down override these tags. */}
+      <SEO
+        title="Lemme Fire Technics"
         description="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils."
-        image="/og-default.jpg"
       />
 
       <Navigation />
@@ -161,7 +145,6 @@ function FormationsListWrapper() {
   return (
     <FormationsList
       category={category}
-      onSelectFormation={(id) => navigate(`/formation/${id}`)}
       onBack={() => navigate('/')}
     />
   );
