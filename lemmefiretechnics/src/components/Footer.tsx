@@ -1,9 +1,11 @@
 import { Flame, Mail, Instagram, Phone, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLocale } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
 
 export default function Footer() {
   const { t } = useTranslation(); // Initialize hook
+  const { to } = useLocale();
 
   // Footer links are real <Link>s so crawlers can follow them; scroll to top like before.
   const scrollTop = () => window.scrollTo(0, 0);
@@ -39,7 +41,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  to="/"
+                  to={to('/')}
                   onClick={scrollTop}
                   className="text-gray-400 hover:text-red-400 text-sm transition-colors"
                 >
@@ -48,7 +50,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/formations/firefighter"
+                  to={to('/formations/firefighter')}
                   onClick={scrollTop}
                   className="text-gray-400 hover:text-red-400 text-sm transition-colors"
                 >
@@ -57,7 +59,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/formations/civilian"
+                  to={to('/formations/civilian')}
                   onClick={scrollTop}
                   className="text-gray-400 hover:text-red-400 text-sm transition-colors"
                 >
@@ -66,7 +68,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/gallery"
+                  to={to('/gallery')}
                   onClick={scrollTop}
                   className="text-gray-400 hover:text-red-400 text-sm transition-colors"
                 >

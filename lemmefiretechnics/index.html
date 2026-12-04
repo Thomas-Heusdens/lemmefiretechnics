@@ -5,6 +5,30 @@
     <link rel="icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!--
+      Language redirect, before anything paints. French is at /, Dutch at /nl/.
+      - A language picked in the switcher (localStorage "lft_lang", see src/lib/locale.ts) always wins.
+      - Otherwise a Dutch browser landing on a French URL goes to the Dutch page.
+      Crawlers have no stored choice and no Dutch browser language, so they are never redirected
+      and can index both versions.
+    -->
+    <script>
+      (function () {
+        try {
+          var p = location.pathname;
+          var isNl = p === '/nl' || p.indexOf('/nl/') === 0;
+          var pref = localStorage.getItem('lft_lang');
+          if (!pref) {
+            var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            if (/^nl/i.test(n) && !isNl) pref = 'nl';
+          }
+          var rest = location.search + location.hash;
+          if (pref === 'nl' && !isNl) location.replace('/nl' + (p === '/' ? '' : p) + rest);
+          else if (pref === 'fr' && isNl) location.replace((p.slice(3) || '/') + rest);
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-T03Z8QFS50"></script>
     <script>

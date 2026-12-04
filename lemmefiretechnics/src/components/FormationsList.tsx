@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
+import { useState } from 'react';
+import { usePrerenderedData } from '../lib/prerenderData';
+import { fetchFormationsList } from '../lib/queries';
+import { useLocale } from '../lib/locale';
 import { ArrowRight, Lock, Loader2, ChevronLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -34,9 +36,12 @@ interface FormationsListProps {
 }
 
 export default function FormationsList({ category, onBack }: FormationsListProps) {
-  const [formations, setFormations] = useState<Formation[]>([]);
-  const [brevets, setBrevets] = useState<Record<string, Brevet>>({});
-  const [loading, setLoading] = useState(true);
+  const { data, loading } = usePrerenderedData(`formations-list:${category}`, () =>
+    fetchFormationsList(category)
+  );
+  const formations = (data?.formations ?? []) as Formation[];
+  const brevets = (data?.brevets ?? {}) as Record<string, Brevet>;
+  const { to } = useLocale();
   const [isModalOpen, setIsModalOpen] = useState(false);
   
   const { t, i18n } = useTranslation();
@@ -51,46 +56,6 @@ export default function FormationsList({ category, onBack }: FormationsListProps
     const val = obj[`${field}_${currentLang}`];
     return val || obj[`${field}_fr`]; // Fallback to FR if NL is missing
   };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const { data: formationsData } = await supabase
-          .from('formations')
-          .select('*')
-          .eq('category', category)
-          .order('name_fr'); // Default order
-
-        if (formationsData) {
-          setFormations(formationsData);
-
-          const brevetsSet = new Set(
-            formationsData.filter(f => f.brevet_id).map(f => f.brevet_id)
-          );
-
-          if (brevetsSet.size > 0) {
-            const { data: brevetsData } = await supabase
-              .from('brevets')
-              .select('*')
-              .in('id', Array.from(brevetsSet));
-
-            if (brevetsData) {
-              const brevetsMap = Object.fromEntries(
-                brevetsData.map(b => [b.id, b])
-              );
-              setBrevets(brevetsMap);
-            }
-          }
-        }
-      } catch (error) {
-        console.error('Error loading formations:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [category]);
 
   if (loading) {
     return (
@@ -190,7 +155,7 @@ export default function FormationsList({ category, onBack }: FormationsListProps
                   )}
 
                   <div className="mt-auto">
-                    <Link to={`/formation/${formation.id}`} className="w-full py-3 bg-white/5 hover:bg-red-600 text-white font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group/btn border border-white/5 hover:border-red-500">
+                    <Link to={to(`/formation/${formation.id}`)} className="w-full py-3 bg-white/5 hover:bg-red-600 text-white font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group/btn border border-white/5 hover:border-red-500">
                       <span className="mr-2">{t('formations_list.see_details', 'Voir les détails')}</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
                     </Link>

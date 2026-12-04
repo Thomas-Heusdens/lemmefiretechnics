@@ -1,10 +1,12 @@
 import { forwardRef } from 'react';
 import { Users, GraduationCap, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLocale } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
 
 const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
   const { t } = useTranslation();
+  const { to } = useLocale();
 
   // Helper to render check list items
   const renderListItem = (text: string, colorClass: string) => (
@@ -78,7 +80,7 @@ const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
               </div>
               
               <Link
-                to="/formations/firefighter"
+                to={to('/formations/firefighter')}
                 className="block text-center w-full py-3 md:py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-red-900/50 text-sm md:text-base mt-auto"
               >
                 {t('home_formations.pro.btn')}
@@ -127,7 +129,7 @@ const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
               </div>
 
               <Link
-                to="/formations/civilian"
+                to={to('/formations/civilian')}
                 className="block text-center w-full py-3 md:py-4 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-orange-900/50 text-sm md:text-base mt-auto"
               >
                 {t('home_formations.civil.btn')}

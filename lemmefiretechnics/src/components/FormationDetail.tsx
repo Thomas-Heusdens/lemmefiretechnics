@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
+import { useState } from 'react';
+import { usePrerenderedData } from '../lib/prerenderData';
+import { fetchFormationDetail } from '../lib/queries';
 import { ChevronLeft, ChevronRight, Lock, Clock, Calendar, TrendingUp, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 import BrevetsModal from './BrevetsModal';
+import NotFound from './NotFound';
 
 // Updated Interfaces to match DB Schema
 interface FormationLevel {
@@ -46,11 +48,13 @@ interface FormationDetailProps {
 }
 
 export default function FormationDetail({ formationId, onSelectLevel, onBack }: FormationDetailProps) {
-  const [formation, setFormation] = useState<Formation | null>(null);
-  const [levels, setLevels] = useState<FormationLevel[]>([]);
-  const [brevet, setBrevet] = useState<Brevet | null>(null);
+  const { data, loading } = usePrerenderedData(`formation:${formationId}`, () =>
+    fetchFormationDetail(formationId)
+  );
+  const formation = (data?.formation ?? null) as Formation | null;
+  const levels = (data?.levels ?? []) as FormationLevel[];
+  const brevet = (data?.brevet ?? null) as Brevet | null;
   const [currentLevelIndex, setCurrentLevelIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -63,48 +67,6 @@ export default function FormationDetail({ formationId, onSelectLevel, onBack }: 
     const val = obj[`${field}_${currentLang}`];
     return val || obj[`${field}_fr`]; // Fallback to French
   };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const { data: formationData, error: formationError } = await supabase
-          .from('formations')
-          .select('*')
-          .eq('id', formationId)
-          .maybeSingle();
-
-        if (formationError) throw formationError;
-
-        if (formationData) {
-          setFormation(formationData);
-
-          const { data: levelsData, error: levelsError } = await supabase
-            .from('formation_levels')
-            .select('*')
-            .eq('formation_id', formationId)
-            .order('display_order', { ascending: true });
-          
-          if (levelsError) throw levelsError;
-          if (levelsData) setLevels(levelsData);
-
-          if (formationData.brevet_id) {
-            const { data: brevetData } = await supabase
-              .from('brevets')
-              .select('*')
-              .eq('id', formationData.brevet_id)
-              .maybeSingle();
-            
-            if (brevetData) setBrevet(brevetData);
-          }
-        }
-      } catch (error) {
-        console.error('Erreur chargement formation:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-  }, [formationId]);
 
   const changeLevel = (direction: 'next' | 'prev') => {
     if (isAnimating) return;
@@ -129,7 +91,8 @@ export default function FormationDetail({ formationId, onSelectLevel, onBack }: 
     );
   }
 
-  if (!formation) return null;
+  // Unknown or deleted formation id
+  if (!formation) return <NotFound />;
 
   const currentLevel = levels[currentLevelIndex];
   const hasMultipleLevels = levels.length > 1;

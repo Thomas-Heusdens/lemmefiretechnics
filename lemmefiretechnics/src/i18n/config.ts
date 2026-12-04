@@ -1,36 +1,29 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
+import { langFromPath } from '../lib/locale';
 
 import fr from './locales/fr.json';
 import nl from './locales/nl.json';
 
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources: {
-      fr: { translation: fr },
-      nl: { translation: nl },
-    },
-    // 1. Explicitly define allowed languages
-    supportedLngs: ['fr', 'nl'], 
-    
-    // 2. Simplify locale codes (e.g. 'fr-BE' becomes 'fr', 'en-US' becomes 'en')
-    load: 'languageOnly',
-
-    // 3. If the detected language (e.g. 'en') is NOT in supportedLngs, use this:
-    fallbackLng: 'fr', 
-
-    interpolation: {
-      escapeValue: false,
-    },
-    
-    // Optional: Configure detection to verify support before caching
-    detection: {
-      order: ['localStorage', 'navigator'],
-      caches: ['localStorage'],
-    }
-  });
+// The language comes from the URL (/nl/... = Dutch, everything else = French), never
+// from the browser, so every URL always serves the same language to Google.
+// Visitors with a Dutch browser are sent to /nl by the inline script in index.html.
+// On the server (prerender) the language is set per page in entry-server.tsx.
+i18n.use(initReactI18next).init({
+  resources: {
+    fr: { translation: fr },
+    nl: { translation: nl },
+  },
+  lng: typeof window !== 'undefined' ? langFromPath(window.location.pathname) : 'fr',
+  supportedLngs: ['fr', 'nl'],
+  load: 'languageOnly',
+  fallbackLng: 'fr',
+  // Resources are bundled: initialise synchronously so the very first render (hydration
+  // of the prerendered HTML) already has translations and never suspends.
+  initAsync: false,
+  interpolation: {
+    escapeValue: false,
+  },
+});
 
 export default i18n;

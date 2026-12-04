@@ -2,6 +2,8 @@ import { useRef, useEffect, type RefObject } from 'react';
 import { Routes, Route, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from './components/SEO';
+import NotFound from './components/NotFound';
+import { langFromPath, stripLang, useLocale } from './lib/locale';
 
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
@@ -18,6 +20,7 @@ import Formations from './components/Formations';
 function Home() {
   const { t } = useTranslation();
   const location = useLocation();
+  const { path } = useLocale();
   const formationsRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
 
@@ -35,9 +38,9 @@ function Home() {
 
   useEffect(() => {
     let target: RefObject<HTMLDivElement> | null = null;
-    if (location.pathname === '/contact' || location.hash === '#contact') {
+    if (path === '/contact' || location.hash === '#contact') {
       target = contactRef;
-    } else if (location.pathname === '/formations' || location.hash === '#formations') {
+    } else if (path === '/formations' || location.hash === '#formations') {
       target = formationsRef;
     }
     if (!target) return;
@@ -70,9 +73,9 @@ function Home() {
   }, [location]);
 
   const pageSeo =
-    location.pathname === '/contact'
+    path === '/contact'
       ? { title: t('seo.contact.title'), description: t('seo.contact.description') }
-      : location.pathname === '/formations'
+      : path === '/formations'
       ? { title: t('seo.formations.title'), description: t('seo.formations.description') }
       : { title: 'Lemme Fire Technics', description: t('seo.home.description') };
 
@@ -94,11 +97,31 @@ function Home() {
 }
 
 // --- MAIN APP COMPONENT ---
+// Pages, without their language prefix. Each one also exists under /nl (see Routes below).
+// Keep in sync with the route list in scripts/prerender.mjs.
+const PAGES: { path: string; element: JSX.Element }[] = [
+  { path: '/', element: <Home /> },
+  { path: '/contact', element: <Home /> },
+  { path: '/formations', element: <Home /> },
+  { path: '/gallery', element: <Gallery /> },
+  { path: '/formations/:category', element: <FormationsListWrapper /> },
+  { path: '/formation/:formationId', element: <FormationDetailWrapper /> },
+  { path: '/formation/:formationId/level/:levelId', element: <LevelDetailWrapper /> },
+];
+
 function App() {
   const location = useLocation();
+  const { i18n } = useTranslation();
+  const lang = langFromPath(location.pathname);
+
+  // The URL decides the language (back/forward between /nl and / included).
+  useEffect(() => {
+    if (i18n.language !== lang) i18n.changeLanguage(lang);
+  }, [lang, i18n]);
 
   useEffect(() => {
-    const isSectionRoute = location.pathname === '/contact' || location.pathname === '/formations';
+    const page = stripLang(location.pathname);
+    const isSectionRoute = page === '/contact' || page === '/formations';
     if (!location.hash && !isSectionRoute) {
       window.scrollTo(0, 0);
     }
@@ -110,19 +133,20 @@ function App() {
       <SEO
         title="Lemme Fire Technics"
         description="Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils."
+        fallback
       />
 
       <Navigation />
 
       <div className="flex-1">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/contact" element={<Home />} />
-          <Route path="/formations" element={<Home />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/formations/:category" element={<FormationsListWrapper />} />
-          <Route path="/formation/:formationId" element={<FormationDetailWrapper />} />
-          <Route path="/formation/:formationId/level/:levelId" element={<LevelDetailWrapper />} />
+          {PAGES.map(({ path, element }) => (
+            <Route key={path} path={path} element={element} />
+          ))}
+          {PAGES.map(({ path, element }) => (
+            <Route key={`nl${path}`} path={path === '/' ? '/nl' : `/nl${path}`} element={element} />
+          ))}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
 
@@ -135,17 +159,17 @@ function App() {
 function FormationsListWrapper() {
   const { category } = useParams<{ category: 'civilian' | 'firefighter' }>();
   const navigate = useNavigate();
+  const { to } = useLocale();
 
-  // Guard clause: if category is invalid, go home
+  // Unknown category: real 404 instead of a silent redirect home
   if (category !== 'civilian' && category !== 'firefighter') {
-     useEffect(() => { navigate('/'); }, [navigate]);
-     return null;
+     return <NotFound />;
   }
 
   return (
     <FormationsList
       category={category}
-      onBack={() => navigate('/')}
+      onBack={() => navigate(to('/'))}
     />
   );
 }
@@ -153,6 +177,7 @@ function FormationsListWrapper() {
 function FormationDetailWrapper() {
   const { formationId } = useParams<{ formationId: string }>();
   const navigate = useNavigate();
+  const { to } = useLocale();
 
   if (!formationId) return null;
 
@@ -160,7 +185,7 @@ function FormationDetailWrapper() {
     <FormationDetail
       formationId={formationId}
       onSelectLevel={(levelData) => {
-          navigate(`/formation/${formationId}/level/${levelData.level}`, { state: levelData });
+          navigate(to(`/formation/${formationId}/level/${levelData.level}`), { state: levelData });
       }}
       onBack={() => navigate(-1)} 
     />
@@ -170,6 +195,7 @@ function FormationDetailWrapper() {
 function LevelDetailWrapper() {
    const { state } = useLocation(); 
    const navigate = useNavigate();
+   const { to } = useLocale();
 
    if (!state) {
        useEffect(() => { navigate(-1); }, [navigate]);
@@ -177,7 +203,7 @@ function LevelDetailWrapper() {
    }
 
    const handleEnroll = () => {
-       navigate('/contact');
+       navigate(to('/contact'));
    };
 
    return (

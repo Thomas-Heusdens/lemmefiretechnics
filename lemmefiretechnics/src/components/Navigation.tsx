@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Flame, ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { LANG_PREF_KEY, localizePath, useLocale, type Lang } from '../lib/locale';
 
 export default function Navigation() {
   const [isFormationOpen, setIsFormationOpen] = useState(false);
@@ -19,9 +20,10 @@ export default function Navigation() {
 
   const location = useLocation();
   const { t, i18n } = useTranslation(); // Hook de traduction
+  const { lang, path, to } = useLocale();
 
-  const isFormationsActive = location.pathname.includes('/formations') || location.pathname.includes('/formation/');
-  const currentLang = i18n.language.split('-')[0].toUpperCase(); // "FR" ou "NL"
+  const isFormationsActive = path.startsWith('/formations') || path.startsWith('/formation/');
+  const currentLang = lang.toUpperCase(); // "FR" ou "NL"
 
   // Fermeture au resize
   useEffect(() => {
@@ -73,8 +75,17 @@ export default function Navigation() {
     setIsFormationOpen(false);
   };
 
-  const changeLanguage = (lang: string) => {
-    i18n.changeLanguage(lang);
+  // Switching language = a real link to the same page under the other language's URL
+  // (crawlable, and it keeps ad parameters and level-page state). The choice is
+  // remembered so the redirect script in index.html respects it on the next visit.
+  const langHref = (newLang: Lang) => localizePath(path, newLang) + location.search + location.hash;
+  const changeLanguage = (newLang: Lang) => {
+    try {
+      localStorage.setItem(LANG_PREF_KEY, newLang);
+    } catch {
+      // Private mode / storage disabled: switching still works, it just isn't remembered.
+    }
+    i18n.changeLanguage(newLang);
     setIsLangOpen(false);
     setIsMobileMenuOpen(false); // Ferme aussi le menu mobile si ouvert
   };
@@ -84,7 +95,7 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           
-          <Link to="/" onClick={closeMenus} className="flex items-center space-x-2 md:space-x-3">
+          <Link to={to('/')} onClick={closeMenus} className="flex items-center space-x-2 md:space-x-3">
           <div className="relative flex items-center justify-center">
             <img 
               src="/logo.png" 
@@ -102,9 +113,9 @@ export default function Navigation() {
           {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center space-x-8">
             <Link
-              to="/" onClick={closeMenus}
+              to={to('/')} onClick={closeMenus}
               className={`text-sm font-medium transition-colors ${
-                location.pathname === '/' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
+                path === '/' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
               }`}
             >
               {t('nav.home')}
@@ -117,7 +128,7 @@ export default function Navigation() {
             >
               <Link
                 ref={buttonRef}
-                to="/formations" onClick={closeMenus}
+                to={to('/formations')} onClick={closeMenus}
                 className={`flex items-center space-x-1 text-sm font-medium transition-colors ${
                   isFormationsActive ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
                 }`}
@@ -133,13 +144,13 @@ export default function Navigation() {
                 >
                   <div className="bg-gray-900 border border-red-900/30 rounded-lg shadow-xl shadow-black/50 overflow-hidden">
                     <Link
-                      to="/formations/firefighter" onClick={closeMenus}
+                      to={to('/formations/firefighter')} onClick={closeMenus}
                       className="block w-full text-center px-4 py-3 text-sm text-gray-300 hover:bg-red-900/20 hover:text-red-400 transition-colors border-b border-gray-800"
                     >
                       {t('nav.firefighters')}
                     </Link>
                     <Link
-                      to="/formations/civilian" onClick={closeMenus}
+                      to={to('/formations/civilian')} onClick={closeMenus}
                       className="block w-full text-center px-4 py-3 text-sm text-gray-300 hover:bg-red-900/20 hover:text-red-400 transition-colors"
                     >
                       {t('nav.civilians')}
@@ -150,18 +161,18 @@ export default function Navigation() {
             </div>
 
             <Link
-              to="/gallery" onClick={closeMenus}
+              to={to('/gallery')} onClick={closeMenus}
               className={`text-sm font-medium transition-colors ${
-                location.pathname === '/gallery' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
+                path === '/gallery' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
               }`}
             >
               {t('nav.gallery')}
             </Link>
 
             <Link
-              to="/contact" onClick={closeMenus}
+              to={to('/contact')} onClick={closeMenus}
               className={`text-sm font-medium transition-colors ${
-                location.pathname === '/contact' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
+                path === '/contact' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
               }`}
             >
               {t('nav.contact')}
@@ -184,20 +195,26 @@ export default function Navigation() {
                   ref={langDropdownRef}
                   className="absolute top-full right-0 mt-2 w-36 bg-gray-900 border border-white/10 rounded-lg shadow-xl shadow-black/50 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200"
                 >
-                  <button
+                  <Link
+                    to={langHref('fr')}
+                    state={location.state}
+                    hrefLang="fr"
                     onClick={() => changeLanguage('fr')}
                     className="w-full flex items-center justify-between px-4 py-3 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
                   >
                     <span>Français</span>
                     {currentLang === 'FR' && <Check className="w-3 h-3 text-red-500" />}
-                  </button>
-                  <button
+                  </Link>
+                  <Link
+                    to={langHref('nl')}
+                    state={location.state}
+                    hrefLang="nl"
                     onClick={() => changeLanguage('nl')}
                     className="w-full flex items-center justify-between px-4 py-3 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors border-t border-white/5"
                   >
                     <span>Nederlands</span>
                     {currentLang === 'NL' && <Check className="w-3 h-3 text-red-500" />}
-                  </button>
+                  </Link>
                 </div>
               )}
             </div>
@@ -206,14 +223,17 @@ export default function Navigation() {
           {/* MOBILE HAMBURGER + LANGUE */}
           <div className="flex items-center gap-4 md:hidden">
             {/* Langue Mobile (Simplifié) */}
-            <button
-                onClick={() => changeLanguage(currentLang === 'FR' ? 'nl' : 'fr')}
+            <Link
+                to={langHref(lang === 'fr' ? 'nl' : 'fr')}
+                state={location.state}
+                hrefLang={lang === 'fr' ? 'nl' : 'fr'}
+                onClick={() => changeLanguage(lang === 'fr' ? 'nl' : 'fr')}
                 className="flex items-center space-x-1 text-xs font-bold text-gray-300 border border-gray-700/50 rounded px-2 py-1"
             >
                 {currentLang}
                 <span className="text-gray-600">|</span>
                 <span className="text-gray-500">{currentLang === 'FR' ? 'NL' : 'FR'}</span>
-            </button>
+            </Link>
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -229,30 +249,30 @@ export default function Navigation() {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-black/95 border-t border-red-900/30 backdrop-blur-xl animate-in slide-in-from-top-5 duration-200">
           <div className="px-4 py-8 flex flex-col items-center space-y-6">
-            <Link to="/" onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
+            <Link to={to('/')} onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
               {t('nav.home')}
             </Link>
             <div className="w-12 h-px bg-gray-800/80"></div>
             <div className="flex flex-col items-center space-y-4">
               <Link
-                to="/formations" onClick={closeMenus}
+                to={to('/formations')} onClick={closeMenus}
                 className="text-xs font-semibold text-gray-500 hover:text-red-400 uppercase tracking-[0.2em] transition-colors"
               >
                 {t('nav.formations')}
               </Link>
-              <Link to="/formations/firefighter" onClick={closeMenus} className="text-lg font-medium text-gray-300">
+              <Link to={to('/formations/firefighter')} onClick={closeMenus} className="text-lg font-medium text-gray-300">
                 {t('nav.firefighters')}
               </Link>
-              <Link to="/formations/civilian" onClick={closeMenus} className="text-lg font-medium text-gray-300">
+              <Link to={to('/formations/civilian')} onClick={closeMenus} className="text-lg font-medium text-gray-300">
                 {t('nav.civilians')}
               </Link>
             </div>
             <div className="w-12 h-px bg-gray-800/80"></div>
-            <Link to="/gallery" onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
+            <Link to={to('/gallery')} onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
               {t('nav.gallery')}
             </Link>
             <div className="w-12 h-px bg-gray-800/80"></div>
-            <Link to="/contact" onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
+            <Link to={to('/contact')} onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
               {t('nav.contact')}
             </Link>
           </div>
