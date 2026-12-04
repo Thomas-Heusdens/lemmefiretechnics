@@ -123,7 +123,8 @@
     "per_week": "/week",
     "module": "Module",
     "view_program": "BEKIJK PROGRAMMA & INSCHRIJVEN",
-    "firefighter_disclaimer": "Deze specifieke opleidingen worden door David rechtstreeks in de CFPB geregeld."
+    "firefighter_disclaimer": "Deze specifieke opleidingen worden door David rechtstreeks in de CFPB geregeld.",
+    "view_module": "ONTDEK DEZE MODULE"
   },
   "level_detail": {
     "certified_badge": "Gecertificeerde Opleiding",
@@ -139,11 +140,12 @@
     "certified": "Gecertificeerd",
     "enroll_now": "NU INSCHRIJVEN",
     "enroll_short": "INSCHRIJVEN",
-    "disclaimer": "Beperkte plaatsen. Validatie van vereisten noodzakelijk."
+    "disclaimer": "Beperkte plaatsen. Validatie van vereisten noodzakelijk.",
+    "contact": "CONTACTEER ONS"
   },
   "gallery": {
-    "title_start": "Foto's &",
-    "title_end": "Video's",
+    "title_start": "Foto",
+    "title_end": "Galerij",
     "subtitle": "Ontdek onze praktische opleidingssessies, onze moderne faciliteiten en de toewijding van onze studenten.",
     "cat_all": "Alles",
     "cat_training": "Training",
@@ -169,8 +171,8 @@
       "description": "Ontdek onze opleidingen in brandveiligheid voor brandweer en burgers. Privéprogramma's op maat, gebaseerd op 20 jaar terreinervaring in heel België."
     },
     "gallery": {
-      "title": "Foto's en video's",
-      "description": "Ontdek onze praktische oefeningen in foto's en video's: real fire training, bevrijding, GRIMP en geavanceerd materiaal."
+      "title": "Fotogalerij",
+      "description": "Ontdek onze praktische oefeningen in beeld: real fire training, bevrijding, GRIMP en geavanceerd materiaal."
     },
     "formations_list": {
       "pro": {
@@ -208,6 +210,7 @@
   },
   "videos": {
     "title": "In beeld",
-    "play": "Video afspelen"
+    "play": "Video afspelen",
+    "youtube_note": "Afspelen op YouTube (YouTube kan cookies plaatsen)"
   }
 }

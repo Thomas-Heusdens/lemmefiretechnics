@@ -45,8 +45,8 @@ export default function VideoCard({ url, title, className = '' }: { url: string;
             </span>
           </span>
           <span className="absolute bottom-0 left-0 right-0 p-3 flex items-end justify-between gap-2 text-left">
-            <span className="text-white text-sm font-semibold leading-tight">{title}</span>
-            <span className="text-xs text-gray-200 bg-black/60 rounded px-1.5 py-0.5 tabular-nums">
+            <span className="min-w-0 break-words hyphens-auto text-white text-sm font-semibold leading-tight">{title}</span>
+            <span className="shrink-0 text-xs text-gray-200 bg-black/60 rounded px-1.5 py-0.5 tabular-nums">
               {formatDuration(info.duration)}
             </span>
           </span>

@@ -217,6 +217,7 @@ function LevelDetailWrapper() {
         level={level.display_order}
         imageUrl={level.image_url}
         videoUrl={level.video_url ?? undefined}
+        firefighter={formation.category === 'firefighter'}
         galleryUrls={level.gallery_urls ?? undefined}
         sessionsPerWeek={level.sessions_per_week ?? 0}
         onClose={() => navigate(to(`/formation/${formation.slug}`))}

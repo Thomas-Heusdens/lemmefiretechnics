@@ -1,8 +1,13 @@
 import { useState } from 'react';
-import { X, CheckCircle2, Calendar, Clock, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight, Target } from 'lucide-react';
+import { X, CheckCircle2, Calendar, Clock, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight, Target, Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next'; // 1. Import hook
-import SEO from './SEO';
+import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import SEO, { SITE_URL } from './SEO';
+import VideoCard from './VideoCard';
 import { responsiveImage } from '../lib/images';
+import { isoDuration, videoInfo } from '../lib/videos';
+import type { FormationVideo } from '../data/formations';
 
 interface LevelDetailProps {
   // DB Fields (New Multilingual Schema)
@@ -19,6 +24,10 @@ interface LevelDetailProps {
   imageUrl: string;
   galleryUrls?: string[];
   videoUrl?: string;
+  /** The level's own clips (public/videos). */
+  videos?: FormationVideo[];
+  /** Firefighter levels are taught at the fire school: no enrolment, a contact button instead. */
+  firefighter?: boolean;
   
   // Legacy Fallbacks (to prevent crashes if parent isn't fully updated)
   levelName?: string;
@@ -39,6 +48,8 @@ export default function LevelDetail({
   imageUrl,
   galleryUrls,
   videoUrl,
+  videos = [],
+  firefighter = false,
   onClose,
   onEnroll,
   ...props // Spread the rest to handle FR/NL fields easily
@@ -85,6 +96,11 @@ export default function LevelDetail({
   };
 
   const embedVideoUrl = videoUrl ? getYoutubeEmbedUrl(videoUrl) : null;
+  // YouTube sets cookies, so its player only loads when the visitor asks for it.
+  const [youtubeOn, setYoutubeOn] = useState(false);
+  const { pathname } = useLocation();
+  const videoTitle = (v: FormationVideo) =>
+    (v as any)[`title_${currentLang}`] || v.title_fr;
 
   // Prepare Data using helper
   const title = getContent('name', props.levelName);
@@ -93,12 +109,38 @@ export default function LevelDetail({
   const duration = getContent('duration');
   const competencies = getContent('competencies', []);
 
+  // VideoObject per clip, so the videos can show up in Google's video results.
+  const videoSchemas = videos.flatMap((v) => {
+    const info = videoInfo(v.url);
+    if (!info) return [];
+    const name = videoTitle(v);
+    return [{
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name,
+      description: `${name} - ${title}, ${formationName}. Lemme Fire Technics.`,
+      thumbnailUrl: `${SITE_URL}${info.poster}`,
+      contentUrl: `${SITE_URL}${v.url}`,
+      uploadDate: '2026-12-04',
+      duration: isoDuration(info.duration),
+      isPartOf: { '@type': 'WebPage', url: `${SITE_URL}${pathname}` },
+      publisher: { '@id': `${SITE_URL}/#org` },
+    }];
+  });
+
   return (
     <div className="fixed inset-0 z-50 bg-gray-950 animate-in fade-in duration-300 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-red-900 scrollbar-track-black">
       <SEO 
         title={`${title} | ${formationName}`}
         description={description}
       />
+      {videoSchemas.length > 0 && (
+        <Helmet>
+          {videoSchemas.map((v) => (
+            <script key={v.contentUrl} type="application/ld+json">{JSON.stringify(v)}</script>
+          ))}
+        </Helmet>
+      )}
       <div className="fixed inset-0 bg-gradient-to-b from-black via-gray-900 to-black pointer-events-none -z-10"></div>
       
       {/* CLOSE BUTTON */}
@@ -214,6 +256,20 @@ export default function LevelDetail({
               </div>
             )}
 
+            {videos.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="text-xl md:text-2xl font-bold text-white flex items-center gap-3 px-2">
+                  <span className="w-1.5 h-6 bg-red-600 rounded-full"></span>
+                  {t('videos.title')}
+                </h2>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
+                  {videos.map((v) => (
+                    <VideoCard key={v.url} url={v.url} title={videoTitle(v)} className="aspect-[3/4]" />
+                  ))}
+                </div>
+              </div>
+            )}
+
             {embedVideoUrl && (
               <div className="space-y-4">
                 <h2 className="text-xl md:text-2xl font-bold text-white flex items-center gap-3 px-2">
@@ -221,13 +277,26 @@ export default function LevelDetail({
                   {t('level_detail.video_title', 'Aperçu Vidéo')}
                 </h2>
                 <div className="relative w-full aspect-video rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                  <iframe 
-                    src={embedVideoUrl} 
-                    title="Formation Video Preview"
-                    className="absolute inset-0 w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowFullScreen
-                  ></iframe>
+                  {youtubeOn ? (
+                    <iframe
+                      src={`${embedVideoUrl}?autoplay=1`}
+                      title={title}
+                      className="absolute inset-0 w-full h-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    ></iframe>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setYoutubeOn(true)}
+                      className="group absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-gray-900 to-black"
+                    >
+                      <span className="flex items-center justify-center w-16 h-16 rounded-full bg-red-600/90 shadow-lg shadow-black/50 transition-transform duration-300 group-hover:scale-110">
+                        <Play className="w-7 h-7 text-white translate-x-0.5" fill="currentColor" />
+                      </span>
+                      <span className="text-sm text-gray-400 px-6 text-center">{t('videos.youtube_note')}</span>
+                    </button>
+                  )}
                 </div>
               </div>
             )}
@@ -273,11 +342,13 @@ export default function LevelDetail({
                   onClick={onEnroll}
                   className="w-full py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold rounded-xl transition-all shadow-lg hover:shadow-red-600/30 flex items-center justify-center gap-2 group transform hover:-translate-y-0.5"
                 >
-                  {t('level_detail.enroll_now', "S'INSCRIRE MAINTENANT")}
+                  {firefighter ? t('level_detail.contact') : t('level_detail.enroll_now', "S'INSCRIRE MAINTENANT")}
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <p className="text-xs text-center text-gray-500 leading-relaxed">
-                  {t('level_detail.disclaimer', 'Places limitées. Validation des prérequis requise.')}
+                  {firefighter
+                    ? t('formation_detail.firefighter_disclaimer')
+                    : t('level_detail.disclaimer', 'Places limitées. Validation des prérequis requise.')}
                 </p>
               </div>
             </div>
@@ -291,7 +362,7 @@ export default function LevelDetail({
           onClick={onEnroll}
           className="w-full py-3.5 bg-red-600 text-white font-bold rounded-xl shadow-lg shadow-red-900/20 flex items-center justify-center gap-2 active:scale-95 transition-transform"
         >
-          {t('level_detail.enroll_short', "S'INSCRIRE")}
+          {firefighter ? t('level_detail.contact') : t('level_detail.enroll_short', "S'INSCRIRE")}
           <ArrowRight className="w-5 h-5" />
         </button>
       </div>

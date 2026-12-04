@@ -123,7 +123,8 @@
     "per_week": "/week",
     "module": "Module",
     "view_program": "VIEW THE PROGRAMME & ENROL",
-    "firefighter_disclaimer": "These specialised courses are delivered by David directly at the Brussels fire school (CFPB)."
+    "firefighter_disclaimer": "These specialised courses are delivered by David directly at the Brussels fire school (CFPB).",
+    "view_module": "EXPLORE THIS MODULE"
   },
   "level_detail": {
     "certified_badge": "Certified Training",
@@ -139,11 +140,12 @@
     "certified": "Certified",
     "enroll_now": "ENROL NOW",
     "enroll_short": "ENROL",
-    "disclaimer": "Limited places. Prerequisites must be validated."
+    "disclaimer": "Limited places. Prerequisites must be validated.",
+    "contact": "CONTACT US"
   },
   "gallery": {
-    "title_start": "Photos &",
-    "title_end": "Videos",
+    "title_start": "Photo",
+    "title_end": "Gallery",
     "subtitle": "See our hands-on training sessions, our state-of-the-art equipment and the dedication of our students.",
     "cat_all": "All",
     "cat_training": "Training",
@@ -169,8 +171,8 @@
       "description": "Fire safety courses for firefighters and civilians. Private, tailor-made programmes built on 20 years of field experience in Belgium."
     },
     "gallery": {
-      "title": "Photos & videos",
-      "description": "Our hands-on exercises in photos and videos: live fire, vehicle extrication, rope rescue and state-of-the-art equipment."
+      "title": "Photo Gallery",
+      "description": "Our hands-on exercises in pictures: live fire, vehicle extrication, rope rescue and state-of-the-art equipment."
     },
     "formations_list": {
       "pro": {
@@ -208,6 +210,7 @@
   },
   "videos": {
     "title": "On video",
-    "play": "Play video"
+    "play": "Play video",
+    "youtube_note": "Play on YouTube (YouTube may set cookies)"
   }
 }

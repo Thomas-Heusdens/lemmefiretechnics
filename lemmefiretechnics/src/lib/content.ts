@@ -32,16 +32,10 @@ export function getFormationDetail(slug: string) {
   };
 }
 
-// Firefighter formations are organised by the fire school: their detail page shows the
-// modules but links to no level page (nothing to enrol in), so those URLs don't exist.
-const hasLevelPages = (f: Formation) => f.category !== 'firefighter';
-
 export function getLevel(slug: string, levelOrder: number) {
   const formation = formations.find((f) => f.slug === slug);
   const level =
-    formation && hasLevelPages(formation)
-      ? levelsOf(formation.id).find((l) => l.display_order === levelOrder)
-      : undefined;
+    formation && levelsOf(formation.id).find((l) => l.display_order === levelOrder);
   return formation && level ? { formation, level } : null;
 }
 
@@ -61,6 +55,6 @@ export function getAllFormations(): Formation[] {
 export function getContentPaths(): string[] {
   return formations.flatMap((f) => [
     `/formation/${f.slug}`,
-    ...(hasLevelPages(f) ? levelsOf(f.id) : []).map((l) => `/formation/${f.slug}/level/${l.display_order}`),
+    ...levelsOf(f.id).map((l) => `/formation/${f.slug}/level/${l.display_order}`),
   ]);
 }
