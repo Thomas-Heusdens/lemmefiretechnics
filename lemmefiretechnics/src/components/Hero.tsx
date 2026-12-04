@@ -2,26 +2,18 @@ import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { localized, useLocale } from '../lib/locale';
+import { useLocale } from '../lib/locale';
 import { responsiveImage } from '../lib/images';
-import { getAllFormations, getFormationDetail } from '../lib/content';
 import BrevetsModal from './BrevetsModal';
 import Marker from './board/Marker';
-import { Magnets, WRAP, formationTone, toneClass, Underlined } from './board/board';
+import { Magnets, WRAP, Underlined } from './board/board';
 
 // First view of the home page: the top of the duty board. Headline and the contact action on the
-// left; David's photo pinned on the right with his crew tag, and the courses posted as tags.
+// left; David's photo pinned on the right with his crew tag.
 export default function Hero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t } = useTranslation();
-  const { lang, to } = useLocale();
-
-  const all = getAllFormations();
-  const civilian = all.filter((f) => f.category === 'civilian');
-  // Companies first: the fire team, then first aid.
-  const rank = (f: (typeof all)[number]) => (formationTone(f) === 'yellow' ? 0 : 1);
-  civilian.sort((a, b) => rank(a) - rank(b));
-  const firefighter = all.filter((f) => f.category === 'firefighter');
+  const { to } = useLocale();
 
   return (
     <section className="relative pt-24 md:pt-32">
@@ -51,35 +43,9 @@ export default function Hero() {
             <Marker shape="arrow" width={3} className="w-12 h-8 shrink-0 -mt-1" />
             <span className="pt-2">{t('hero.note')}</span>
           </p>
-
-          {/* The courses, posted as tags */}
-          <ul className="mt-10 flex flex-wrap gap-2.5">
-            {civilian.map((f) => {
-              const n = getFormationDetail(f.slug).levels.length;
-              return (
-                <li key={f.id}>
-                  <Link
-                    to={to(`/formation/${f.slug}`)}
-                    className={`tag ${toneClass[formationTone(f)]} flex flex-col px-3.5 py-2.5`}
-                  >
-                    <span className="font-display text-[1.15rem]">{localized(f, 'name', lang)}</span>
-                    <span className="mt-1 text-[0.8125rem] tnum opacity-90">{t('board.levels', { count: n })}</span>
-                  </Link>
-                </li>
-              );
-            })}
-            <li>
-              <Link to={to('/formations/firefighter')} className="tag tag-ink flex flex-col px-3.5 py-2.5">
-                <span className="font-display text-[1.15rem]">{t('nav.firefighters')}</span>
-                <span className="mt-1 text-[0.8125rem] opacity-90">
-                  {firefighter.map((f) => localized(f, 'name', lang)).join(' · ')}
-                </span>
-              </Link>
-            </li>
-          </ul>
         </div>
 
-        {/* RIGHT: pinned photo, crew tag, course tags */}
+        {/* RIGHT: pinned photo and crew tag */}
         <div className="lg:col-span-5">
           <div className="relative mx-auto max-w-[26rem] lg:max-w-none">
             <figure className="print relative rotate-[0.6deg]">
