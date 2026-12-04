@@ -5,7 +5,8 @@
     "gallery": "GALLERY",
     "firefighters": "FIREFIGHTERS",
     "civilians": "CIVILIANS",
-    "contact": "CONTACT"
+    "contact": "CONTACT",
+    "menu": "Menu"
   },
   "footer": {
     "description": "Professional fire safety training and education for firefighters and civilians.",
@@ -31,7 +32,9 @@
     "cta_contact": "Contact me",
     "stat_experience": "Experience",
     "stat_students": "Students",
-    "stat_brevets": "Certificates"
+    "stat_brevets": "Certificates",
+    "note": "On site, in English, French or Dutch",
+    "photo_alt": "David Leemans, professional firefighter, in turnout gear"
   },
   "what_we_do": {
     "title_start": "Who I",
@@ -101,7 +104,8 @@
     "error_msg": "Something went wrong. Please try again or email us directly.",
     "sending": "Sending...",
     "send_btn": "Send Message",
-    "privacy_note": "Your details are only used to answer your request."
+    "privacy_note": "Your details are only used to answer your request.",
+    "photo_alt": "A group in training"
   },
   "formations_list": {
     "back_home": "Back to home",
@@ -129,7 +133,8 @@
     "module": "Module",
     "view_program": "VIEW THE PROGRAMME & ENROL",
     "firefighter_disclaimer": "These specialised courses are delivered by David directly at the Brussels fire school (CFPB).",
-    "view_module": "EXPLORE THIS MODULE"
+    "view_module": "EXPLORE THIS MODULE",
+    "levels_title": "What you will learn"
   },
   "level_detail": {
     "certified_badge": "Certified Training",
@@ -161,7 +166,10 @@
     "loading": "Loading...",
     "civilian": "Civilian",
     "pro": "Firefighter",
-    "yes": "Yes"
+    "yes": "Yes",
+    "close": "Close",
+    "previous_photo": "Previous photo",
+    "next_photo": "Next photo"
   },
   "seo": {
     "home": {
@@ -221,5 +229,9 @@
   },
   "privacy": {
     "link": "Privacy policy"
+  },
+  "board": {
+    "levels_one": "{{count}} level",
+    "levels_other": "{{count}} levels"
   }
 }

@@ -18,6 +18,7 @@ import FormationsList from './components/FormationsList';
 import FormationDetail from './components/FormationDetail';
 import LevelDetail from './components/LevelDetail';
 import Formations from './components/Formations';
+import { formationTone } from './components/board/board';
 
 // --- HOME COMPONENT ---
 function Home() {
@@ -133,7 +134,7 @@ function App() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="min-h-screen bg-black flex flex-col">
+    <div className="min-h-screen bg-board text-ink flex flex-col">
       {/* Global fallback: page-level <SEO> components further down override these tags. */}
       <SEO
         title="Lemme Fire Technics"
@@ -212,20 +213,20 @@ function LevelDetailWrapper() {
   const { formation, level } = found;
 
   return (
-    <div className="pt-20">
-      <LevelDetail
+    <LevelDetail
         {...level}
         formationName={localized(formation, 'name', lang)}
         level={level.display_order}
         imageUrl={level.image_url}
         videoUrl={level.video_url ?? undefined}
         firefighter={formation.category === 'firefighter'}
+        tone={formationTone(formation)}
+        backTo={to(`/formation/${formation.slug}`)}
         galleryUrls={level.gallery_urls ?? undefined}
         sessionsPerWeek={level.sessions_per_week ?? 0}
         onClose={() => navigate(to(`/formation/${formation.slug}`))}
         onEnroll={() => navigate(to('/contact'))}
       />
-    </div>
   );
 }
 

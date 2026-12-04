@@ -5,7 +5,8 @@
     "gallery": "GALERIE",
     "firefighters": "POMPIERS",
     "civilians": "CIVILS",
-    "contact": "CONTACT"
+    "contact": "CONTACT",
+    "menu": "Menu"
   },
   "footer": {
     "description": "Formation et éducation professionnelles à la sécurité incendie pour les pompiers et les civils.",
@@ -31,7 +32,9 @@
     "cta_contact": "Contactez-moi",
     "stat_experience": "Expérience",
     "stat_students": "Étudiants",
-    "stat_brevets": "Brevets"
+    "stat_brevets": "Brevets",
+    "note": "Sur site, en FR, NL ou EN",
+    "photo_alt": "David Leemans, pompier professionnel, en tenue d'intervention"
   },
   "what_we_do": {
     "title_start": "Qui Je",
@@ -101,7 +104,8 @@
     "error_msg": "Une erreur est survenue. Veuillez réessayer ou nous envoyer un e-mail directement.",
     "sending": "Envoi en cours...",
     "send_btn": "Envoyer le Message",
-    "privacy_note": "Vos données servent uniquement à répondre à votre demande."
+    "privacy_note": "Vos données servent uniquement à répondre à votre demande.",
+    "photo_alt": "Un groupe en formation"
   },
   "formations_list": {
     "back_home": "Retour à l'accueil",
@@ -129,7 +133,8 @@
     "module": "Module",
     "view_program": "VOIR LE PROGRAMME & S'INSCRIRE",
     "firefighter_disclaimer": "Ces formations spécifiques sont dispensées par David directement à la CFPB.",
-    "view_module": "DÉCOUVRIR CE MODULE"
+    "view_module": "DÉCOUVRIR CE MODULE",
+    "levels_title": "Au programme"
   },
   "level_detail": {
     "certified_badge": "Formation Certifiante",
@@ -161,7 +166,10 @@
     "loading": "Chargement...",
     "civilian": "Civil",
     "pro": "Pompier",
-    "yes": "Oui"
+    "yes": "Oui",
+    "close": "Fermer",
+    "previous_photo": "Photo précédente",
+    "next_photo": "Photo suivante"
   },
   "seo": {
     "home": {
@@ -221,5 +229,9 @@
   },
   "privacy": {
     "link": "Politique de confidentialité"
+  },
+  "board": {
+    "levels_one": "{{count}} niveau",
+    "levels_other": "{{count}} niveaux"
   }
 }

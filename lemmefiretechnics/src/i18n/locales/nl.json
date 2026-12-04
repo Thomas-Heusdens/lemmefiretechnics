@@ -5,7 +5,8 @@
     "gallery": "GALERIJ",
     "firefighters": "BRANDWEER",
     "civilians": "BURGERS",
-    "contact": "CONTACT"
+    "contact": "CONTACT",
+    "menu": "Menu"
   },
   "footer": {
     "description": "Professionele opleiding en educatie in brandveiligheid voor brandweerlieden en burgers.",
@@ -31,7 +32,9 @@
     "cta_contact": "Neem contact op",
     "stat_experience": "Ervaring",
     "stat_students": "Studenten",
-    "stat_brevets": "Brevetten"
+    "stat_brevets": "Brevetten",
+    "note": "Op locatie, in het NL, FR of EN",
+    "photo_alt": "David Leemans, beroepsbrandweerman, in interventiekledij"
   },
   "what_we_do": {
     "title_start": "Wie Ik",
@@ -101,7 +104,8 @@
     "error_msg": "Er is een fout opgetreden. Probeer het opnieuw of stuur ons direct een e-mail.",
     "sending": "Verzenden...",
     "send_btn": "Verstuur Bericht",
-    "privacy_note": "Uw gegevens dienen enkel om uw aanvraag te beantwoorden."
+    "privacy_note": "Uw gegevens dienen enkel om uw aanvraag te beantwoorden.",
+    "photo_alt": "Een groep in opleiding"
   },
   "formations_list": {
     "back_home": "Terug naar start",
@@ -129,7 +133,8 @@
     "module": "Module",
     "view_program": "BEKIJK PROGRAMMA & INSCHRIJVEN",
     "firefighter_disclaimer": "Deze specifieke opleidingen worden door David rechtstreeks in de CFPB geregeld.",
-    "view_module": "ONTDEK DEZE MODULE"
+    "view_module": "ONTDEK DEZE MODULE",
+    "levels_title": "Op het programma"
   },
   "level_detail": {
     "certified_badge": "Gecertificeerde Opleiding",
@@ -161,7 +166,10 @@
     "loading": "Laden...",
     "civilian": "Burger",
     "pro": "Brandweerman",
-    "yes": "Ja"
+    "yes": "Ja",
+    "close": "Sluiten",
+    "previous_photo": "Vorige foto",
+    "next_photo": "Volgende foto"
   },
   "seo": {
     "home": {
@@ -221,5 +229,9 @@
   },
   "privacy": {
     "link": "Privacybeleid"
+  },
+  "board": {
+    "levels_one": "{{count}} niveau",
+    "levels_other": "{{count}} niveaus"
   }
 }

@@ -5,6 +5,7 @@ import type { Lang } from '../lib/locale';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 import { responsiveImage } from '../lib/images';
+import { Page, WRAP, Underlined } from './board/board';
 
 type GalleryImage = {
   id: string;
@@ -129,11 +130,14 @@ export default function Gallery() {
   };
 
   useEffect(() => {
-    if (selectedImage) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!selectedImage) {
       document.body.style.overflow = 'unset';
+      return;
     }
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSelectedImage(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [selectedImage]);
 
   // Built from the raw rows at render time, so switching language needs no refetch.
@@ -202,35 +206,25 @@ export default function Gallery() {
 
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">
-      <SEO 
-        title={t('seo.gallery.title')} 
-        description={t('seo.gallery.description')} 
-      />
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-        
-        <div className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl md:text-5xl font-bold mb-2 md:mb-4">
-            <span className="text-white">{t('gallery.title_start', 'Galerie')} </span>
-            <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
-              {t('gallery.title_end', 'Photos')}
-            </span>
-          </h1>
-          <p className="text-base md:text-lg text-gray-400 max-w-3xl mx-auto">
-            {t('gallery.subtitle', 'Découvrez nos sessions de formation pratique et nos équipements.')}
-          </p>
-        </div>
+    <Page>
+      <SEO title={t('seo.gallery.title')} description={t('seo.gallery.description')} />
+      <div className={WRAP}>
+        <h1 className="font-display text-ink text-[clamp(2.75rem,7vw,5.25rem)]">
+          {t('gallery.title_start')}{' '}
+          <Underlined text={t('gallery.title_end')} width={5} />
+        </h1>
+        <p className="mt-7 text-lg md:text-xl leading-relaxed text-ink-2 max-w-[56ch]">{t('gallery.subtitle')}</p>
 
-        {/* DYNAMIC FILTERS */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        {/* FILTERS: tags on the board, the selected one in red */}
+        <div className="mt-10 flex flex-wrap gap-2.5" role="group" aria-label={t('nav.gallery')}>
           {categories.map((cat) => (
             <button
               key={cat.id}
+              type="button"
+              aria-pressed={filter === cat.id}
               onClick={() => setFilter(cat.id)}
-              className={`px-6 py-2 rounded-lg font-medium transition-all duration-300 text-sm md:text-base ${
-                filter === cat.id
-                  ? 'bg-gradient-to-r from-red-600 to-red-700 text-white shadow-lg shadow-red-900/50'
-                  : 'bg-gray-800/50 text-gray-400 hover:bg-gray-700 hover:text-white border border-white/5'
+              className={`tag font-display text-[1.05rem] px-3.5 py-2 ${
+                filter === cat.id ? 'bg-fire text-white' : 'tag-white'
               }`}
             >
               {cat.label}
@@ -238,84 +232,72 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* GRID: prints with their caption */}
+        <ul className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
           {filteredImages.map((image) => (
-            <div
-              key={image.id}
-              onClick={() => setSelectedImage(image)}
-              className="relative group cursor-pointer overflow-hidden rounded-xl aspect-square border border-white/10 shadow-md shadow-black/50"
-            >
-              <img
-                {...responsiveImage(image.url, GRID_SIZES)}
-                alt={image.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                loading="lazy"
-                onContextMenu={(e) => e.preventDefault()}
-                onDragStart={(e) => e.preventDefault()}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                <h3 className="text-white font-semibold text-lg mb-1 truncate">{image.title}</h3>
-                <span className="inline-block px-2 py-1 bg-red-600/20 border border-red-500/30 rounded-full text-red-400 text-xs font-medium uppercase truncate max-w-full">
-                  {getCategoryLabel(image.category)}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* LIGHTBOX MODAL */}
-      {selectedImage && (
-        <div 
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/95 backdrop-blur-md animate-in fade-in duration-300"
-            onClick={() => setSelectedImage(null)}
-        >
-          <div 
-            className="relative w-auto h-auto max-w-6xl max-h-[90vh] rounded-xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300 flex flex-col md:flex-row bg-gray-900 border border-white/10"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Image Container */}
-            <div className="flex-1 relative flex items-center justify-center bg-black">
+            <li key={image.id}>
+              <button
+                type="button"
+                onClick={() => setSelectedImage(image)}
+                className="print group block w-full text-left transition-transform duration-200 hover:-translate-y-0.5"
+              >
                 <img
-                  {...responsiveImage(selectedImage.url, '100vw')}
-                  alt={selectedImage.title}
-                  className="max-h-[60vh] md:max-h-[90vh] w-full object-contain" 
+                  {...responsiveImage(image.url, GRID_SIZES)}
+                  alt={image.title}
+                  className="block w-full aspect-[4/3] object-cover"
                   loading="lazy"
                   onContextMenu={(e) => e.preventDefault()}
                   onDragStart={(e) => e.preventDefault()}
                 />
+                <span className="flex items-baseline justify-between gap-3 pt-2.5 pb-1 px-0.5">
+                  <span className="font-display text-[1.1rem] text-ink truncate">{image.title}</span>
+                  <span className="shrink-0 text-[0.8125rem] text-ink-3 truncate max-w-[50%]">{getCategoryLabel(image.category)}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* LIGHTBOX */}
+      {selectedImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedImage.title}
+          className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-ink/90"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div
+            className="relative w-full max-w-6xl max-h-[92vh] flex flex-col md:flex-row bg-board border-[3px] border-ink overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex-1 min-h-0 flex items-center justify-center bg-ink">
+              <img
+                {...responsiveImage(selectedImage.url, '100vw')}
+                alt={selectedImage.title}
+                className="max-h-[60vh] md:max-h-[88vh] w-full object-contain"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+              />
             </div>
-
-            {/* Info Sidebar */}
-            <div className="w-full md:w-80 bg-gray-900 p-6 md:p-8 flex flex-col justify-center border-t md:border-t-0 md:border-l border-white/10">
-                <h3 className="text-white font-bold text-xl md:text-2xl mb-4 leading-tight">
-                    {selectedImage.title}
-                </h3>
-                
-                <div className="mb-6">
-                    <span className="inline-block px-3 py-1 bg-red-600/20 border border-red-500/30 rounded-full text-red-400 text-xs font-bold uppercase tracking-wider">
-                        {getCategoryLabel(selectedImage.category)}
-                    </span>
-                </div>
-
-                {selectedImage.description && (
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                        {selectedImage.description}
-                    </p>
-                )}
+            <div className="w-full md:w-80 p-6 md:p-8 border-t-[3px] md:border-t-0 md:border-l-[3px] border-ink overflow-y-auto">
+              <h2 className="font-display text-ink text-[1.9rem] pr-10">{selectedImage.title}</h2>
+              <p className="mt-3 label text-ink-2">{getCategoryLabel(selectedImage.category)}</p>
+              {selectedImage.description && <p className="mt-4 text-ink-2 leading-relaxed">{selectedImage.description}</p>}
             </div>
-
             <button
+              type="button"
               onClick={() => setSelectedImage(null)}
-              className="absolute top-4 right-4 p-2 bg-black/50 hover:bg-red-600 backdrop-blur-md text-white rounded-full transition-all duration-300 z-20"
+              aria-label={t('common.close')}
+              autoFocus
+              className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center bg-ink text-white rounded-[3px] hover:bg-fire"
             >
               <X className="w-6 h-6" />
             </button>
           </div>
         </div>
       )}
-    </div>
+    </Page>
   );
 }

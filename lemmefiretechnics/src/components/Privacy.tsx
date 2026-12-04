@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import SEO from './SEO';
 import { useLocale } from '../lib/locale';
 import { privacy } from '../data/privacy';
+import { Page, WRAP } from './board/board';
 
 // E-mail and www. addresses in the text become links.
 const LINK = /([\w.+-]+@[\w-]+\.[\w.]+\w|www\.[\w-]+\.[\w./-]*\w)/g;
@@ -16,7 +17,7 @@ function Linkified({ text }: { text: string }) {
             key={i}
             href={part.includes('@') ? `mailto:${part}` : `https://${part}`}
             {...(part.includes('@') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-            className="text-red-400 underline hover:text-red-300 break-words"
+            className="font-semibold text-ink underline hover:text-fire break-words"
           >
             {part}
           </a>
@@ -31,39 +32,41 @@ export default function Privacy() {
   const page = privacy[lang];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">
+    <Page>
       <SEO title={page.seoTitle} description={page.seoDescription} />
-      <article className="max-w-3xl mx-auto px-6">
-        <h1 className="text-3xl md:text-5xl font-bold text-white mb-3">{page.title}</h1>
-        <p className="text-sm text-gray-500 mb-8">{page.updated}</p>
-        <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-10">{page.intro}</p>
+      <article className={WRAP}>
+        <div className="max-w-[68ch]">
+          <h1 className="font-display text-ink text-[clamp(2.5rem,6vw,4.25rem)]">{page.title}</h1>
+          <p className="mt-4 text-sm text-ink-3">{page.updated}</p>
+          <p className="mt-8 text-lg leading-relaxed text-ink-2">{page.intro}</p>
 
-        {page.sections.map((section) => (
-          <section key={section.title} className="mb-10">
-            <h2 className="text-xl md:text-2xl font-bold text-white mb-4 flex items-center gap-3">
-              <span className="w-1.5 h-6 bg-red-600 rounded-full shrink-0"></span>
-              {section.title}
-            </h2>
-            <div className="space-y-4 text-gray-300 leading-relaxed">
-              {section.blocks.map((block, i) =>
-                typeof block === 'string' ? (
-                  <p key={i}>
-                    <Linkified text={block} />
-                  </p>
-                ) : (
-                  <ul key={i} className="list-disc pl-6 space-y-1.5 marker:text-red-500">
-                    {block.map((item) => (
-                      <li key={item}>
-                        <Linkified text={item} />
-                      </li>
-                    ))}
-                  </ul>
-                )
-              )}
-            </div>
-          </section>
-        ))}
+          {page.sections.map((section) => (
+            <section key={section.title} className="mt-12 pt-6 border-t-[3px] border-ink">
+              <h2 className="font-display text-ink text-[1.75rem] md:text-[2rem]">{section.title}</h2>
+              <div className="mt-4 space-y-4 text-[1.0625rem] text-ink-2 leading-relaxed">
+                {section.blocks.map((block, i) =>
+                  typeof block === 'string' ? (
+                    <p key={i}>
+                      <Linkified text={block} />
+                    </p>
+                  ) : (
+                    <ul key={i} className="space-y-2">
+                      {block.map((item) => (
+                        <li key={item} className="flex items-start gap-3">
+                          <span className="mt-[0.55em] w-2 h-2 shrink-0 bg-ink" aria-hidden="true" />
+                          <span>
+                            <Linkified text={item} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
       </article>
-    </div>
+    </Page>
   );
 }

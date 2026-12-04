@@ -1,108 +1,133 @@
-import { ArrowRight, Award, Users, BookOpen } from 'lucide-react';
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useLocale } from '../lib/locale';
+import { useTranslation } from 'react-i18next';
+import { localized, useLocale } from '../lib/locale';
 import { responsiveImage } from '../lib/images';
+import { getAllFormations, getFormationDetail } from '../lib/content';
 import BrevetsModal from './BrevetsModal';
-import { useTranslation } from 'react-i18next'; // 1. Import
+import Marker from './board/Marker';
+import { Magnets, WRAP, formationTone, toneClass, Underlined } from './board/board';
 
+// First view of the home page: the top of the duty board. Headline and the contact action on the
+// left; David's photo pinned on the right with his crew tag, and the courses posted as tags.
 export default function Hero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { t } = useTranslation(); // 2. Hook
-  const { to } = useLocale();
+  const { t } = useTranslation();
+  const { lang, to } = useLocale();
+
+  const all = getAllFormations();
+  const civilian = all.filter((f) => f.category === 'civilian');
+  // Companies first: the fire team, then first aid.
+  const rank = (f: (typeof all)[number]) => (formationTone(f) === 'yellow' ? 0 : 1);
+  civilian.sort((a, b) => rank(a) - rank(b));
+  const firefighter = all.filter((f) => f.category === 'firefighter');
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-      <div className="absolute inset-0 z-0">
-        {/* The largest element of the home page: a real <img> (not a CSS background) so the
-            browser finds it right away and loads it first, at the size the screen needs.
-            Lowercase fetchpriority: React 18 doesn't know the camelCase prop yet. */}
-        <img
-          {...responsiveImage('/feu/hero.webp', '100vw')}
-          {...{ fetchpriority: 'high' }}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-red-900/40"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black"></div>
-      </div>
-
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-12 lg:px-24 pt-28 pb-12 flex flex-col items-center text-center">
-        <div className="max-w-4xl mx-auto flex flex-col items-center">
-          
-          <div className="inline-block mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <span className="px-4 py-2 bg-red-600/20 border border-red-500/50 rounded-full text-red-400 text-xs md:text-sm font-semibold backdrop-blur-sm shadow-[0_0_15px_rgba(220,38,38,0.3)]">
-              {t('hero.badge')}
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight animate-in fade-in slide-in-from-bottom-6 duration-700 delay-100">
-            <span className="text-white mb-2">{t('hero.title_start')} </span>
-            <span className="bg-gradient-to-r from-red-500 via-red-600 to-orange-500 bg-clip-text text-transparent drop-shadow-sm">
-              {t('hero.title_end')}
-            </span>
+    <section className="relative pt-24 md:pt-32">
+      <div className={`${WRAP} grid lg:grid-cols-12 gap-x-12 gap-y-10 pb-14 md:pb-20`}>
+        {/* LEFT: the offer */}
+        <div className="lg:col-span-7 lg:pt-6">
+          <h1 className="font-display text-ink text-[clamp(2.9rem,7.4vw,5.9rem)]">
+            <span className="block">{t('hero.title_start')}</span>{' '}
+            <Underlined text={t('hero.title_end')} width={5} />
           </h1>
 
-          <p className="text-base md:text-lg text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
+          <p className="mt-8 md:mt-10 text-lg md:text-xl leading-relaxed text-ink-2 max-w-[48ch]">
             {t('hero.description')}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 mb-8 md:mb-12 justify-center w-full sm:w-auto animate-in fade-in slide-in-from-bottom-10 duration-700 delay-300">
-            <Link
-              to={to('/formations')}
-              className="group px-8 py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg shadow-red-900/50 hover:shadow-red-900/70"
-            >
-              <span>{t('hero.cta_formations')}</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link
-              to={to('/contact')}
-              className="px-8 py-4 bg-white/5 hover:bg-white/10 backdrop-blur-sm text-white font-semibold rounded-lg transition-all duration-300 border border-white/10 hover:border-white/30 text-center"
-            >
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <Link to={to('/contact')} className="btn btn-fire text-lg min-h-[3.5rem] px-7">
               {t('hero.cta_contact')}
+              <ArrowRight className="w-5 h-5" strokeWidth={2.5} />
+            </Link>
+            <Link to={to('/formations')} className="btn btn-line text-lg min-h-[3.5rem] px-7">
+              {t('hero.cta_formations')}
             </Link>
           </div>
+
+          <p className="mt-4 ml-2 flex items-start gap-2 text-fire font-display text-[1.35rem] leading-tight -rotate-1 origin-left">
+            <Marker shape="arrow" width={3} className="w-12 h-8 shrink-0 -mt-1" />
+            <span className="pt-2">{t('hero.note')}</span>
+          </p>
+
+          {/* The courses, posted as tags */}
+          <ul className="mt-10 flex flex-wrap gap-2.5">
+            {civilian.map((f) => {
+              const n = getFormationDetail(f.slug).levels.length;
+              return (
+                <li key={f.id}>
+                  <Link
+                    to={to(`/formation/${f.slug}`)}
+                    className={`tag ${toneClass[formationTone(f)]} flex flex-col px-3.5 py-2.5`}
+                  >
+                    <span className="font-display text-[1.15rem]">{localized(f, 'name', lang)}</span>
+                    <span className="mt-1 text-[0.8125rem] tnum opacity-90">{t('board.levels', { count: n })}</span>
+                  </Link>
+                </li>
+              );
+            })}
+            <li>
+              <Link to={to('/formations/firefighter')} className="tag tag-ink flex flex-col px-3.5 py-2.5">
+                <span className="font-display text-[1.15rem]">{t('nav.firefighters')}</span>
+                <span className="mt-1 text-[0.8125rem] opacity-90">
+                  {firefighter.map((f) => localized(f, 'name', lang)).join(' · ')}
+                </span>
+              </Link>
+            </li>
+          </ul>
         </div>
-          
-          <div className="w-full md:w-auto bg-black/40 md:bg-transparent backdrop-blur-md md:backdrop-blur-none border border-red-900/30 md:border-none rounded-xl md:rounded-none p-4 md:p-0 animate-in fade-in slide-in-from-bottom-12 duration-700 delay-500">
-            <div className="grid grid-cols-3 gap-2 md:flex md:gap-8 divide-x divide-red-900/30 md:divide-x-0">
-              
-              <div className="flex flex-col md:flex-row items-center md:space-x-3 px-1 md:px-0">
-                <div className="w-9 h-9 md:w-12 md:h-12 bg-red-600/20 rounded-lg flex items-center justify-center shrink-0 mb-1 md:mb-0">
-                  <Award className="w-5 h-5 md:w-6 md:h-6 text-red-500" />
-                </div>
-                <div className="text-center md:text-left">
-                  <div className="text-xl md:mt-0 mt-1 md:text-2xl font-bold text-white leading-none md:leading-normal">20+</div>
-                  <div className="text-[11px] sm:text-xs md:text-sm text-gray-400">{t('hero.stat_experience')}</div>
-                </div>
-              </div>
 
-              <div className="flex flex-col md:flex-row items-center md:space-x-3 px-1 md:px-0">
-                <div className="w-9 h-9 md:w-12 md:h-12 bg-red-600/20 rounded-lg flex items-center justify-center shrink-0 mb-1 md:mb-0">
-                  <Users className="w-5 h-5 md:w-6 md:h-6 text-red-500" />
-                </div>
-                <div className="text-center md:text-left">
-                  <div className="text-xl md:mt-0 mt-1 md:text-2xl font-bold text-white leading-none md:leading-normal">500+</div>
-                  <div className="text-[11px] sm:text-xs md:text-sm text-gray-400">{t('hero.stat_students')}</div>
-                </div>
-              </div>
+        {/* RIGHT: pinned photo, crew tag, course tags */}
+        <div className="lg:col-span-5">
+          <div className="relative mx-auto max-w-[26rem] lg:max-w-none">
+            <figure className="print relative rotate-[0.6deg]">
+              <Magnets />
+              <img
+                {...responsiveImage('/david/david_main.jpeg', '(min-width: 1024px) 34vw, (min-width: 480px) 26rem, 92vw')}
+                {...{ fetchpriority: 'high' }}
+                alt={t('hero.photo_alt')}
+                width={1067}
+                height={1600}
+                className="block w-full aspect-[4/5] object-cover object-[50%_25%]"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+              />
+            </figure>
 
-              <div className="flex flex-col md:flex-row items-center md:space-x-3 px-1 md:px-0">
-                <button 
-                  onClick={() => setIsModalOpen(true)} 
-                  className="w-9 h-9 md:w-12 md:h-12 bg-red-600/20 rounded-lg flex items-center justify-center shrink-0 mb-1 md:mb-0"
-                >
-                  <BookOpen className="w-5 h-5 md:w-6 md:h-6 text-red-500" />
-                </button>
-                <div className="text-center md:text-left">
-                  <div className="text-xl md:mt-0 mt-1 md:text-2xl font-bold text-white leading-none md:leading-normal">10+</div>
-                  <div className="text-[11px] sm:text-xs md:text-sm text-gray-400">{t('hero.stat_brevets')}</div>
+            {/* Crew tag */}
+            <div className="tag tag-white relative -mt-14 ml-4 mr-6 sm:-ml-6 sm:mr-10 -rotate-[0.8deg] px-5 pt-4 pb-4">
+              <p className="font-display text-[1.9rem]">David Leemans</p>
+              <p className="mt-1.5 text-[0.95rem] leading-snug text-ink-2">{t('hero.badge')}</p>
+              <dl className="mt-3 pt-3 border-t-2 border-ink grid grid-cols-3 gap-3">
+                <div className="flex flex-col-reverse">
+                  <dt className="text-[0.8125rem] text-ink-2">{t('hero.stat_experience')}</dt>
+                  <dd className="font-display tnum text-[2rem]">20+</dd>
                 </div>
-              </div>
+                <div className="flex flex-col-reverse">
+                  <dt className="text-[0.8125rem] text-ink-2">{t('hero.stat_students')}</dt>
+                  <dd className="font-display tnum text-[2rem]">500+</dd>
+                </div>
+                <div className="flex flex-col-reverse">
+                  <dt className="text-[0.8125rem]">
+                    <button
+                      type="button"
+                      onClick={() => setIsModalOpen(true)}
+                      className="text-ink underline decoration-2 underline-offset-[0.2em] hover:text-fire"
+                    >
+                      {t('hero.stat_brevets')}
+                    </button>
+                  </dt>
+                  <dd className="font-display tnum text-[2rem]">10+</dd>
+                </div>
+              </dl>
             </div>
           </div>
+
+        </div>
       </div>
       <BrevetsModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-    </div>
+    </section>
   );
 }

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 import { useLocale } from '../lib/locale';
+import Marker from './board/Marker';
+import { Page, WRAP } from './board/board';
 
 // Rendered for unknown URLs. The prerender also writes it to dist/404.html,
 // which Vercel serves with a real 404 status.
@@ -10,19 +12,19 @@ export default function NotFound() {
   const { to } = useLocale();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20 flex items-center justify-center px-6">
+    <Page className="min-h-[70vh] flex items-center">
       <SEO title={t('not_found.title')} description={t('not_found.text')} noindex />
-      <div className="text-center max-w-xl">
-        <p className="text-red-500 font-bold text-6xl mb-4">404</p>
-        <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">{t('not_found.title')}</h1>
-        <p className="text-gray-400 mb-8">{t('not_found.text')}</p>
-        <Link
-          to={to('/')}
-          className="inline-block px-8 py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-lg transition-all duration-300"
-        >
+      <div className={`${WRAP} w-full`}>
+        <p className="relative inline-block font-display tnum text-ink text-[clamp(6rem,20vw,11rem)]" aria-hidden="true">
+          404
+          <Marker shape="loop" width={4} className="absolute -left-[8%] -top-[6%] w-[116%] h-[112%]" />
+        </p>
+        <h1 className="mt-8 font-display text-ink text-[clamp(2.25rem,5vw,3.5rem)]">{t('not_found.title')}</h1>
+        <p className="mt-4 text-lg text-ink-2">{t('not_found.text')}</p>
+        <Link to={to('/')} className="btn btn-fire mt-8 min-h-[3.5rem] px-7 text-lg">
           {t('not_found.back')}
         </Link>
       </div>
-    </div>
+    </Page>
   );
 }

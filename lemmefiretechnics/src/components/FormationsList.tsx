@@ -1,151 +1,142 @@
 import { useState } from 'react';
-import { getFormationsList } from '../lib/content';
-import { useLocale } from '../lib/locale';
-import { ArrowRight, Lock, ChevronLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BadgeCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { getFormationDetail, getFormationsList } from '../lib/content';
+import { localized, useLocale } from '../lib/locale';
+import { responsiveImage } from '../lib/images';
 import SEO from './SEO';
 import BrevetsModal from './BrevetsModal';
-
-import type { Formation } from '../data/formations';
-import type { Brevet } from '../data/brevets';
-import { responsiveImage } from '../lib/images';
+import { Magnets, Page, WRAP, formationTone, toneClass, Underlined } from './board/board';
 
 interface FormationsListProps {
   category: 'civilian' | 'firefighter';
   onBack: () => void;
 }
 
-export default function FormationsList({ category, onBack }: FormationsListProps) {
-  const { formations, brevets } = getFormationsList(category) as {
-    formations: Formation[];
-    brevets: Record<string, Brevet>;
-  };
-  const { to } = useLocale();
+// One category of courses, posted on the board: a row per course with its levels as tags.
+export default function FormationsList({ category }: FormationsListProps) {
+  const { formations, brevets } = getFormationsList(category);
+  const { lang, to } = useLocale();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const seoKey = category === 'firefighter' ? 'pro' : 'civil';
-  
-  // Extract simple language code ('fr' or 'nl')
-  const currentLang = i18n.language.split('-')[0]; 
 
-  // Helper to get dynamic content safely
-  const getContent = (obj: any, field: string) => {
-    if (!obj) return '';
-    const val = obj[`${field}_${currentLang}`];
-    return val || obj[`${field}_fr`]; // Fallback to FR if NL is missing
-  };
+  // The fire team (EPI) first for companies.
+  const list = [...formations].sort(
+    (a, b) => (formationTone(a) === 'yellow' ? 0 : 1) - (formationTone(b) === 'yellow' ? 0 : 1)
+  );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">
-      <SEO 
-        title={t(`seo.formations_list.${seoKey}.title`)} 
-        description={t(`seo.formations_list.${seoKey}.description`)} 
-      />
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-        
-        <button
-          onClick={onBack}
-          className="group mb-12 text-gray-400 hover:text-white transition-colors flex items-center space-x-2 font-medium"
-        >
-          <div className="p-2 bg-white/5 rounded-full group-hover:bg-red-600 transition-colors">
-            <ChevronLeft className="w-4 h-4" />
-          </div>
-          <span>{t('formations_list.back_home', "Retour à l'accueil")}</span>
-        </button>
+    <Page>
+      <SEO title={t(`seo.formations_list.${seoKey}.title`)} description={t(`seo.formations_list.${seoKey}.description`)} />
+      <div className={WRAP}>
+        <Link to={to('/')} className="inline-flex items-center gap-2 font-display text-[1.05rem] text-ink-2 hover:text-ink">
+          <ArrowLeft className="w-4 h-4" strokeWidth={2.75} aria-hidden="true" />
+          {t('formations_list.back_home')}
+        </Link>
 
-        <div className="text-center mb-8 md:mb-16 space-y-4">
-          <h1 className="text-3xl md:text-5xl font-bold">
-            <span className="text-white">{t(`formations_list.h1_${category}_start`)} </span>
-            <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
-              {t(`formations_list.h1_${category}_end`)}
-            </span>
-          </h1>
-          <p className="text-base md:text-lg text-gray-400 max-w-4xl mx-auto leading-relaxed">
-            {category === 'civilian'
-              ? t('formations_list.desc_civilian', 'Acquérez les fondamentaux essentiels et préparez-vous efficacement.')
-              : t('formations_list.desc_firefighter', 'Des modules de perfectionnement technique avancés pour les pros.')}
-          </p>
-        </div>
+        <h1 className="mt-8 font-display text-ink text-[clamp(2.6rem,6.4vw,5rem)] max-w-[16ch]">
+          {t(`formations_list.h1_${category}_start`)}{' '}
+          <Underlined text={t(`formations_list.h1_${category}_end`)} width={5} />
+        </h1>
+        <p className="mt-8 text-lg md:text-xl leading-relaxed text-ink-2 max-w-[56ch]">
+          {category === 'civilian' ? t('formations_list.desc_civilian') : t('formations_list.desc_firefighter')}
+        </p>
 
-        {formations.length > 0 ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 ">
-            {formations.map((formation) => (
-              <div
-                key={formation.id}
-                className="group relative bg-gray-900/50 rounded-2xl overflow-hidden border border-red-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-red-900/10 flex flex-col h-full"
-              >
-                <div className="relative h-56 overflow-hidden">
-                  <img
-                    {...responsiveImage(formation.image_url, '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')}
-                    alt={getContent(formation, 'name')}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    onContextMenu={(e) => e.preventDefault()}
-                    onDragStart={(e) => e.preventDefault()}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/20 to-transparent opacity-90"></div>
-                  
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-black/60 backdrop-blur-md border border-white/10 rounded-full text-xs font-semibold text-white uppercase tracking-wider">
-                     {category === 'civilian' 
-                        ? t('common.civilian', 'Civil') 
-                        : t('common.pro', 'Pro')}
-                  </div>
-                </div>
+        {list.length > 0 ? (
+          <div className="mt-12 md:mt-16 border-t-[3px] border-ink">
+            {list.map((formation, i) => {
+              const name = localized(formation, 'name', lang) as string;
+              const levels = getFormationDetail(formation.slug).levels;
+              const brevet = formation.brevet_id ? brevets[formation.brevet_id] : undefined;
+              const tone = formationTone(formation);
+              return (
+                <article
+                  key={formation.id}
+                  className="grid md:grid-cols-12 gap-x-10 gap-y-8 py-10 md:py-14 border-b-[3px] border-ink"
+                >
+                  <figure className={`print relative md:col-span-5 lg:col-span-4 self-start ${i % 2 ? 'rotate-[0.6deg]' : '-rotate-[0.6deg]'}`}>
+                    <Magnets />
+                    <img
+                      {...responsiveImage(formation.image_url, '(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 92vw')}
+                      alt={name}
+                      className="block w-full aspect-[4/3] object-cover"
+                      loading={i ? 'lazy' : undefined}
+                      onContextMenu={(e) => e.preventDefault()}
+                      onDragStart={(e) => e.preventDefault()}
+                    />
+                  </figure>
 
-                <div className="p-4 md:p-6 flex flex-col flex-grow relative">
-                  <h3 className="text-xl md:text-2xl text-center md:text-left font-bold text-white mb-1 md:mb-3">
-                    {getContent(formation, 'name')}
-                  </h3>
-                  
-                  <p className="text-gray-400 text-sm mb-4 md:mb-6 text-center md:text-left line-clamp-3 leading-relaxed flex-grow">
-                    {getContent(formation, 'description')}
-                  </p>
+                  <div className="md:col-span-7 lg:col-span-8">
+                    <h2 className="font-display text-ink text-[clamp(2rem,3.8vw,3rem)]">
+                      <Link to={to(`/formation/${formation.slug}`)} className="hover:underline decoration-[3px]">
+                        {name}
+                      </Link>
+                    </h2>
+                    <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2 max-w-[60ch]">
+                      {localized(formation, 'description', lang)}
+                    </p>
 
-                  {formation.brevet_id && brevets[formation.brevet_id] && (
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setIsModalOpen(true);
-                      }}
-                      className="mb-4 md:mb-6 p-3 w-full text-left bg-red-950/30 border border-red-900/30 hover:bg-red-900/40 hover:border-red-600/50 rounded-lg flex items-start gap-3 transition-all duration-300 cursor-pointer focus:outline-none group/brevet"
-                    >
-                      <Lock className="w-4 h-4 text-red-500 group-hover/brevet:text-red-400 flex-shrink-0 mt-0.5 transition-colors" />
-                      <div>
-                        <div className="text-xs text-red-400 group-hover/brevet:text-red-300 font-bold tracking-wide mb-0.5 transition-colors">
-                          {t('formations_list.brevet_required', 'Brevet Applicable')}
-                        </div>
-                        <div className="text-sm text-red-200 group-hover/brevet:text-white font-medium leading-tight transition-colors">
-                          {getContent(brevets[formation.brevet_id], 'name')}
-                        </div>
-                      </div>
-                    </button>
-                  )}
+                    {levels.length > 0 && (
+                      <ul className="mt-7 flex flex-wrap gap-2.5">
+                        {levels.map((level) => (
+                          <li key={level.id}>
+                            <Link
+                              to={to(`/formation/${formation.slug}/level/${level.display_order}`)}
+                              className={`tag ${toneClass[tone]} flex flex-col px-3.5 py-2.5 max-w-[19rem]`}
+                            >
+                              <span className="font-display text-[1.1rem]">{localized(level, 'name', lang)}</span>
+                              <span className="mt-1 text-[0.8125rem] tnum opacity-90">{localized(level, 'duration', lang)}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
-                  <div className="mt-auto">
-                    <Link to={to(`/formation/${formation.slug}`)} className="w-full py-3 bg-white/5 hover:bg-red-600 text-white font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group/btn border border-white/5 hover:border-red-500">
-                      <span className="mr-2">{t('formations_list.see_details', 'Voir les détails')}</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                    {brevet && (
+                      <button
+                        type="button"
+                        onClick={() => setIsModalOpen(true)}
+                        className="mt-7 flex items-start gap-3 text-left group"
+                      >
+                        <BadgeCheck className="w-6 h-6 shrink-0 text-ink" strokeWidth={2} aria-hidden="true" />
+                        <span>
+                          <span className="block label mb-0.5 text-ink-2">{t('formations_list.brevet_required')}</span>
+                          <span className="block font-semibold text-ink underline decoration-2 underline-offset-[0.2em] group-hover:text-fire">
+                            {localized(brevet, 'name', lang)}
+                          </span>
+                        </span>
+                      </button>
+                    )}
+
+                    <Link to={to(`/formation/${formation.slug}`)} className="btn btn-ink mt-8 min-h-[3.25rem]">
+                      {t('formations_list.see_details')}
+                      <ArrowRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
                     </Link>
                   </div>
-                </div>
-              </div>
-            ))}
+                </article>
+              );
+            })}
           </div>
         ) : (
-          <div className="text-center py-20 bg-gray-900/30 rounded-3xl border border-white/5">
-            <p className="text-gray-400 text-lg">{t('formations_list.no_formations', 'Aucune formation disponible.')}</p>
-            <button 
-              onClick={onBack}
-              className="mt-4 text-red-500 hover:text-red-400 font-medium"
-            >
-              {t('formations_list.back_home', "Retour à l'accueil")}
-            </button>
+          <div className="mt-12 py-16 border-y-[3px] border-ink">
+            <p className="text-lg text-ink-2">{t('formations_list.no_formations')}</p>
+            <Link to={to('/')} className="btn btn-line mt-6">
+              {t('formations_list.back_home')}
+            </Link>
           </div>
         )}
+
+        <div className="mt-14 md:mt-20 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+          <Link to={to('/contact')} className="btn btn-fire min-h-[3.5rem] px-7 text-lg self-start">
+            {t('hero.cta_contact')}
+            <ArrowRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
+          </Link>
+          <p className="text-ink-2 max-w-[48ch]">{t('contact.subtitle')}</p>
+        </div>
       </div>
       <BrevetsModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-    </div>
+    </Page>
   );
 }

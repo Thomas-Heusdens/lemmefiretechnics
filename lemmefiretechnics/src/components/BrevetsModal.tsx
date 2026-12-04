@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { X, FileText, Download, Shield, ArrowLeft } from 'lucide-react';
+import { X, FileText, Download, ArrowLeft } from 'lucide-react';
 import { getAllBrevets } from '../lib/content';
 import { useTranslation } from 'react-i18next'; // Import translation hook
 
@@ -30,14 +30,22 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
     return val || obj[`${field}_fr`]; // Fallback to French
   };
 
-  // Lock body scroll when open
+  // Lock body scroll when open; Escape closes.
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!isOpen) {
       document.body.style.overflow = 'unset';
+      return;
     }
-  }, [isOpen]);
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedPdf(null);
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   // Brevets grouped by their category in the current language
   const groupedBrevets = useMemo(
@@ -60,109 +68,95 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-300">
-      <div 
-        className="absolute inset-0 bg-black/90 backdrop-blur-md transition-opacity" 
-        onClick={handleClose}
-      ></div>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="brevets-title"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6"
+    >
+      <div className="absolute inset-0 bg-ink/85" onClick={handleClose}></div>
 
-      <div className="relative w-full max-w-5xl h-[85vh] bg-gray-950 rounded-2xl shadow-2xl border border-gray-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-300">
-        
+      <div className="relative w-full max-w-5xl h-[88vh] bg-board border-[3px] border-ink flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 md:px-6 py-4 border-b border-gray-800 bg-gray-900">
-          <div className="flex items-center space-x-3">
-            {selectedPdf ? (
-              <button 
-                onClick={() => setSelectedPdf(null)}
-                className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
-              >
-                <ArrowLeft className="w-5 h-5" />
-                <span className="hidden sm:inline text-sm font-medium">{t('brevets.back', 'Retour')}</span>
-              </button>
-            ) : (
-              <div className="flex items-center space-x-3">
-                <Shield className="w-5 h-5 md:w-6 md:h-6 text-red-500" />
-                <h3 className="text-lg md:text-xl font-bold text-white">{t('brevets.my_certifications', 'Mes Certifications')}</h3>
-              </div>
-            )}
-          </div>
-          
-          <button 
+        <div className="alu flex items-center justify-between gap-4 px-4 md:px-6 py-3">
+          {selectedPdf ? (
+            <button
+              type="button"
+              onClick={() => setSelectedPdf(null)}
+              className="inline-flex items-center gap-2 font-display text-[1.1rem] text-ink hover:text-fire min-h-[2.75rem]"
+            >
+              <ArrowLeft className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
+              {t('brevets.back')}
+            </button>
+          ) : (
+            <h3 id="brevets-title" className="font-display text-ink text-[1.6rem] md:text-[2rem]">
+              {t('brevets.my_certifications')}
+            </h3>
+          )}
+          <button
+            type="button"
             onClick={handleClose}
-            className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded-full transition-colors"
+            aria-label={t('common.close')}
+            autoFocus
+            className="w-11 h-11 flex items-center justify-center bg-ink text-white rounded-[3px] hover:bg-fire shrink-0"
           >
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        {/* Content Area */}
-        <div className="flex-1 overflow-hidden relative bg-gray-950">
-          
+        <div className="flex-1 overflow-hidden relative border-t-[3px] border-ink">
           {selectedPdf ? (
-            // PDF VIEW
             <div className="w-full h-full flex flex-col">
-              <div className="px-6 py-3 bg-gray-900/50 border-b border-gray-800 flex justify-between items-center text-sm">
-                <span className="text-white font-medium truncate max-w-[200px] md:max-w-md">
-                  {getContent(selectedPdf, 'name')}
-                </span>
-                <a 
-                  href={selectedPdf.pdf_url} 
-                  download 
-                  className="flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors"
+              <div className="px-4 md:px-6 py-3 border-b-2 border-ink flex justify-between items-center gap-4 text-sm">
+                <span className="font-display text-[1.1rem] text-ink truncate">{getContent(selectedPdf, 'name')}</span>
+                <a
+                  href={selectedPdf.pdf_url}
+                  download
+                  className="inline-flex items-center gap-2 font-semibold text-ink underline hover:text-fire shrink-0"
                 >
-                  <Download className="w-4 h-4" />
-                  <span className="hidden sm:inline">{t('brevets.download', 'Télécharger')}</span>
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">{t('brevets.download')}</span>
                 </a>
               </div>
-              <iframe 
+              <iframe
                 src={`${selectedPdf.pdf_url}#toolbar=0&navpanes=0&scrollbar=0`}
                 className="w-full h-full bg-white"
-                title="PDF Viewer"
+                title={getContent(selectedPdf, 'name')}
               />
             </div>
           ) : (
-            // LIST VIEW
-            <div className="h-full overflow-y-auto p-4 md:p-8 scrollbar-thin scrollbar-thumb-gray-800">
-              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="h-full overflow-y-auto p-4 md:p-8">
+              <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                 {Object.entries(groupedBrevets).map(([category, items]) => (
-                  <div key={category} className="space-y-4">
-                    <h4 className="text-lg font-bold text-red-500 border-b border-red-900/30 pb-2 mb-4 top-0 bg-gray-950 z-10">
-                      {category}
-                    </h4>
-                    <div className="space-y-2">
+                  <div key={category}>
+                    <h4 className="tape text-[1.15rem]">{category}</h4>
+                    <ul className="mt-3 border-t-2 border-ink">
                       {items.map((brevet) => (
-                        <button
-                          key={brevet.id}
-                          onClick={() => setSelectedPdf(brevet)}
-                          className="w-full group flex items-start p-3 rounded-lg hover:bg-white/5 border border-transparent hover:border-gray-800 transition-all text-left"
-                        >
-                          <FileText className="w-5 h-5 text-gray-500 group-hover:text-red-500 mt-0.5 mr-3 transition-colors shrink-0" />
-                          <div>
-                            <div className="text-sm md:text-base text-gray-300 group-hover:text-white font-medium transition-colors">
-                              {getContent(brevet, 'name')}
-                            </div>
-                            <div className="text-xs text-gray-500 mt-1 line-clamp-1">
-                              {getContent(brevet, 'description') || t('brevets.view_cert', 'Voir le certificat')}
-                            </div>
-                          </div>
-                        </button>
+                        <li key={brevet.id} className="border-b border-ink/25">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedPdf(brevet)}
+                            className="w-full group flex items-start gap-3 py-3 text-left"
+                          >
+                            <FileText className="w-5 h-5 text-ink mt-0.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                            <span>
+                              <span className="block font-semibold text-ink group-hover:underline">{getContent(brevet, 'name')}</span>
+                              <span className="block text-sm text-ink-2 mt-0.5 line-clamp-2">
+                                {getContent(brevet, 'description') || t('brevets.view_cert')}
+                              </span>
+                            </span>
+                          </button>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 ))}
               </div>
-              
-              {/* Trust Badge */}
-              <div className="mt-8 md:mt-12 p-4 md:p-6 bg-blue-900/10 border border-blue-900/30 rounded-xl flex items-start gap-4">
-                <div className="p-2 bg-blue-600/20 rounded-lg shrink-0">
-                  <Shield className="w-5 h-5 md:w-6 md:h-6 text-blue-400" />
-                </div>
-                <div>
-                  <h4 className="text-white font-semibold mb-1 text-sm md:text-base">{t('brevets.authenticity_title', 'Authenticité garantie')}</h4>
-                  <p className="text-xs md:text-sm text-gray-400">
-                    {t('brevets.authenticity_text', 'Tous les brevets présentés ici sont des copies numériques conformes aux originaux.')}
-                  </p>
-                </div>
+
+              <div className="relative mt-12 max-w-xl bg-white px-6 pt-7 pb-5 shadow-[0_1px_2px_rgba(0,0,0,0.16),0_12px_24px_-12px_rgba(0,0,0,0.3)]">
+                <span className="magnet -top-2 left-1/2 -translate-x-1/2" aria-hidden="true" />
+                <h4 className="font-display text-[1.3rem] text-ink">{t('brevets.authenticity_title')}</h4>
+                <p className="mt-2 text-sm text-ink-2">{t('brevets.authenticity_text')}</p>
               </div>
             </div>
           )}

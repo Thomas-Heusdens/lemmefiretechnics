@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T17:09:15.677798+00:00",
+  "title": "Design System: Lemme Fire Technics",
+  "extensions": {
+    "colorMeta": {
+      "board-enamel": {
+        "role": "neutral",
+        "displayName": "Board Enamel"
+      },
+      "tape-ink": {
+        "role": "neutral",
+        "displayName": "Tape Ink"
+      },
+      "aluminium-light": {
+        "role": "neutral",
+        "displayName": "Aluminium Frame"
+      },
+      "marker-red": {
+        "role": "primary",
+        "displayName": "Marker Red"
+      },
+      "tag-yellow": {
+        "role": "secondary",
+        "displayName": "Fire-Team Yellow"
+      },
+      "tag-green": {
+        "role": "secondary",
+        "displayName": "First-Aid Green"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1s, condensed caps; last word may carry a red marker underline."
+      },
+      "headline": {
+        "displayName": "Tape headline",
+        "purpose": "Section H2s, white on a black tape strip."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form and data labels, button text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tag-edge",
+        "value": "0 1px 0 rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.12)",
+        "purpose": "Magnetic tags at rest."
+      },
+      {
+        "name": "tag-lifted",
+        "value": "0 1px 0 rgba(0,0,0,.2), 0 10px 16px -6px rgba(0,0,0,.3)",
+        "purpose": "Linked tag on hover, with translateY(-2px)."
+      },
+      {
+        "name": "print",
+        "value": "0 1px 2px rgba(0,0,0,.16), 0 12px 24px -10px rgba(0,0,0,.35)",
+        "purpose": "Photo prints and pinned paper."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Tag lift (220ms) and marker wipe (850ms)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one red action per view.",
+      "html": "<button class=\"ds-btn-fire\">CONTACTEZ-MOI</button>",
+      "css": ".ds-btn-fire{display:inline-flex;align-items:center;min-height:56px;padding:8px 28px;border:0;border-radius:3px;background:#D7261E;color:#fff;font-family:Archivo,system-ui,sans-serif;font-stretch:72%;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:18px;transition:background-color .15s} .ds-btn-fire:hover{background:#B01D16} .ds-btn-fire:focus-visible{outline:3px solid #111;outline-offset:3px} .ds-btn-fire:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Secondary navigation actions.",
+      "html": "<button class=\"ds-btn-ink\">VOIR LES FORMATIONS</button>",
+      "css": ".ds-btn-ink{min-height:52px;padding:8px 22px;border:0;border-radius:3px;background:#111;color:#fff;font-family:Archivo,system-ui,sans-serif;font-stretch:72%;font-weight:800;text-transform:uppercase;font-size:17px} .ds-btn-ink:hover{background:#2E2E2C} .ds-btn-ink:focus-visible{outline:3px solid #111;outline-offset:3px}"
+    },
+    {
+      "name": "Course Tag",
+      "kind": "chip",
+      "refersTo": "tag-fire-team",
+      "description": "A course posted on the board; yellow, green or black by category.",
+      "html": "<a class=\"ds-tag\" href=\"#\"><span class=\"ds-tag-name\">ÉQUIPIER DE PREMIÈRE INTERVENTION</span><span class=\"ds-tag-meta\">3 niveaux</span></a>",
+      "css": ".ds-tag{display:inline-flex;flex-direction:column;padding:10px 14px;border-radius:3px;background:#F2C200;color:#111;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.12);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s cubic-bezier(.22,1,.36,1);font-family:Archivo,system-ui,sans-serif} .ds-tag-name{font-stretch:68%;font-weight:800;font-size:18px;line-height:.92} .ds-tag-meta{margin-top:4px;font-size:13px} .ds-tag:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(0,0,0,.2),0 10px 16px -6px rgba(0,0,0,.3)} .ds-tag:focus-visible{outline:3px solid #111;outline-offset:3px}"
+    },
+    {
+      "name": "Tape Heading",
+      "kind": "custom",
+      "description": "Section H2 as a strip of black vinyl tape.",
+      "html": "<h2 class=\"ds-tape\">QUI JE SUIS</h2>",
+      "css": ".ds-tape{display:inline-block;margin:0;background:#111;color:#fff;font-family:Archivo,system-ui,sans-serif;font-stretch:68%;font-weight:800;text-transform:uppercase;line-height:1;font-size:44px;padding:.32em .45em .26em}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "White paper field with a 2px ink edge.",
+      "html": "<label class=\"ds-label\">NOM COMPLET *<input class=\"ds-field\" placeholder=\"Jean Dupont\"></label>",
+      "css": ".ds-label{display:block;font-family:Archivo,system-ui,sans-serif;font-stretch:75%;font-weight:700;letter-spacing:.04em;font-size:14px;color:#111} .ds-field{display:block;width:100%;margin-top:6px;padding:11px 14px;border:2px solid #111;border-radius:2px;background:#fff;color:#111;font:16px Archivo,system-ui,sans-serif;caret-color:#D7261E} .ds-field::placeholder{color:#6B6B66} .ds-field:focus{outline:3px solid #D7261E;outline-offset:1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le Tableau de Garde",
+    "overview": "The site is the duty board that hangs in every Belgian fire station: an enamelled white board, ruled with black vinyl tape, courses posted on it as magnetic tags, photos and notes held by round magnets, and the sergeant's red dry-erase marker circling what matters.",
+    "keyCharacteristics": [
+      "Light enamel ground, black tape structure, aluminium frame top and bottom.",
+      "One condensed grotesque for display and its normal width for text.",
+      "Exactly three tag colours plus black; red is the marker, not a fourth tag.",
+      "Photos are prints pinned by magnets; notes are white paper pinned the same way.",
+      "Red marker strokes annotate, drawn once as they scroll into view."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "In any view, red marks one action (plus the marker strokes that point at it).",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Tags Rule",
+        "body": "Yellow is the fire team, green is first aid, black is firefighter modules. No fourth tag colour, no gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tape Heading Rule",
+        "body": "A section heading is a strip of black tape with white condensed caps. Never put an eyebrow or kicker above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Durations, counts, sessions per week, phone numbers and module numbers use tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real Object Rule",
+        "body": "Only things that would physically sit on a board get a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do make each section heading a black tape strip, and put tags and meta lines under headings.",
+      "Do post courses and levels as tags in their category colour (yellow, green, black).",
+      "Do show real photos as pinned prints with magnets.",
+      "Do keep red for one action per view and the marker strokes around it.",
+      "Do use tabular figures for durations and counts."
+    ],
+    "donts": [
+      "Don't bring back dark gradient backgrounds, gradient text, glow badges or glass panels.",
+      "Don't add a fourth tag colour or use red as a category colour.",
+      "Don't place an eyebrow, kicker or tag above a heading.",
+      "Don't build pages from same-size rounded cards; use ruled rows and board columns.",
+      "Don't imitate textures (brushed metal, enamel noise) with CSS; the materials stay flat."
+    ]
+  }
+}

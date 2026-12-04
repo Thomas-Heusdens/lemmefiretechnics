@@ -1,76 +1,44 @@
-import { useState, useEffect, useRef } from 'react';
-import { ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LANGS, LANG_PREF_KEY, localizePath, useLocale, type Lang } from '../lib/locale';
 import { responsiveImage } from '../lib/images';
+import Marker from './board/Marker';
+import { WRAP } from './board/board';
 
 const LANG_NAMES: Record<Lang, string> = { fr: 'Français', nl: 'Nederlands', en: 'English' };
 
+// The aluminium strip on top of the board: logo, the sections, FR/NL/EN, contact.
 export default function Navigation() {
   const [isFormationOpen, setIsFormationOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  
-  // Nouvel état pour le dropdown de langue
-  const [isLangOpen, setIsLangOpen] = useState(false); 
-  
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLAnchorElement>(null);
-  
-  // Refs pour le dropdown langue
-  const langDropdownRef = useRef<HTMLDivElement>(null);
-  const langButtonRef = useRef<HTMLButtonElement>(null);
 
   const location = useLocation();
-  const { t, i18n } = useTranslation(); // Hook de traduction
+  const { t, i18n } = useTranslation();
   const { lang, path, to } = useLocale();
 
   const isFormationsActive = path.startsWith('/formations') || path.startsWith('/formation/');
-  const currentLang = lang.toUpperCase(); // "FR", "NL" or "EN"
 
-  // Fermeture au resize
+  // Close the menus on resize, scroll (dropdown only) and Escape.
   useEffect(() => {
-    const handleResize = () => setIsMobileMenuOpen(false);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Gestion du click outside (pour les 2 dropdowns)
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as Node;
-
-      // Dropdown Formations
-      if (
-        isFormationOpen &&
-        dropdownRef.current && !dropdownRef.current.contains(target) &&
-        buttonRef.current && !buttonRef.current.contains(target)
-      ) {
+    const onResize = () => setIsMobileMenuOpen(false);
+    const onScroll = () => setIsFormationOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
         setIsFormationOpen(false);
-      }
-
-      // Dropdown Langue
-      if (
-        isLangOpen &&
-        langDropdownRef.current && !langDropdownRef.current.contains(target) &&
-        langButtonRef.current && !langButtonRef.current.contains(target)
-      ) {
-        setIsLangOpen(false);
+        setIsMobileMenuOpen(false);
       }
     };
-
-    const handleScroll = () => {
-      if (isFormationOpen) setIsFormationOpen(false);
-      if (isLangOpen) setIsLangOpen(false);
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKey);
     };
-  }, [isFormationOpen, isLangOpen]);
+  }, []);
 
   // Menu items are real <Link>s (crawlable hrefs); clicking one only needs to close the menus.
   const closeMenus = () => {
@@ -89,39 +57,62 @@ export default function Navigation() {
       // Private mode / storage disabled: switching still works, it just isn't remembered.
     }
     i18n.changeLanguage(newLang);
-    setIsLangOpen(false);
-    setIsMobileMenuOpen(false); // Ferme aussi le menu mobile si ouvert
+    setIsMobileMenuOpen(false);
   };
 
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-red-900/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          
-          <Link to={to('/')} onClick={closeMenus} className="flex items-center space-x-2 md:space-x-3">
-          <div className="relative flex items-center justify-center">
-            <img 
-              {...responsiveImage('/logo.png', '40px')} 
-              alt="Lemme Fire Technics Logo" 
-              className="w-8 h-8 md:w-10 md:h-10 object-contain relative z-10" 
-              
-            />
-            <div className="absolute inset-0 bg-red-600 blur-xl opacity-50"></div>
-          </div>
-          <span className="text-base md:text-xl font-bold bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent truncate">
-            LEMME FIRE TECHNICS
-          </span>
-        </Link>
+  const navLink = (active: boolean) =>
+    `relative font-display text-[1.0625rem] tracking-[0.02em] py-2 transition-colors ${
+      active ? 'text-ink' : 'text-ink-2 hover:text-ink'
+    }`;
+  const activeStroke = <Marker shape="underline" className="absolute -bottom-0.5 left-0 h-2 w-full" />;
 
-          {/* DESKTOP MENU */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link
-              to={to('/')} onClick={closeMenus}
-              className={`text-sm font-medium transition-colors ${
-                path === '/' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
-              }`}
-            >
+  const langSwitch = (size: 'sm' | 'md') => (
+    <div
+      className={`flex items-stretch rounded-[3px] border-2 border-ink overflow-hidden ${
+        size === 'sm' ? 'text-[0.8125rem]' : 'text-sm'
+      }`}
+    >
+      {LANGS.map((l, idx) => (
+        <Link
+          key={l}
+          to={langHref(l)}
+          state={location.state}
+          hrefLang={l}
+          aria-label={LANG_NAMES[l]}
+          aria-current={lang === l ? 'true' : undefined}
+          onClick={() => changeLanguage(l)}
+          className={`font-display tracking-[0.04em] flex items-center ${size === 'sm' ? 'px-2 py-1.5' : 'px-2.5 py-1.5'} ${
+            idx ? 'border-l-2 border-ink' : ''
+          } ${lang === l ? 'bg-ink text-white' : 'text-ink hover:bg-white'}`}
+        >
+          {l.toUpperCase()}
+        </Link>
+      ))}
+    </div>
+  );
+
+  return (
+    <nav className="alu fixed top-0 left-0 right-0 z-50">
+      <div className={WRAP}>
+        <div className="flex justify-between items-center h-16 md:h-20 gap-4">
+          <Link to={to('/')} onClick={closeMenus} className="flex items-center gap-2.5 md:gap-3 min-w-0">
+            <img
+              {...responsiveImage('/logo.png', '44px')}
+              alt="Lemme Fire Technics"
+              width={44}
+              height={44}
+              className="w-9 h-9 md:w-11 md:h-11 object-contain shrink-0"
+            />
+            <span className="font-display text-ink text-[1.1rem] sm:text-[1.3rem] md:text-[1.6rem] leading-[0.88]">
+              <span className="block sm:inline">Lemme Fire</span> <span className="block sm:inline">Technics</span>
+            </span>
+          </Link>
+
+          {/* DESKTOP */}
+          <div className="hidden lg:flex items-center gap-8">
+            <Link to={to('/')} onClick={closeMenus} className={navLink(path === '/')}>
               {t('nav.home')}
+              {path === '/' && activeStroke}
             </Link>
 
             <div
@@ -129,153 +120,100 @@ export default function Navigation() {
               onMouseEnter={() => setIsFormationOpen(true)}
               onMouseLeave={() => setIsFormationOpen(false)}
             >
-              <Link
-                ref={buttonRef}
-                to={to('/formations')} onClick={closeMenus}
-                className={`flex items-center space-x-1 text-sm font-medium transition-colors ${
-                  isFormationsActive ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
-                }`}
-              >
-                <span>{t('nav.formations')}</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isFormationOpen ? 'rotate-180' : ''}`} />
-              </Link>
+              <div className="flex items-center gap-1">
+                <Link to={to('/formations')} onClick={closeMenus} className={navLink(isFormationsActive)}>
+                  {t('nav.formations')}
+                  {isFormationsActive && activeStroke}
+                </Link>
+                <button
+                  type="button"
+                  aria-expanded={isFormationOpen}
+                  aria-label={`${t('nav.formations')}: ${t('nav.civilians')}, ${t('nav.firefighters')}`}
+                  onClick={() => setIsFormationOpen((o) => !o)}
+                  className="p-1 text-ink-2 hover:text-ink"
+                >
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${isFormationOpen ? 'rotate-180' : ''}`}
+                    strokeWidth={2.5}
+                  />
+                </button>
+              </div>
 
               {isFormationOpen && (
-                <div
-                  ref={dropdownRef}
-                  className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-48"
-                >
-                  <div className="bg-gray-900 border border-red-900/30 rounded-lg shadow-xl shadow-black/50 overflow-hidden">
+                <div className="absolute top-full left-0 pt-3 w-60">
+                  <div className="bg-board border-2 border-ink rounded-[3px] shadow-[0_14px_28px_-12px_rgba(0,0,0,0.35)] p-2 space-y-2">
                     <Link
-                      to={to('/formations/firefighter')} onClick={closeMenus}
-                      className="block w-full text-center px-4 py-3 text-sm text-gray-300 hover:bg-red-900/20 hover:text-red-400 transition-colors border-b border-gray-800"
-                    >
-                      {t('nav.firefighters')}
-                    </Link>
-                    <Link
-                      to={to('/formations/civilian')} onClick={closeMenus}
-                      className="block w-full text-center px-4 py-3 text-sm text-gray-300 hover:bg-red-900/20 hover:text-red-400 transition-colors"
+                      to={to('/formations/civilian')}
+                      onClick={closeMenus}
+                      className="tag tag-yellow flex font-display text-lg px-3 py-2.5"
                     >
                       {t('nav.civilians')}
+                    </Link>
+                    <Link
+                      to={to('/formations/firefighter')}
+                      onClick={closeMenus}
+                      className="tag tag-ink flex font-display text-lg px-3 py-2.5"
+                    >
+                      {t('nav.firefighters')}
                     </Link>
                   </div>
                 </div>
               )}
             </div>
 
-            <Link
-              to={to('/gallery')} onClick={closeMenus}
-              className={`text-sm font-medium transition-colors ${
-                path === '/gallery' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
-              }`}
-            >
+            <Link to={to('/gallery')} onClick={closeMenus} className={navLink(path === '/gallery')}>
               {t('nav.gallery')}
+              {path === '/gallery' && activeStroke}
             </Link>
 
-            <Link
-              to={to('/contact')} onClick={closeMenus}
-              className={`text-sm font-medium transition-colors ${
-                path === '/contact' ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
-              }`}
-            >
+            {langSwitch('md')}
+
+            <Link to={to('/contact')} onClick={closeMenus} className="btn btn-ink min-h-[2.75rem] px-5">
               {t('nav.contact')}
             </Link>
-
-            {/* --- LANGUE DROPDOWN (DESKTOP) --- */}
-            <div className="relative ml-4">
-              <button
-                ref={langButtonRef}
-                onClick={() => setIsLangOpen(!isLangOpen)}
-                className="flex items-center space-x-1.5 text-sm font-medium text-gray-300 hover:text-white border border-gray-700/50 hover:border-gray-500 bg-white/5 rounded-full px-3 py-1.5 transition-all"
-              >
-                <Globe className="w-3.5 h-3.5" />
-                <span>{currentLang}</span>
-                <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${isLangOpen ? 'rotate-180' : ''}`} />
-              </button>
-
-              {isLangOpen && (
-                <div
-                  ref={langDropdownRef}
-                  className="absolute top-full right-0 mt-2 w-36 bg-gray-900 border border-white/10 rounded-lg shadow-xl shadow-black/50 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200"
-                >
-                  {LANGS.map((l, idx) => (
-                    <Link
-                      key={l}
-                      to={langHref(l)}
-                      state={location.state}
-                      hrefLang={l}
-                      onClick={() => changeLanguage(l)}
-                      className={`w-full flex items-center justify-between px-4 py-3 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors${idx ? ' border-t border-white/5' : ''}`}
-                    >
-                      <span>{LANG_NAMES[l]}</span>
-                      {lang === l && <Check className="w-3 h-3 text-red-500" />}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
           </div>
 
-          {/* MOBILE HAMBURGER + LANGUE */}
-          <div className="flex items-center gap-2 md:hidden">
-            {/* Langue Mobile (Simplifié) */}
-            <div className="flex items-center text-[11px] font-bold border border-gray-700/50 rounded px-0.5 py-1">
-              {LANGS.map((l, idx) => (
-                <span key={l} className="flex items-center">
-                  {idx > 0 && <span className="text-gray-700">|</span>}
-                  <Link
-                    to={langHref(l)}
-                    state={location.state}
-                    hrefLang={l}
-                    aria-label={LANG_NAMES[l]}
-                    aria-current={lang === l ? 'true' : undefined}
-                    onClick={() => changeLanguage(l)}
-                    className={`px-1 py-0.5 ${lang === l ? 'text-gray-200' : 'text-gray-500'}`}
-                  >
-                    {l.toUpperCase()}
-                  </Link>
-                </span>
-              ))}
-            </div>
-
+          {/* MOBILE */}
+          <div className="flex items-center gap-2 lg:hidden">
+            {langSwitch('sm')}
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-gray-300 hover:text-red-500 transition-colors p-2"
+              type="button"
+              onClick={() => setIsMobileMenuOpen((o) => !o)}
+              aria-expanded={isMobileMenuOpen}
+              aria-label={t('nav.menu')}
+              className="w-11 h-11 flex items-center justify-center text-ink"
             >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* MOBILE MENU DROPDOWN */}
+      {/* MOBILE MENU: the board itself, big condensed links between strips of tape */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-black/95 border-t border-red-900/30 backdrop-blur-xl animate-in slide-in-from-top-5 duration-200">
-          <div className="px-4 py-8 flex flex-col items-center space-y-6">
-            <Link to={to('/')} onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
+        <div className="lg:hidden bg-board border-t-[3px] border-ink h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
+          <div className={`${WRAP} py-6`}>
+            <Link to={to('/')} onClick={closeMenus} className="block font-display text-[2.5rem] py-3 text-ink">
               {t('nav.home')}
             </Link>
-            <div className="w-12 h-px bg-gray-800/80"></div>
-            <div className="flex flex-col items-center space-y-4">
-              <Link
-                to={to('/formations')} onClick={closeMenus}
-                className="text-xs font-semibold text-gray-500 hover:text-red-400 uppercase tracking-[0.2em] transition-colors"
-              >
-                {t('nav.formations')}
-              </Link>
-              <Link to={to('/formations/firefighter')} onClick={closeMenus} className="text-lg font-medium text-gray-300">
-                {t('nav.firefighters')}
-              </Link>
-              <Link to={to('/formations/civilian')} onClick={closeMenus} className="text-lg font-medium text-gray-300">
+            <div className="rule" />
+            <Link to={to('/formations')} onClick={closeMenus} className="block font-display text-[2.5rem] pt-3 pb-3 text-ink">
+              {t('nav.formations')}
+            </Link>
+            <div className="flex flex-wrap gap-2.5 pb-5">
+              <Link to={to('/formations/civilian')} onClick={closeMenus} className="tag tag-yellow font-display text-xl px-3.5 py-2.5">
                 {t('nav.civilians')}
               </Link>
+              <Link to={to('/formations/firefighter')} onClick={closeMenus} className="tag tag-ink font-display text-xl px-3.5 py-2.5">
+                {t('nav.firefighters')}
+              </Link>
             </div>
-            <div className="w-12 h-px bg-gray-800/80"></div>
-            <Link to={to('/gallery')} onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
+            <div className="rule" />
+            <Link to={to('/gallery')} onClick={closeMenus} className="block font-display text-[2.5rem] py-3 text-ink">
               {t('nav.gallery')}
             </Link>
-            <div className="w-12 h-px bg-gray-800/80"></div>
-            <Link to={to('/contact')} onClick={closeMenus} className="text-lg font-medium tracking-wide text-gray-300">
+            <div className="rule" />
+            <Link to={to('/contact')} onClick={closeMenus} className="btn btn-fire w-full mt-6 text-xl min-h-[3.5rem]">
               {t('nav.contact')}
             </Link>
           </div>

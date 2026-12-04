@@ -1,192 +1,102 @@
-import { Flame, Lightbulb, ChevronLeft, ChevronRight, ShieldCheck, Crosshair } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import BrevetsModal from './BrevetsModal';
-import { useTranslation } from 'react-i18next'; // Import translation hook
 import { responsiveImage } from '../lib/images';
+import { Magnets, SectionHead, WRAP, Underlined } from './board/board';
 
-const chinaImages = [
-  "/chine/cours_3.jpeg",
-  "/chine/cours_2.jpeg",
-  "/chine/group_photo_4.jpeg",
-  "/chine/cours_1.webp",
-  "/chine/voiture_3.jpeg",
-  "/chine/group_photo_6.jpeg",
+// Prints pinned in the China block: [image, rotation].
+const CHINA_PRINTS: [string, string][] = [
+  ['/chine/cours_3.jpeg', '-rotate-[1.2deg]'],
+  ['/chine/group_photo_4.jpeg', 'rotate-[0.9deg] sm:translate-y-6'],
+  ['/chine/voiture_3.jpeg', 'rotate-[0.7deg]'],
+  ['/chine/cours_2.jpeg', '-rotate-[1deg] sm:translate-y-6'],
 ];
 
 export default function WhatWeDo() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { t } = useTranslation(); // Initialize hook
+  const { t } = useTranslation();
 
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % chinaImages.length);
-  };
-
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + chinaImages.length) % chinaImages.length);
-  };
+  // Three columns of the board, divided by tape.
+  const columns = [
+    { title: t('what_we_do.card_expertise_title'), body: <>{t('what_we_do.card_expertise_text')}</> },
+    {
+      title: t('what_we_do.card_qualification_title'),
+      body: (
+        <>
+          {t('what_we_do.card_qualification_text_1')}{' '}
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="font-semibold text-ink underline decoration-2 underline-offset-[0.2em] hover:text-fire"
+          >
+            {t('what_we_do.card_qualification_link')}
+          </button>{' '}
+          {t('what_we_do.card_qualification_text_2')}
+        </>
+      ),
+    },
+    { title: t('what_we_do.card_specialization_title'), body: <>{t('what_we_do.card_specialization_text')}</> },
+  ];
 
   return (
-    <section className="py-10 md:py-24 bg-gradient-to-b from-black via-gray-900 to-black">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-        
-        <div className="text-center mb-8 md:mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-2 md:mb-4 leading-tight">
-            <span className="text-white">{t('what_we_do.title_start')} </span>
-            <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
-              {t('what_we_do.title_end')}
-            </span>
-          </h2>
-          <p className="text-base md:text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            {t('what_we_do.intro')}
-          </p>
+    <section className="pt-4 pb-16 md:pt-6 md:pb-24">
+      <div className={WRAP}>
+        <div className="rule mb-12 md:mb-16" />
+        <SectionHead title={`${t('what_we_do.title_start')} ${t('what_we_do.title_end')}`} lead={t('what_we_do.intro')} />
+
+        <div className="mt-10 md:mt-14 grid md:grid-cols-3 border-y-[3px] border-ink">
+          {columns.map((c, i) => (
+            <div
+              key={i}
+              className={`py-7 md:py-9 md:px-8 ${i ? 'border-t-[3px] md:border-t-0 md:border-l-[3px] border-ink' : 'md:pl-0'} ${
+                i === columns.length - 1 ? 'md:pr-0' : ''
+              }`}
+            >
+              <h3 className="font-display text-[1.75rem] md:text-[2rem] text-ink">{c.title}</h3>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">{c.body}</p>
+            </div>
+          ))}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 mb-8">
-          <div className="relative h-80 md:h-[500px] lg:h-full rounded-2xl overflow-hidden group shadow-2xl shadow-black/50">
-            <img
-                {...responsiveImage('/david/david_main.jpeg', '(min-width: 1024px) 50vw, 100vw')}
-                alt="David Leemans"
-                className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
-                onContextMenu={(e) => e.preventDefault()}
-                onDragStart={(e) => e.preventDefault()}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-          </div>
-
-          <div className="flex flex-col justify-center space-y-6 md:space-y-8">
-            
-            {/* Card 1: Expertise */}
-            <div className="flex items-start space-x-5 p-6 bg-gray-800/30 backdrop-blur-sm rounded-xl border border-red-900/10 hover:border-red-600/30 hover:bg-gray-800/50 transition-all duration-300">
-              <div className="w-12 h-12 bg-gradient-to-br from-red-600 to-red-800 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg shadow-red-900/20">
-                <Flame className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h4 className="text-lg md:text-xl font-semibold text-white mb-2">{t('what_we_do.card_expertise_title')}</h4>
-                <p className="text-sm md:text-base text-gray-400 leading-relaxed">
-                  {t('what_we_do.card_expertise_text')}
-                </p>
-              </div>
-            </div>
-
-            {/* Card 2: Qualification (With Button inside text) */}
-            <div className="flex items-start space-x-5 p-6 bg-gray-800/30 backdrop-blur-sm rounded-xl border border-red-900/10 hover:border-red-600/30 hover:bg-gray-800/50 transition-all duration-300">
-              <div className="w-12 h-12 bg-gradient-to-br from-red-600 to-red-800 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg shadow-red-900/20">
-                <ShieldCheck className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h4 className="text-lg md:text-xl font-semibold text-white mb-2">{t('what_we_do.card_qualification_title')}</h4>
-                <p className="text-sm md:text-base text-gray-400 leading-relaxed">
-                  {t('what_we_do.card_qualification_text_1')}{' '}
-                  <button 
-                    onClick={() => setIsModalOpen(true)}
-                    className="text-red-400 font-semibold hover:text-red-300 hover:underline transition-all cursor-pointer focus:outline-none"
-                  >
-                    {t('what_we_do.card_qualification_link')}
-                  </button>
-                  {' '}{t('what_we_do.card_qualification_text_2')}
-                </p>
-              </div>
-            </div>
-
-            {/* Card 3: Specialization */}
-            <div className="flex items-start space-x-5 p-6 bg-gray-800/30 backdrop-blur-sm rounded-xl border border-red-900/10 hover:border-red-600/30 hover:bg-gray-800/50 transition-all duration-300">
-              <div className="w-12 h-12 bg-gradient-to-br from-red-600 to-red-800 rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg shadow-red-900/20">
-                <Crosshair className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h4 className="text-lg md:text-xl font-semibold text-white mb-2">{t('what_we_do.card_specialization_title')}</h4>
-                <p className="text-sm md:text-base text-gray-400 leading-relaxed">
-                  {t('what_we_do.card_specialization_text')}
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* China Section */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
-          <div className="flex flex-col justify-center space-y-6 order-2 lg:order-1">
-            <h3 className="text-2xl text-center md:text-left md:text-4xl font-bold text-white leading-tight">
+        {/* CHINA */}
+        <div className="mt-16 md:mt-24 grid lg:grid-cols-12 gap-x-12 gap-y-12 items-start">
+          <div className="lg:col-span-5">
+            <h3 className="font-display text-[clamp(2rem,4vw,3rem)] text-ink">
               {t('what_we_do.china_title_prefix')}{' '}
-              <span className="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent mt-2">
-                {t('what_we_do.china_title_suffix')}
-              </span>
+              <Underlined text={t('what_we_do.china_title_suffix')} width={4} />
             </h3>
-            <div className="text-sm text-center md:text-left md:text-base text-gray-400 leading-relaxed">
+            <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-ink-2">
               <p>{t('what_we_do.china_text_1')}</p>
-              <br />
               <p>{t('what_we_do.china_text_2')}</p>
             </div>
-            
-            <div className="flex items-start space-x-5 p-6 bg-gradient-to-r from-red-900/10 to-orange-900/10 rounded-xl border border-red-600/20">
-              <Lightbulb className="w-8 h-8 text-red-500 flex-shrink-0 mt-1" />
-              <div>
-                <h4 className="text-lg font-semibold text-white mb-2">{t('what_we_do.china_card_title')}</h4>
-                <p className="text-sm md:text-base text-gray-400 leading-relaxed">
-                  {t('what_we_do.china_card_text')}
-                </p>
-              </div>
+
+            {/* A note pinned to the board */}
+            <div className="relative mt-9 bg-white px-6 pt-7 pb-6 rotate-[-0.6deg] shadow-[0_1px_2px_rgba(0,0,0,0.16),0_12px_24px_-12px_rgba(0,0,0,0.3)]">
+              <Magnets single />
+              <h4 className="font-display text-[1.4rem] text-ink">{t('what_we_do.china_card_title')}</h4>
+              <p className="mt-2.5 leading-relaxed text-ink-2">{t('what_we_do.china_card_text')}</p>
             </div>
           </div>
 
-          <div className="relative h-80 md:h-[450px] lg:h-full rounded-2xl overflow-hidden group order-1 lg:order-2 bg-gray-800 shadow-2xl shadow-black/50">
-            <div className="absolute inset-0 w-full h-full">
-              {chinaImages.map((img, index) => (
-                <div
-                  key={index}
-                  className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${
-                    index === currentImageIndex ? 'opacity-100' : 'opacity-0'
-                  }`}
-                >
-                  <img
-                    {...responsiveImage(img, '(min-width: 1024px) 50vw, 100vw')}
-                    alt={`Experience China ${index + 1}`}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    onContextMenu={(e) => e.preventDefault()}
-                    onDragStart={(e) => e.preventDefault()}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              onClick={prevImage}
-              className="absolute left-0 top-0 bottom-0 w-12 md:w-16 flex items-center justify-center bg-black/0 hover:bg-black/30 transition-colors z-10 group/btn touch-manipulation"
-            >
-              <ChevronLeft className="w-8 h-8 md:w-10 md:h-10 text-white/50 group-hover/btn:text-white transition-colors" />
-            </button>
-
-            <button
-              onClick={nextImage}
-              className="absolute right-0 top-0 bottom-0 w-12 md:w-16 flex items-center justify-center bg-black/0 hover:bg-black/30 transition-colors z-10 group/btn touch-manipulation"
-            >
-              <ChevronRight className="w-8 h-8 md:w-10 md:h-10 text-white/50 group-hover/btn:text-white transition-colors" />
-            </button>
-
-            <div className="absolute bottom-6 left-0 right-0 flex justify-center space-x-2 z-10">
-              {chinaImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentImageIndex(index)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    index === currentImageIndex ? 'bg-red-600 w-8' : 'bg-white/40 hover:bg-white w-2'
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
+          <div className="lg:col-span-7 grid grid-cols-2 gap-5 sm:gap-7 pt-2">
+            {CHINA_PRINTS.map(([src, tilt], i) => (
+              <figure key={src} className={`print relative ${tilt}`}>
+                <Magnets single />
+                <img
+                  {...responsiveImage(src, '(min-width: 1024px) 28vw, 46vw')}
+                  alt={`${t('what_we_do.china_title_suffix')} (${i + 1})`}
+                  className="block w-full aspect-[4/3] object-cover"
+                  loading="lazy"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
                 />
-              ))}
-            </div>
+              </figure>
+            ))}
           </div>
         </div>
-
       </div>
 
       <BrevetsModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-
     </section>
   );
 }
