@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { X } from 'lucide-react';
 import { getGalleryRows } from '../lib/content';
+import type { Lang } from '../lib/locale';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 
@@ -38,72 +39,72 @@ const shuffleArray = <T,>(array: T[], seed: number): T[] => {
   return shuffled;
 };
 
-// Static images (Legacy)
-const STATIC_IMAGES: GalleryImage[] = [
+// Equipment photos that aren't attached to a formation in src/data.
+const STATIC_IMAGES: (Omit<GalleryImage, 'title'> & { titles: Record<Lang, string> })[] = [
   {
     id: 'static-1',
     url: '/materiel/burned_helmet.webp',
-    title: 'Casque Brulé',
+    titles: { fr: 'Casque Brûlé', nl: 'Verbrande Helm', en: 'Burnt Helmet' },
     category: 'equipment',
   },
   {
     id: 'static-2',
     url: '/materiel/camion.jpeg',
-    title: 'Camion Pompier',
+    titles: { fr: 'Camion de Pompiers', nl: 'Brandweerwagen', en: 'Fire Engine' },
     category: 'equipment',
   },
   {
     id: 'static-3',
     url: '/materiel/helmet.jpg',
-    title: 'Casque Pompier',
+    titles: { fr: 'Casque de Pompier', nl: 'Brandweerhelm', en: 'Firefighter Helmet' },
     category: 'equipment',
   },
   {
     id: 'static-4',
     url: '/materiel/materiel_1.jpeg',
-    title: 'Préparation des Bonbonnes d\'Oxigen',
+    titles: { fr: 'Préparation des Bouteilles d\'Air', nl: 'Voorbereiding van de Ademluchtflessen', en: 'Preparing the Breathing Air Cylinders' },
     category: 'equipment',
   },
   {
     id: 'static-5',
     url: '/materiel/materiel_2.webp',
-    title: 'Tronçonneuse',
+    titles: { fr: 'Tronçonneuse', nl: 'Kettingzaag', en: 'Chainsaw' },
     category: 'equipment',
   },
   {
     id: 'static-6',
     url: '/materiel/materiel_3.jpeg',
-    title: 'Pompe pour Voiture',
+    titles: { fr: 'Pompe pour Voiture', nl: 'Pomp voor Voertuig', en: 'Vehicle Pump' },
     category: 'equipment',
   },
   {
     id: 'static-7',
     url: '/groupe/talk_1.webp',
-    title: 'Coupe Bois',
+    titles: { fr: 'Coupe Bois', nl: 'Houtzagen', en: 'Wood Cutting' },
     category: 'equipment',
   },
   {
     id: 'static-8',
     url: '/materiel/materiel_5.jpeg',
-    title: 'Coupe Voiture',
+    titles: { fr: 'Coupe Voiture', nl: 'Voertuig Openknippen', en: 'Vehicle Cutting' },
     category: 'equipment',
   },
   {
     id: 'static-9',
     url: '/materiel/materiel_6.jpeg',
-    title: 'Casque & Veste Pompier',
+    titles: { fr: 'Casque & Veste de Pompier', nl: 'Brandweerhelm & Jas', en: 'Firefighter Helmet & Jacket' },
     category: 'equipment',
   },
   {
     id: 'static-10',
     url: '/materiel/materiel_7.jpeg',
-    title: 'Cône',
+    titles: { fr: 'Cône', nl: 'Pylon', en: 'Traffic Cone' },
     category: 'equipment',
   },
   {
     id: 'static-11',
     url: '/materiel/materiel_8.jpeg',
-    title: 'Sac de Pompier',
+    titles: { fr: 'Sac de Pompier', nl: 'Brandweertas', en: 'Firefighter Bag' },
     category: 'equipment',
   },
 ];
@@ -175,7 +176,8 @@ export default function Gallery() {
     });
 
     // Bulletproof Deduplication: Ensure no two images have the exact same URL
-    const allImages = [...STATIC_IMAGES, ...dynamicImages];
+    const staticImages = STATIC_IMAGES.map(({ titles, ...img }) => ({ ...img, title: titles[currentLang as Lang] ?? titles.fr }));
+    const allImages = [...staticImages, ...dynamicImages];
     const uniqueImages = Array.from(new Map(allImages.map((img) => [img.url, img])).values());
 
     return { images: shuffleArray(uniqueImages, GALLERY_SEED), categories: dynamicCategories };

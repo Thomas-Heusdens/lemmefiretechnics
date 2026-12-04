@@ -5,11 +5,11 @@ import SEO from './SEO';
 
 interface LevelDetailProps {
   // DB Fields (New Multilingual Schema)
-  name_fr?: string; name_nl?: string;
-  description_fr?: string; description_nl?: string;
-  goals_fr?: string; goals_nl?: string;
-  competencies_fr?: string[]; competencies_nl?: string[];
-  duration_fr?: string; duration_nl?: string;
+  name_fr?: string; name_nl?: string; name_en?: string;
+  description_fr?: string; description_nl?: string; description_en?: string;
+  goals_fr?: string; goals_nl?: string; goals_en?: string;
+  competencies_fr?: string[]; competencies_nl?: string[]; competencies_en?: string[];
+  duration_fr?: string; duration_nl?: string; duration_en?: string;
   
   // Common Fields
   formationName?: string; // Note: passed from parent, might need adjustment later
@@ -44,7 +44,7 @@ export default function LevelDetail({
 }: LevelDetailProps) {
   
   const { t, i18n } = useTranslation();
-  const currentLang = i18n.language.split('-')[0]; // 'fr' or 'nl'
+  const currentLang = i18n.language.split('-')[0]; // 'fr', 'nl' or 'en'
 
   // Helper to pick the right language or fallback
   const getContent = (field: string, fallback?: any) => {

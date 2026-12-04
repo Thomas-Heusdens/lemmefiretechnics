@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LANG_PREF_KEY, localizePath, useLocale, type Lang } from '../lib/locale';
+import { LANGS, LANG_PREF_KEY, localizePath, useLocale, type Lang } from '../lib/locale';
+
+const LANG_NAMES: Record<Lang, string> = { fr: 'Français', nl: 'Nederlands', en: 'English' };
 
 export default function Navigation() {
   const [isFormationOpen, setIsFormationOpen] = useState(false);
@@ -23,7 +25,7 @@ export default function Navigation() {
   const { lang, path, to } = useLocale();
 
   const isFormationsActive = path.startsWith('/formations') || path.startsWith('/formation/');
-  const currentLang = lang.toUpperCase(); // "FR" ou "NL"
+  const currentLang = lang.toUpperCase(); // "FR", "NL" or "EN"
 
   // Fermeture au resize
   useEffect(() => {
@@ -195,45 +197,45 @@ export default function Navigation() {
                   ref={langDropdownRef}
                   className="absolute top-full right-0 mt-2 w-36 bg-gray-900 border border-white/10 rounded-lg shadow-xl shadow-black/50 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200"
                 >
-                  <Link
-                    to={langHref('fr')}
-                    state={location.state}
-                    hrefLang="fr"
-                    onClick={() => changeLanguage('fr')}
-                    className="w-full flex items-center justify-between px-4 py-3 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
-                  >
-                    <span>Français</span>
-                    {currentLang === 'FR' && <Check className="w-3 h-3 text-red-500" />}
-                  </Link>
-                  <Link
-                    to={langHref('nl')}
-                    state={location.state}
-                    hrefLang="nl"
-                    onClick={() => changeLanguage('nl')}
-                    className="w-full flex items-center justify-between px-4 py-3 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors border-t border-white/5"
-                  >
-                    <span>Nederlands</span>
-                    {currentLang === 'NL' && <Check className="w-3 h-3 text-red-500" />}
-                  </Link>
+                  {LANGS.map((l, idx) => (
+                    <Link
+                      key={l}
+                      to={langHref(l)}
+                      state={location.state}
+                      hrefLang={l}
+                      onClick={() => changeLanguage(l)}
+                      className={`w-full flex items-center justify-between px-4 py-3 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors${idx ? ' border-t border-white/5' : ''}`}
+                    >
+                      <span>{LANG_NAMES[l]}</span>
+                      {lang === l && <Check className="w-3 h-3 text-red-500" />}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
           </div>
 
           {/* MOBILE HAMBURGER + LANGUE */}
-          <div className="flex items-center gap-4 md:hidden">
+          <div className="flex items-center gap-2 md:hidden">
             {/* Langue Mobile (Simplifié) */}
-            <Link
-                to={langHref(lang === 'fr' ? 'nl' : 'fr')}
-                state={location.state}
-                hrefLang={lang === 'fr' ? 'nl' : 'fr'}
-                onClick={() => changeLanguage(lang === 'fr' ? 'nl' : 'fr')}
-                className="flex items-center space-x-1 text-xs font-bold text-gray-300 border border-gray-700/50 rounded px-2 py-1"
-            >
-                {currentLang}
-                <span className="text-gray-600">|</span>
-                <span className="text-gray-500">{currentLang === 'FR' ? 'NL' : 'FR'}</span>
-            </Link>
+            <div className="flex items-center text-[11px] font-bold border border-gray-700/50 rounded px-0.5 py-1">
+              {LANGS.map((l, idx) => (
+                <span key={l} className="flex items-center">
+                  {idx > 0 && <span className="text-gray-700">|</span>}
+                  <Link
+                    to={langHref(l)}
+                    state={location.state}
+                    hrefLang={l}
+                    aria-label={LANG_NAMES[l]}
+                    aria-current={lang === l ? 'true' : undefined}
+                    onClick={() => changeLanguage(l)}
+                    className={`px-1 py-0.5 ${lang === l ? 'text-gray-200' : 'text-gray-500'}`}
+                  >
+                    {l.toUpperCase()}
+                  </Link>
+                </span>
+              ))}
+            </div>
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

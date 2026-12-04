@@ -21,7 +21,7 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
   const [selectedPdf, setSelectedPdf] = useState<Brevet | null>(null);
 
   const { t, i18n } = useTranslation();
-  const currentLang = i18n.language.split('-')[0]; // 'fr' or 'nl'
+  const currentLang = i18n.language.split('-')[0]; // 'fr', 'nl' or 'en'
 
   // Helper to get translated content safely
   const getContent = (obj: any, field: string) => {

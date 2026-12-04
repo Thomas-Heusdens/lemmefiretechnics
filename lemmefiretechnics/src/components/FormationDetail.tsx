@@ -28,7 +28,7 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { t, i18n } = useTranslation();
-  const currentLang = i18n.language.split('-')[0]; // 'fr' or 'nl'
+  const currentLang = i18n.language.split('-')[0]; // 'fr', 'nl' or 'en'
   const { pathname } = useLocation();
   const { to } = useLocale();
 
@@ -275,7 +275,7 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
                           <div className="flex flex-col items-center p-2 md:p-4 bg-white/5 rounded-xl border border-white/5">
                             <Calendar className="w-4 h-4 md:w-5 md:h-5 text-red-500 mb-1 md:mb-2" />
                             <span className="text-[10px] md:text-xs text-gray-500 uppercase font-semibold mb-0.5">{t('formation_detail.sessions', 'Séances')}</span>
-                            <span className="text-white font-bold text-xs md:text-base text-center">{currentLevel.sessions_per_week}/sem</span>
+                            <span className="text-white font-bold text-xs md:text-base text-center">{currentLevel.sessions_per_week}{t('formation_detail.per_week', '/sem')}</span>
                           </div>
                           <div className="flex flex-col items-center p-2 md:p-4 bg-white/5 rounded-xl border border-white/5">
                             <TrendingUp className="w-4 h-4 md:w-5 md:h-5 text-red-500 mb-1 md:mb-2" />

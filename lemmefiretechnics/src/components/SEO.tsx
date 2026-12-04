@@ -1,7 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { localizePath, stripLang } from '../lib/locale';
+import { HREFLANG, LANGS, OG_LOCALE, langFromPath, localizePath, stripLang } from '../lib/locale';
 
 interface SEOProps {
   title: string;
@@ -22,19 +21,17 @@ const DEFAULT_IMAGE = '/og-default.jpg';
 // Helmet replaces the static tags in index.html that carry data-rh="true",
 // so each page ends up with exactly one title/description/canonical/og set.
 export default function SEO({ title, description, image, type = 'website', noindex = false, fallback = false }: SEOProps) {
-  const { i18n } = useTranslation();
   const { pathname } = useLocation();
-  const currentLang = i18n.language.split('-')[0]; // 'fr' or 'nl'
+  const currentLang = langFromPath(pathname);
 
   const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
 
   // Path only: query strings (gclid, utm_*, fbclid…) and hashes must never end up in the canonical.
   const pageUrl = `${SITE_URL}${pathname}`;
 
-  // hreflang: every page exists in French (root) and Dutch (/nl); French is the default.
+  // hreflang: every page exists in French (root), Dutch (/nl) and English (/en); French is the default.
   const basePath = stripLang(pathname);
-  const frUrl = `${SITE_URL}${localizePath(basePath, 'fr')}`;
-  const nlUrl = `${SITE_URL}${localizePath(basePath, 'nl')}`;
+  const urlFor = (l: (typeof LANGS)[number]) => `${SITE_URL}${localizePath(basePath, l)}`;
   const urlTags = !noindex && !fallback;
 
   const imagePath = image ?? DEFAULT_IMAGE;
@@ -48,9 +45,8 @@ export default function SEO({ title, description, image, type = 'website', noind
       <meta name="description" content={description} />
       {noindex && <meta name="robots" content="noindex" />}
       {urlTags && <link rel="canonical" href={pageUrl} />}
-      {urlTags && <link rel="alternate" hrefLang="fr-BE" href={frUrl} />}
-      {urlTags && <link rel="alternate" hrefLang="nl-BE" href={nlUrl} />}
-      {urlTags && <link rel="alternate" hrefLang="x-default" href={frUrl} />}
+      {urlTags && LANGS.map((l) => <link key={l} rel="alternate" hrefLang={HREFLANG[l]} href={urlFor(l)} />)}
+      {urlTags && <link rel="alternate" hrefLang="x-default" href={urlFor('fr')} />}
 
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE_NAME} />
@@ -58,7 +54,7 @@ export default function SEO({ title, description, image, type = 'website', noind
       <meta property="og:description" content={description} />
       <meta property="og:image" content={metaImage} />
       <meta property="og:url" content={pageUrl} />
-      <meta property="og:locale" content={currentLang === 'nl' ? 'nl_BE' : 'fr_BE'} />
+      <meta property="og:locale" content={OG_LOCALE[currentLang]} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />

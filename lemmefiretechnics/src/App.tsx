@@ -3,7 +3,7 @@ import { Routes, Route, useLocation, useNavigate, useParams } from 'react-router
 import { useTranslation } from 'react-i18next';
 import SEO from './components/SEO';
 import NotFound from './components/NotFound';
-import { langFromPath, stripLang, useLocale } from './lib/locale';
+import { LANGS, langFromPath, localizePath, localized, stripLang, useLocale } from './lib/locale';
 import { getFormationDetail, getLevel } from './lib/content';
 
 import Navigation from './components/Navigation';
@@ -98,7 +98,7 @@ function Home() {
 }
 
 // --- MAIN APP COMPONENT ---
-// Pages, without their language prefix. Each one also exists under /nl (see Routes below).
+// Pages, without their language prefix. Each one also exists under /nl and /en (see Routes below).
 // Keep in sync with the route list in scripts/prerender.mjs.
 const PAGES: { path: string; element: JSX.Element }[] = [
   { path: '/', element: <Home /> },
@@ -115,7 +115,7 @@ function App() {
   const { i18n } = useTranslation();
   const lang = langFromPath(location.pathname);
 
-  // The URL decides the language (back/forward between /nl and / included).
+  // The URL decides the language (back/forward between languages included).
   useEffect(() => {
     if (i18n.language !== lang) i18n.changeLanguage(lang);
   }, [lang, i18n]);
@@ -144,9 +144,11 @@ function App() {
           {PAGES.map(({ path, element }) => (
             <Route key={path} path={path} element={element} />
           ))}
-          {PAGES.map(({ path, element }) => (
-            <Route key={`nl${path}`} path={path === '/' ? '/nl' : `/nl${path}`} element={element} />
-          ))}
+          {LANGS.filter((l) => l !== 'fr').flatMap((l) =>
+            PAGES.map(({ path, element }) => (
+              <Route key={`${l}${path}`} path={localizePath(path, l)} element={element} />
+            ))
+          )}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
@@ -205,7 +207,7 @@ function LevelDetailWrapper() {
     <div className="pt-20">
       <LevelDetail
         {...level}
-        formationName={lang === 'nl' ? formation.name_nl || formation.name_fr : formation.name_fr}
+        formationName={localized(formation, 'name', lang)}
         level={level.display_order}
         imageUrl={level.image_url}
         videoUrl={level.video_url ?? undefined}

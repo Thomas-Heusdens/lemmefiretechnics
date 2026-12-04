@@ -3,10 +3,10 @@
 // The browser then hydrates the same markup (src/main.tsx).
 //
 // Writes into dist/:
-//   <route>.html       one per page, French at /, Dutch under /nl (Vercel cleanUrls
+//   <route>.html       one per page, French at /, Dutch under /nl, English under /en (Vercel cleanUrls
 //                       serves dist/nl/contact.html at /nl/contact, no trailing slash)
 //   404.html            served by Vercel with a real 404 status for any unknown URL
-//   sitemap.xml         every prerendered page with its FR/NL alternates
+//   sitemap.xml         every prerendered page with its FR/NL/EN alternates
 //
 // Formation and level pages come from the content files in src/data.
 
@@ -32,7 +32,10 @@ const pages = [
   '/formations/civilian',
   ...getContentPaths(), // every /formation/<slug> and /formation/<slug>/level/<n>
 ];
-const localize = (p, lang) => (lang === 'fr' ? p : p === '/' ? '/nl' : `/nl${p}`);
+// Same rules as src/lib/locale.ts.
+const LANGS = ['fr', 'nl', 'en'];
+const HREFLANG = { fr: 'fr-BE', nl: 'nl-BE', en: 'en' };
+const localize = (p, lang) => (lang === 'fr' ? p : p === '/' ? `/${lang}` : `/${lang}${p}`);
 
 const template = await fs.readFile(path.join(dist, 'index.html'), 'utf-8');
 if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.html: root element not found');
@@ -60,7 +63,7 @@ const fileFor = (url) =>
 
 const urls = [];
 for (const p of pages) {
-  for (const lang of ['fr', 'nl']) {
+  for (const lang of LANGS) {
     const url = localize(p, lang);
     await writePage(url, fileFor(url));
     urls.push(url);
@@ -75,11 +78,10 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pages
   .flatMap((p) =>
-    ['fr', 'nl'].map(
+    LANGS.map(
       (lang) => `  <url>
     <loc>${SITE_URL}${localize(p, lang)}</loc>
-    <xhtml:link rel="alternate" hreflang="fr-BE" href="${SITE_URL}${localize(p, 'fr')}"/>
-    <xhtml:link rel="alternate" hreflang="nl-BE" href="${SITE_URL}${localize(p, 'nl')}"/>
+${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${SITE_URL}${localize(p, l)}"/>`).join('\n')}
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${localize(p, 'fr')}"/>
   </url>`
     )

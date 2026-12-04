@@ -1,0 +1,191 @@
+{
+  "nav": {
+    "home": "HOME",
+    "formations": "COURSES",
+    "gallery": "GALLERY",
+    "firefighters": "FIREFIGHTERS",
+    "civilians": "CIVILIANS",
+    "contact": "CONTACT"
+  },
+  "footer": {
+    "description": "Professional fire safety training and education for firefighters and civilians.",
+    "quick_links": "Quick links",
+    "follow_us": "Follow us",
+    "copyright": "All rights reserved.",
+    "created_by": "Created by"
+  },
+  "brevets": {
+    "my_certifications": "My Certifications",
+    "back": "Back",
+    "download": "Download",
+    "view_cert": "View certificate",
+    "authenticity_title": "Guaranteed authenticity",
+    "authenticity_text": "All certificates shown here are certified digital copies of the originals."
+  },
+  "hero": {
+    "badge": "Professional Fire Training and Education",
+    "title_start": "Master the Art of",
+    "title_end": "Fire Safety",
+    "description": "Specialised training for firefighters and civilians, built on real field experience. I teach throughout Belgium and abroad, with private programmes tailored to your needs.",
+    "cta_formations": "View courses",
+    "cta_contact": "Contact me",
+    "stat_experience": "Experience",
+    "stat_students": "Students",
+    "stat_brevets": "Certificates"
+  },
+  "what_we_do": {
+    "title_start": "Who I",
+    "title_end": "Am",
+    "intro": "David Leemans, firefighter since 2006. With a military background, I now put two decades of field expertise into your training.",
+    "card_expertise_title": "Expertise & Commitment Every Day",
+    "card_expertise_text": "Currently a Sergeant at the Anderlecht fire station (Brussels), I serve as section leader thanks to my field experience. Passionate about how our profession evolves, I am pursuing my Officer training (OFF1).",
+    "card_qualification_title": "Certified Qualifications",
+    "card_qualification_text_1": "Passing on knowledge is not something you improvise. I hold",
+    "card_qualification_link": "all the certificates",
+    "card_qualification_text_2": "and teaching qualifications required to guarantee training that meets the standards.",
+    "card_specialization_title": "Specialisation & Technical Mastery",
+    "card_specialization_text": "A specialist in Technical Rescue and Firefighting, I have in-depth expertise backed by my advanced certificates.",
+    "china_title_prefix": "Expertise without borders:",
+    "china_title_suffix": "My experience in China",
+    "china_text_1": "Teaching is not just a profession for me, it is a mission that has taken me far beyond our borders. I had the unique opportunity to be invited to deliver high-level training in China.",
+    "china_text_2": "This international experience was a real catalyst: extreme adaptability, sharing cutting-edge techniques and confirming that our profession is universal.",
+    "china_card_title": "Technical Expertise Abroad",
+    "china_card_text": "My mission in China focused on road rescue, in particular on light vehicles."
+  },
+  "home_formations": {
+    "title_start": "What I",
+    "title_end": "Offer",
+    "subtitle": "Choose the programme that matches your experience and your career goals.",
+    "pro": {
+      "title": "Courses for Firefighters",
+      "desc": "Technical modules, from refresher training to advanced expertise, for experienced firefighters who want to progress and sharpen their operational skills.",
+      "point_1": "Vehicle Extrication & Road Rescue",
+      "point_2": "Fire Behaviour (CFBT / Firefighting)",
+      "point_3": "Forcible Entry Techniques",
+      "point_4": "Urban Search and Rescue (USAR)",
+      "btn": "View courses"
+    },
+    "civil": {
+      "title": "Courses for Civilians",
+      "desc": "Complete foundation programmes for future firefighter candidates and for companies that need to meet their legal obligations.",
+      "point_1": "Firefighting (First Response Team)",
+      "point_2": "First Aid & CPR",
+      "point_3": "Evacuation procedures",
+      "point_4": "Prevention & Risk analysis",
+      "btn": "View courses"
+    }
+  },
+  "contact": {
+    "title_start": "Get in",
+    "title_end": "Touch",
+    "subtitle": "Questions about the training programmes? Send me a message and I will get back to you as soon as possible.",
+    "info_title": "My Details",
+    "email_label": "Email",
+    "phone_label": "Phone",
+    "location_label": "Training Location",
+    "location_value": "At my place or yours",
+    "form_name": "Full Name",
+    "placeholder_name": "John Smith",
+    "form_email": "Email",
+    "form_phone": "Phone",
+    "form_interested": "Interested in",
+    "select_program": "Select a programme",
+    "opt_pro": "Professional Firefighters",
+    "opt_civil": "Courses for Civilians",
+    "opt_general": "General Enquiry",
+    "form_specific": "Which course in particular?",
+    "choose_formation": "Choose a course",
+    "form_message": "Message",
+    "placeholder_message": "Tell us about your training goals...",
+    "success_msg": "Thank you! Your message has been sent. We will get back to you soon.",
+    "error_msg": "Something went wrong. Please try again or email us directly.",
+    "sending": "Sending...",
+    "send_btn": "Send Message"
+  },
+  "formations_list": {
+    "back_home": "Back to home",
+    "title_prefix": "Courses",
+    "title_civilian": "for Civilians",
+    "title_firefighter": "for Firefighters",
+    "desc_civilian": "Learn the essential fundamentals and prepare effectively for fire emergencies.",
+    "desc_firefighter": "Advanced technical modules designed specifically for operational firefighters.",
+    "brevet_required": "Applicable Certificate",
+    "see_details": "See details",
+    "no_formations": "No courses available in this category at the moment."
+  },
+  "formation_detail": {
+    "back_formations": "Back to courses",
+    "about_course": "About this course",
+    "brevet_required": "Applicable Certificate",
+    "contact_us": "Contact us for more information",
+    "duration": "Duration",
+    "sessions": "Sessions",
+    "per_week": "/week",
+    "module": "Module",
+    "view_program": "VIEW THE PROGRAMME & ENROL",
+    "firefighter_disclaimer": "These specialised courses are delivered by David directly at the Brussels fire school (CFPB)."
+  },
+  "level_detail": {
+    "certified_badge": "Certified Training",
+    "module": "Module",
+    "description_title": "Description",
+    "goals_title": "Training goal",
+    "competencies_title": "Key Skills",
+    "video_title": "Video Preview",
+    "practical_details": "Practical Details",
+    "duration": "Duration",
+    "frequency": "Frequency",
+    "sessions_week": "per week",
+    "certified": "Certified",
+    "enroll_now": "ENROL NOW",
+    "enroll_short": "ENROL",
+    "disclaimer": "Limited places. Prerequisites must be validated."
+  },
+  "gallery": {
+    "title_start": "Photo",
+    "title_end": "Gallery",
+    "subtitle": "See our hands-on training sessions, our state-of-the-art equipment and the dedication of our students.",
+    "cat_all": "All",
+    "cat_training": "Training",
+    "cat_equipment": "Equipment",
+    "extra_image_title": "Training Photo"
+  },
+  "common": {
+    "loading": "Loading...",
+    "civilian": "Civilian",
+    "pro": "Firefighter",
+    "yes": "Yes"
+  },
+  "seo": {
+    "home": {
+      "description": "David Leemans: professional fire safety training for firefighters, companies and civilians. Certified courses in firefighting, technical rescue and first aid, in Belgium and abroad."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Contact David Leemans for fire safety training. Fill in the form for firefighter, civilian and company courses, in Belgium and abroad."
+    },
+    "formations": {
+      "title": "Courses",
+      "description": "Fire safety courses for firefighters and civilians. Private, tailor-made programmes built on 20 years of field experience in Belgium."
+    },
+    "gallery": {
+      "title": "Photo Gallery",
+      "description": "Our hands-on exercises in pictures: live fire, vehicle extrication, rope rescue and state-of-the-art equipment."
+    },
+    "formations_list": {
+      "pro": {
+        "title": "Courses for Professional Firefighters",
+        "description": "Technical training for firefighters: CFBT, road rescue, forcible entry and urban search and rescue (USAR)."
+      },
+      "civil": {
+        "title": "Fire Safety Courses for Civilians",
+        "description": "Training for companies and individuals: first response fire team, first aid and fire prevention."
+      }
+    }
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "This page does not exist or has been moved.",
+    "back": "Back to home"
+  }
+}

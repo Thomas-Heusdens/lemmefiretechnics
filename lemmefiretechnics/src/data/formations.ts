@@ -1,16 +1,16 @@
 // Content of the site, moved out of Supabase on 2026-12-04.
 // Edit here, commit and push: Vercel rebuilds and prerenders every page.
-// Text fields come in pairs: *_fr and *_nl (French is the fallback when *_nl is empty).
+// Text fields come in threes: *_fr, *_nl and *_en (French is the fallback when one is empty).
 
 export interface Formation {
   id: string;
   /** Used in the URL: /formation/<slug>. Changing it breaks existing links (add a redirect in vercel.json). */
   slug: string;
   category: 'firefighter' | 'civilian';
-  name_fr: string; name_nl: string;
-  description_fr: string; description_nl: string;
+  name_fr: string; name_nl: string; name_en: string;
+  description_fr: string; description_nl: string; description_en: string;
   image_url: string;
-  image_desc_fr: string | null; image_desc_nl: string | null;
+  image_desc_fr: string | null; image_desc_nl: string | null; image_desc_en: string | null;
   /** Instructor certificate shown on the formation ("Brevet applicable"), see brevets.ts. */
   brevet_id: string | null;
 }
@@ -20,16 +20,16 @@ export interface FormationLevel {
   formation_id: string;
   /** Used in the URL: /formation/<slug>/level/<display_order>. */
   display_order: number;
-  name_fr: string; name_nl: string;
-  duration_fr: string; duration_nl: string;
-  description_fr: string; description_nl: string;
-  goals_fr: string; goals_nl: string;
-  competencies_fr: string[]; competencies_nl: string[];
+  name_fr: string; name_nl: string; name_en: string;
+  duration_fr: string; duration_nl: string; duration_en: string;
+  description_fr: string; description_nl: string; description_en: string;
+  goals_fr: string; goals_nl: string; goals_en: string;
+  competencies_fr: string[]; competencies_nl: string[]; competencies_en: string[];
   sessions_per_week: number | null;
   image_url: string;
   gallery_urls: string[] | null;
   video_url: string | null;
-  image_desc_fr: string | null; image_desc_nl: string | null;
+  image_desc_fr: string | null; image_desc_nl: string | null; image_desc_en: string | null;
 }
 
 export const formations: Formation[] = [
@@ -38,52 +38,64 @@ export const formations: Formation[] = [
     "slug": "aide-medicale-urgente",
     "name_fr": "Aide Médicale Urgente",
     "name_nl": "Dringende Geneeskundige Hulpverlening",
+    "name_en": "Emergency First Aid",
     "description_fr": "Apprenez les gestes qui sauvent (RCP et premiers soins).",
     "description_nl": "Leer levensreddende handelingen (reanimatie en EHBO).",
+    "description_en": "Learn life-saving skills (CPR and first aid).",
     "category": "civilian",
     "image_url": "/premier_soin/hero.jpeg",
     "brevet_id": "4a5edac1-3771-4054-bcea-557223efc29c",
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "8ea1c6ef-d7a6-4fc6-958c-03a369251434",
     "slug": "lutte-contre-incendie",
     "name_fr": "Lutte Contre l'Incendie",
     "name_nl": "Brandbestrijding",
+    "name_en": "Firefighting",
     "description_fr": "Perfectionnement en comportement du feu.",
     "description_nl": "Vervolmaking in brandgedrag.",
+    "description_en": "Advanced training in fire behaviour.",
     "category": "firefighter",
     "image_url": "/CFBT/eteindre_2.jpeg",
     "brevet_id": "9031d96b-7263-4d8a-97c2-0893d7b1424a",
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "88d74f67-1fce-4004-902d-bf7476ed97fc",
     "slug": "secours-technique",
     "name_fr": "Secours Technique",
     "name_nl": "Technische Hulpverlening",
+    "name_en": "Technical Rescue",
     "description_fr": "Modules spécialisés : Sauvetage-Déblaiement et Désincarcération.",
     "description_nl": "Gespecialiseerde modules: Redden & Ruimen en Bevrijding.",
+    "description_en": "Specialised modules: urban search and rescue, and vehicle extrication.",
     "category": "firefighter",
     "image_url": "/st_vl/demontage_4.jpg",
     "brevet_id": "a3cfc8fb-60a1-44c5-9667-95f8bc436fd3",
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "ce1ec79f-9576-43bf-b129-3f21b8c45952",
     "slug": "equipier-premiere-intervention",
     "name_fr": "Équipier de Première Intervention",
     "name_nl": "Eerste Interventieploeglid",
+    "name_en": "First Response Fire Team",
     "description_fr": "Formation complète pour devenir un acteur clé de la sécurité incendie en entreprise.",
     "description_nl": "Volledige opleiding om een sleutelrol te spelen in de brandveiligheid binnen uw bedrijf.",
+    "description_en": "Complete training to become a key player in fire safety at your company.",
     "category": "civilian",
     "image_url": "/epi/cours.jpeg",
     "brevet_id": "3b046c77-6a92-4d2c-9bb3-e766074ef873",
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   }
 ];
 
@@ -93,12 +105,16 @@ export const formationLevels: FormationLevel[] = [
     "formation_id": "366afffa-0a7e-440a-a511-71685ff01333",
     "name_fr": "RCP & Premiers Soins",
     "name_nl": "Reanimatie & EHBO",
+    "name_en": "CPR & First Aid",
     "duration_fr": "1 jour",
     "duration_nl": "1 dag",
+    "duration_en": "1 day",
     "description_fr": "Programme complet de secourisme pour civils.",
     "description_nl": "Volledig EHBO-programma voor burgers.",
+    "description_en": "Complete first aid programme for civilians.",
     "goals_fr": "Maîtriser la chaîne de survie.",
     "goals_nl": "De overlevingsketen beheersen.",
+    "goals_en": "Master the chain of survival.",
     "competencies_fr": [
       "Massage cardiaque (RCP)",
       "Utilisation du DEA",
@@ -110,6 +126,12 @@ export const formationLevels: FormationLevel[] = [
       "Gebruik van AED",
       "Bloedingen stelpen",
       "Stabiele zijligging"
+    ],
+    "competencies_en": [
+      "Chest compressions (CPR)",
+      "Using an AED",
+      "Stopping severe bleeding",
+      "Recovery position"
     ],
     "sessions_per_week": 1,
     "image_url": "/premier_soin/ambu.jpeg",
@@ -125,19 +147,24 @@ export const formationLevels: FormationLevel[] = [
     "video_url": "",
     "display_order": 1,
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "aba4279b-e422-4a10-985e-d6aaa0a8ed2e",
     "formation_id": "88d74f67-1fce-4004-902d-bf7476ed97fc",
     "name_fr": "USAR Light (Sauvetage-Déblaiement)",
     "name_nl": "USAR Light (Redden & Ruimen)",
+    "name_en": "USAR Light (Urban Search and Rescue)",
     "duration_fr": "1 semaine",
     "duration_nl": "1 week",
+    "duration_en": "1 week",
     "description_fr": "Techniques de recherche et sauvetage en milieu effondré.",
     "description_nl": "Zoek- en reddingstechnieken in ingestorte omgevingen.",
+    "description_en": "Search and rescue techniques in collapsed structures.",
     "goals_fr": "Sécuriser une zone de chaos et extraire des victimes.",
     "goals_nl": "Een chaoszone beveiligen en slachtoffers evacueren.",
+    "goals_en": "Secure a disaster area and extract casualties.",
     "competencies_fr": [
       "Marquage INSARAG",
       "Étaiement d'urgence",
@@ -152,6 +179,13 @@ export const formationLevels: FormationLevel[] = [
       "Beton boren",
       "Luistertechnieken"
     ],
+    "competencies_en": [
+      "INSARAG marking",
+      "Emergency shoring",
+      "Lifting heavy loads",
+      "Concrete breaching",
+      "Listening techniques"
+    ],
     "sessions_per_week": 5,
     "image_url": "/usar/usar2.jpeg",
     "gallery_urls": [
@@ -161,19 +195,24 @@ export const formationLevels: FormationLevel[] = [
     "video_url": "",
     "display_order": 1,
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "54a2d01a-28da-47a6-bf7d-0ffc048dd09c",
     "formation_id": "88d74f67-1fce-4004-902d-bf7476ed97fc",
     "name_fr": "Secours Routier Léger",
     "name_nl": "Technische Hulpverlening Licht",
+    "name_en": "Light Vehicle Road Rescue",
     "duration_fr": "3 jours",
     "duration_nl": "3 dagen",
+    "duration_en": "3 days",
     "description_fr": "Désincarcération rapide sur véhicules légers.",
     "description_nl": "Snelle bevrijding uit lichte voertuigen.",
+    "description_en": "Rapid extrication from light vehicles.",
     "goals_fr": "Optimiser le Golden Hour lors d'accidents.",
     "goals_nl": "Het Golden Hour optimaliseren bij ongevallen.",
+    "goals_en": "Make the most of the Golden Hour at road accidents.",
     "competencies_fr": [
       "Stabilisation véhicule",
       "Techniques de découpe",
@@ -187,6 +226,13 @@ export const formationLevels: FormationLevel[] = [
       "Slachtoffer bevrijden",
       "Airbagbeheer",
       "Brandbeveiliging"
+    ],
+    "competencies_en": [
+      "Vehicle stabilisation",
+      "Cutting techniques",
+      "Casualty extraction",
+      "Airbag management",
+      "Fire protection"
     ],
     "sessions_per_week": 2,
     "image_url": "/st_vl/stacked_cars_2.webp",
@@ -205,19 +251,24 @@ export const formationLevels: FormationLevel[] = [
     "video_url": "",
     "display_order": 2,
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "1653dc25-b51a-4ef3-ac8a-1e82a70f7483",
     "formation_id": "88d74f67-1fce-4004-902d-bf7476ed97fc",
     "name_fr": "Forcement de Porte",
     "name_nl": "Deurforcering",
+    "name_en": "Forcible Entry",
     "duration_fr": "2 jours",
     "duration_nl": "2 dagen",
+    "duration_en": "2 days",
     "description_fr": "Techniques d'effraction pour l'accès rapide.",
     "description_nl": "Inbraaktechnieken voor snelle toegang.",
+    "description_en": "Breaching techniques for rapid access.",
     "goals_fr": "Maîtriser les techniques non-destructives et destructives.",
     "goals_nl": "Beheersen van niet-destructieve en destructieve technieken.",
+    "goals_en": "Master non-destructive and destructive techniques.",
     "competencies_fr": [
       "Outil Halligan & Hache",
       "Porte blindée",
@@ -230,6 +281,12 @@ export const formationLevels: FormationLevel[] = [
       "Slotenbeheer",
       "Werken in duo"
     ],
+    "competencies_en": [
+      "Halligan tool & axe",
+      "Security doors",
+      "Lock handling",
+      "Working in pairs"
+    ],
     "sessions_per_week": 1,
     "image_url": "/Forcement_de_porte/porte_1.jpeg",
     "gallery_urls": [
@@ -241,19 +298,24 @@ export const formationLevels: FormationLevel[] = [
     "video_url": "",
     "display_order": 3,
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "b442005f-e701-4325-aabf-4ba9ac0ac211",
     "formation_id": "8ea1c6ef-d7a6-4fc6-958c-03a369251434",
     "name_fr": "CFBT Niveau 2 (Comportement du Feu)",
     "name_nl": "CFBT Niveau 2 (Brandgedrag)",
+    "name_en": "CFBT Level 2 (Fire Behaviour)",
     "duration_fr": "3 jours",
     "duration_nl": "3 dagen",
+    "duration_en": "3 days",
     "description_fr": "Formation avancée sur les phénomènes thermiques.",
     "description_nl": "Geavanceerde training over thermische fenomenen.",
+    "description_en": "Advanced training on thermal phenomena.",
     "goals_fr": "Maîtriser l'environnement thermique (Flashover, Backdraft).",
     "goals_nl": "De thermische omgeving beheersen (Flashover, Backdraft).",
+    "goals_en": "Control the thermal environment (flashover, backdraft).",
     "competencies_fr": [
       "Lecture des fumées",
       "Door entry",
@@ -267,6 +329,13 @@ export const formationLevels: FormationLevel[] = [
       "Straalpijptechnieken",
       "Hydraulica",
       "Thermische veiligheid"
+    ],
+    "competencies_en": [
+      "Reading smoke",
+      "Door entry",
+      "Nozzle techniques",
+      "Hydraulics",
+      "Thermal safety"
     ],
     "sessions_per_week": 2,
     "image_url": "/CFBT/eteint_3.jpeg",
@@ -288,19 +357,24 @@ export const formationLevels: FormationLevel[] = [
     "video_url": "https://www.youtube.com/watch?v=ScMzIvxBSi4",
     "display_order": 1,
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "47511ad2-a19f-455c-ac7e-caaff59d2b46",
     "formation_id": "ce1ec79f-9576-43bf-b129-3f21b8c45952",
     "name_fr": "EPI Niveau 1 - Fondamentaux",
     "name_nl": "EPI Niveau 1 - Basisprincipes",
+    "name_en": "Fire Team Level 1 - Fundamentals",
     "duration_fr": "1 jour",
     "duration_nl": "1 dag",
+    "duration_en": "1 day",
     "description_fr": "Initiation à la lutte contre le feu et évacuation.",
     "description_nl": "Introductie tot brandbestrijding en evacuatie.",
+    "description_en": "Introduction to firefighting and evacuation.",
     "goals_fr": "Acquérir les réflexes de base pour donner l'alerte et utiliser un extincteur.",
     "goals_nl": "De basisreflexen verwerven om alarm te slaan en een brandblusser te gebruiken.",
+    "goals_en": "Learn the basic reflexes to raise the alarm and use a fire extinguisher.",
     "competencies_fr": [
       "Triangle du feu",
       "Types d'extincteurs",
@@ -315,6 +389,13 @@ export const formationLevels: FormationLevel[] = [
       "Eenvoudige evacuatie",
       "Individuele veiligheid"
     ],
+    "competencies_en": [
+      "Fire triangle",
+      "Types of extinguishers",
+      "Raising the alarm",
+      "Simple evacuation",
+      "Personal safety"
+    ],
     "sessions_per_week": 1,
     "image_url": "/cours/entreprise.jpeg",
     "gallery_urls": [
@@ -326,19 +407,24 @@ export const formationLevels: FormationLevel[] = [
     "video_url": "",
     "display_order": 1,
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "e586c99d-118d-4be4-a9d5-1fd5c18220e2",
     "formation_id": "ce1ec79f-9576-43bf-b129-3f21b8c45952",
     "name_fr": "EPI Niveau 2 - Intermédiaire",
     "name_nl": "EPI Niveau 2 - Gevorderd",
+    "name_en": "Fire Team Level 2 - Intermediate",
     "duration_fr": "3 jours",
     "duration_nl": "3 dagen",
+    "duration_en": "3 days",
     "description_fr": "Techniques avancées d'extinction et gestion d'équipe.",
     "description_nl": "Geavanceerde blustechnieken en teammanagement.",
+    "description_en": "Advanced extinguishing techniques and team management.",
     "goals_fr": "Approfondir les connaissances sur les RIA et coordonner une équipe.",
     "goals_nl": "Kennis van brandhaspels verdiepen en een team coördineren.",
+    "goals_en": "Deepen your knowledge of fire hose reels and coordinate a team.",
     "competencies_fr": [
       "Utilisation des RIA",
       "Feux d'hydrocarbures",
@@ -351,6 +437,12 @@ export const formationLevels: FormationLevel[] = [
       "Ademlucht (initiatie)",
       "Duo-coördinatie"
     ],
+    "competencies_en": [
+      "Using fire hose reels",
+      "Hydrocarbon fires",
+      "Breathing apparatus (introduction)",
+      "Coordinating in pairs"
+    ],
     "sessions_per_week": 3,
     "image_url": "/epi/feu.jpeg",
     "gallery_urls": [
@@ -362,19 +454,24 @@ export const formationLevels: FormationLevel[] = [
     "video_url": "",
     "display_order": 2,
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   },
   {
     "id": "7f612cdf-8a05-4d19-b9ca-fff0bb7c3547",
     "formation_id": "ce1ec79f-9576-43bf-b129-3f21b8c45952",
     "name_fr": "EPI Niveau 3 - Chef d'Équipe",
     "name_nl": "EPI Niveau 3 - Ploegleider",
+    "name_en": "Fire Team Level 3 - Team Leader",
     "duration_fr": "Sur demande",
     "duration_nl": "Op aanvraag",
+    "duration_en": "On request",
     "description_fr": "Commandement et gestion de crise en milieu industriel.",
     "description_nl": "Commando en crisisbeheer in industriële omgeving.",
+    "description_en": "Command and crisis management in industrial settings.",
     "goals_fr": "Devenir un leader capable de gérer une situation de crise.",
     "goals_nl": "Een leider worden die een crisissituatie kan beheersen.",
+    "goals_en": "Become a leader able to manage a crisis.",
     "competencies_fr": [
       "Leadership sous stress",
       "Plan d'Opération Interne",
@@ -389,6 +486,13 @@ export const formationLevels: FormationLevel[] = [
       "Complexe scenario's",
       "Vordering met perslucht"
     ],
+    "competencies_en": [
+      "Leadership under stress",
+      "Internal emergency plan",
+      "Communications management",
+      "Complex scenarios",
+      "Advancing with breathing apparatus"
+    ],
     "sessions_per_week": null,
     "image_url": "/groupe/talk_2.jpeg",
     "gallery_urls": [
@@ -400,6 +504,7 @@ export const formationLevels: FormationLevel[] = [
     "video_url": "",
     "display_order": 3,
     "image_desc_fr": null,
-    "image_desc_nl": null
+    "image_desc_nl": null,
+    "image_desc_en": null
   }
 ];

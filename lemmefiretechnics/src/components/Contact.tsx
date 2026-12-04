@@ -2,6 +2,7 @@ import { forwardRef, useState } from 'react';
 import { Send, Mail, MapPin, Loader2, ChevronDown } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { getAllFormations } from '../lib/content';
+import { localized, type Lang } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
 
 interface FormationOption {
@@ -12,7 +13,7 @@ interface FormationOption {
 
 const Contact = forwardRef<HTMLDivElement>((_, ref) => {
   const { t, i18n } = useTranslation();
-  const currentLang = i18n.language.split('-')[0]; // 'fr' or 'nl'
+  const currentLang = i18n.language.split('-')[0]; // 'fr', 'nl' or 'en'
 
   const [formData, setFormData] = useState({
     name: '',
@@ -34,7 +35,7 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
   const availableFormations: FormationOption[] = getAllFormations().map((f) => ({
     id: f.id,
     category: f.category,
-    name: currentLang === 'nl' ? f.name_nl || f.name_fr : f.name_fr,
+    name: localized(f, 'name', currentLang as Lang),
   }));
 
   const getFilteredFormations = () => {
