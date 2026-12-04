@@ -1,10 +1,11 @@
 import { useState, useEffect, useMemo } from 'react';
-import { X } from 'lucide-react';
+import { Play, X } from 'lucide-react';
 import { getGalleryRows } from '../lib/content';
 import type { Lang } from '../lib/locale';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 import { responsiveImage } from '../lib/images';
+import { videoInfo } from '../lib/videos';
 
 type GalleryImage = {
   id: string;
@@ -12,6 +13,8 @@ type GalleryImage = {
   title: string;
   description?: string;
   category: string;
+  /** Set for a video: `url` is then its still frame. */
+  video?: string;
 };
 
 type Category = {
@@ -151,6 +154,12 @@ export default function Gallery() {
     // ONLY add formation to our filters, skip adding its image to prevent duplicates
     formations.forEach((f) => {
       dynamicCategories.push({ id: f.id, label: getContent(f, 'name') });
+      (f.videos ?? []).forEach((v: any) => {
+        const info = videoInfo(v.url);
+        if (info) {
+          dynamicImages.push({ id: `video-${v.url}`, url: info.poster, video: v.url, title: getContent(v, 'title'), category: f.id });
+        }
+      });
     });
 
     // Map levels to their parent formations for fast lookup
@@ -254,6 +263,13 @@ export default function Gallery() {
                 onContextMenu={(e) => e.preventDefault()}
                 onDragStart={(e) => e.preventDefault()}
               />
+              {image.video && (
+                <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span className="flex items-center justify-center w-16 h-16 rounded-full bg-red-600/90 shadow-lg shadow-black/50 transition-transform duration-300 group-hover:scale-110">
+                    <Play className="w-7 h-7 text-white translate-x-0.5" fill="currentColor" aria-label={t('videos.play')} />
+                  </span>
+                </span>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                 <h3 className="text-white font-semibold text-lg mb-1 truncate">{image.title}</h3>
@@ -278,14 +294,26 @@ export default function Gallery() {
           >
             {/* Image Container */}
             <div className="flex-1 relative flex items-center justify-center bg-black">
-                <img
-                  {...responsiveImage(selectedImage.url, '100vw')}
-                  alt={selectedImage.title}
-                  className="max-h-[60vh] md:max-h-[90vh] w-full object-contain" 
-                  loading="lazy"
-                  onContextMenu={(e) => e.preventDefault()}
-                  onDragStart={(e) => e.preventDefault()}
-                />
+                {selectedImage.video ? (
+                  <video
+                    key={selectedImage.video}
+                    src={selectedImage.video}
+                    poster={selectedImage.url}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="max-h-[60vh] md:max-h-[90vh] w-full object-contain"
+                  />
+                ) : (
+                  <img
+                    {...responsiveImage(selectedImage.url, '100vw')}
+                    alt={selectedImage.title}
+                    className="max-h-[60vh] md:max-h-[90vh] w-full object-contain"
+                    loading="lazy"
+                    onContextMenu={(e) => e.preventDefault()}
+                    onDragStart={(e) => e.preventDefault()}
+                  />
+                )}
             </div>
 
             {/* Info Sidebar */}

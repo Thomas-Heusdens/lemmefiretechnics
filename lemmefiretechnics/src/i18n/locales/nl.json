@@ -142,8 +142,8 @@
     "disclaimer": "Beperkte plaatsen. Validatie van vereisten noodzakelijk."
   },
   "gallery": {
-    "title_start": "Foto",
-    "title_end": "Galerij",
+    "title_start": "Foto's &",
+    "title_end": "Video's",
     "subtitle": "Ontdek onze praktische opleidingssessies, onze moderne faciliteiten en de toewijding van onze studenten.",
     "cat_all": "Alles",
     "cat_training": "Training",
@@ -169,8 +169,8 @@
       "description": "Ontdek onze opleidingen in brandveiligheid voor brandweer en burgers. Privéprogramma's op maat, gebaseerd op 20 jaar terreinervaring in heel België."
     },
     "gallery": {
-      "title": "Fotogalerij",
-      "description": "Ontdek onze praktische oefeningen in beeld: real fire training, bevrijding, GRIMP en geavanceerd materiaal."
+      "title": "Foto's en video's",
+      "description": "Ontdek onze praktische oefeningen in foto's en video's: real fire training, bevrijding, GRIMP en geavanceerd materiaal."
     },
     "formations_list": {
       "pro": {
@@ -205,5 +205,9 @@
     "customize": "Aanpassen",
     "save": "Mijn keuze opslaan",
     "footer_link": "Cookies"
+  },
+  "videos": {
+    "title": "In beeld",
+    "play": "Video afspelen"
   }
 }

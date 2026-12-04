@@ -1,0 +1,50 @@
+{
+  "/videos/CFBT/video1.mp4": {
+    "w": 408,
+    "h": 720,
+    "duration": 18,
+    "poster": "/videos/CFBT/video1.webp"
+  },
+  "/videos/CFBT/video2.mp4": {
+    "w": 464,
+    "h": 560,
+    "duration": 18,
+    "poster": "/videos/CFBT/video2.webp"
+  },
+  "/videos/epi/video.mp4": {
+    "w": 408,
+    "h": 720,
+    "duration": 14,
+    "poster": "/videos/epi/video.webp"
+  },
+  "/videos/Forcement_de_porte/video.mp4": {
+    "w": 480,
+    "h": 640,
+    "duration": 7,
+    "poster": "/videos/Forcement_de_porte/video.webp"
+  },
+  "/videos/premier_soin/VideoBrancare.mp4": {
+    "w": 480,
+    "h": 640,
+    "duration": 9,
+    "poster": "/videos/premier_soin/VideoBrancare.webp"
+  },
+  "/videos/st_vl/video1.mp4": {
+    "w": 640,
+    "h": 480,
+    "duration": 5,
+    "poster": "/videos/st_vl/video1.webp"
+  },
+  "/videos/st_vl/video2.mp4": {
+    "w": 402,
+    "h": 720,
+    "duration": 35,
+    "poster": "/videos/st_vl/video2.webp"
+  },
+  "/videos/st_vl/VideoDemontage.mp4": {
+    "w": 480,
+    "h": 640,
+    "duration": 13,
+    "poster": "/videos/st_vl/VideoDemontage.webp"
+  }
+}

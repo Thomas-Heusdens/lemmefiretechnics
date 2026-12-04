@@ -17,6 +17,13 @@ export interface Formation {
   image_desc_fr: string | null; image_desc_nl: string | null; image_desc_en: string | null;
   /** Instructor certificate shown on the formation ("Brevet applicable"), see brevets.ts. */
   brevet_id: string | null;
+  /** Clips shown on the formation page and in the gallery: web versions in public/videos (scripts/optimize-videos.mjs). */
+  videos: FormationVideo[];
+}
+
+export interface FormationVideo {
+  url: string;
+  title_fr: string; title_nl: string; title_en: string;
 }
 
 export interface FormationLevel {
@@ -53,7 +60,15 @@ export const formations: Formation[] = [
     "brevet_id": "4a5edac1-3771-4054-bcea-557223efc29c",
     "image_desc_fr": null,
     "image_desc_nl": null,
-    "image_desc_en": null
+    "image_desc_en": null,
+    "videos": [
+      {
+        "url": "/videos/premier_soin/VideoBrancare.mp4",
+        "title_fr": "Évacuation sur brancard",
+        "title_nl": "Evacuatie met een brancard",
+        "title_en": "Stretcher evacuation"
+      }
+    ]
   },
   {
     "id": "8ea1c6ef-d7a6-4fc6-958c-03a369251434",
@@ -71,7 +86,21 @@ export const formations: Formation[] = [
     "brevet_id": "9031d96b-7263-4d8a-97c2-0893d7b1424a",
     "image_desc_fr": null,
     "image_desc_nl": null,
-    "image_desc_en": null
+    "image_desc_en": null,
+    "videos": [
+      {
+        "url": "/videos/CFBT/video1.mp4",
+        "title_fr": "Exercice d'extinction",
+        "title_nl": "Blusoefening",
+        "title_en": "Firefighting drill"
+      },
+      {
+        "url": "/videos/CFBT/video2.mp4",
+        "title_fr": "Attaque sur feu réel",
+        "title_nl": "Aanval op een echte brand",
+        "title_en": "Live fire attack"
+      }
+    ]
   },
   {
     "id": "88d74f67-1fce-4004-902d-bf7476ed97fc",
@@ -89,7 +118,33 @@ export const formations: Formation[] = [
     "brevet_id": "a3cfc8fb-60a1-44c5-9667-95f8bc436fd3",
     "image_desc_fr": null,
     "image_desc_nl": null,
-    "image_desc_en": null
+    "image_desc_en": null,
+    "videos": [
+      {
+        "url": "/videos/st_vl/video1.mp4",
+        "title_fr": "Désincarcération",
+        "title_nl": "Bevrijding uit een voertuig",
+        "title_en": "Vehicle extrication"
+      },
+      {
+        "url": "/videos/st_vl/VideoDemontage.mp4",
+        "title_fr": "Démontage d'un véhicule",
+        "title_nl": "Een voertuig demonteren",
+        "title_en": "Dismantling a vehicle"
+      },
+      {
+        "url": "/videos/st_vl/video2.mp4",
+        "title_fr": "Challenge de désincarcération",
+        "title_nl": "Bevrijdingschallenge",
+        "title_en": "Extrication challenge"
+      },
+      {
+        "url": "/videos/Forcement_de_porte/video.mp4",
+        "title_fr": "Forcement de porte",
+        "title_nl": "Deurforcering",
+        "title_en": "Forcible entry"
+      }
+    ]
   },
   {
     "id": "ce1ec79f-9576-43bf-b129-3f21b8c45952",
@@ -107,7 +162,15 @@ export const formations: Formation[] = [
     "brevet_id": "3b046c77-6a92-4d2c-9bb3-e766074ef873",
     "image_desc_fr": null,
     "image_desc_nl": null,
-    "image_desc_en": null
+    "image_desc_en": null,
+    "videos": [
+      {
+        "url": "/videos/epi/video.mp4",
+        "title_fr": "Utilisation d'un extincteur",
+        "title_nl": "Een brandblusser gebruiken",
+        "title_en": "Using a fire extinguisher"
+      }
+    ]
   }
 ];
 

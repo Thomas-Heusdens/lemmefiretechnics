@@ -57,7 +57,7 @@
       ]
     },
     {
-      "source": "/_img/(.*)",
+      "source": "/(_img|videos)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

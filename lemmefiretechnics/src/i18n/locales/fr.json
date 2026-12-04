@@ -143,7 +143,7 @@
   },
   "gallery": {
     "title_start": "Galerie",
-    "title_end": "Photos",
+    "title_end": "Photos & Vidéos",
     "subtitle": "Découvrez nos sessions de formation pratique, nos installations de pointe et le dévouement de nos étudiants.",
     "cat_all": "Tout",
     "cat_training": "Entraînement",
@@ -169,8 +169,8 @@
       "description": "Découvrez nos formations en sécurité incendie pour pompiers et civils. Programmes privés sur mesure basés sur 20 ans d'expérience de terrain en Belgique."
     },
     "gallery": {
-      "title": "Galerie Photos",
-      "description": "Découvrez nos exercices pratiques en images : feu réel, désincarcération, GRIMP et matériel de pointe."
+      "title": "Galerie photos & vidéos",
+      "description": "Découvrez nos exercices pratiques en photos et en vidéos : feu réel, désincarcération, GRIMP et matériel de pointe."
     },
     "formations_list": {
       "pro": {
@@ -205,5 +205,9 @@
     "customize": "Personnaliser",
     "save": "Enregistrer mes choix",
     "footer_link": "Cookies"
+  },
+  "videos": {
+    "title": "En vidéo",
+    "play": "Lire la vidéo"
   }
 }

@@ -8,6 +8,8 @@ import { useLocale } from '../lib/locale';
 import SEO, { SITE_URL } from './SEO';
 import BrevetsModal from './BrevetsModal';
 import NotFound from './NotFound';
+import VideoCard from './VideoCard';
+import { isoDuration, videoInfo } from '../lib/videos';
 
 import type { Formation, FormationLevel } from '../data/formations';
 import type { Brevet } from '../data/brevets';
@@ -92,6 +94,24 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
     }),
   };
 
+  // VideoObject per clip, so the videos can show up in Google's video results.
+  const videoSchemas = (formation.videos ?? []).flatMap((v) => {
+    const info = videoInfo(v.url);
+    if (!info) return [];
+    const name = getContent(v, 'title');
+    return [{
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name,
+      description: `${name} - ${getContent(formation, 'name')}, Lemme Fire Technics`,
+      thumbnailUrl: `${SITE_URL}${info.poster}`,
+      contentUrl: `${SITE_URL}${v.url}`,
+      uploadDate: '2026-12-04',
+      duration: isoDuration(info.duration),
+      publisher: { '@id': `${SITE_URL}/#org` },
+    }];
+  });
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-20">
       <SEO 
@@ -100,6 +120,9 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(courseSchema)}</script>
+        {videoSchemas.map((v) => (
+          <script key={v.contentUrl} type="application/ld+json">{JSON.stringify(v)}</script>
+        ))}
       </Helmet>
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <button
@@ -314,6 +337,19 @@ export default function FormationDetail({ formationId, onBack }: FormationDetail
             </div>
           )}
         </div>
+
+        {formation.videos?.length > 0 && (
+          <section className="mt-16 md:mt-24">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8">
+              {t('videos.title')}
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+              {formation.videos.map((v) => (
+                <VideoCard key={v.url} url={v.url} title={getContent(v, 'title')} className="aspect-[3/4]" />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
       <BrevetsModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </div>

@@ -142,8 +142,8 @@
     "disclaimer": "Limited places. Prerequisites must be validated."
   },
   "gallery": {
-    "title_start": "Photo",
-    "title_end": "Gallery",
+    "title_start": "Photos &",
+    "title_end": "Videos",
     "subtitle": "See our hands-on training sessions, our state-of-the-art equipment and the dedication of our students.",
     "cat_all": "All",
     "cat_training": "Training",
@@ -169,8 +169,8 @@
       "description": "Fire safety courses for firefighters and civilians. Private, tailor-made programmes built on 20 years of field experience in Belgium."
     },
     "gallery": {
-      "title": "Photo Gallery",
-      "description": "Our hands-on exercises in pictures: live fire, vehicle extrication, rope rescue and state-of-the-art equipment."
+      "title": "Photos & videos",
+      "description": "Our hands-on exercises in photos and videos: live fire, vehicle extrication, rope rescue and state-of-the-art equipment."
     },
     "formations_list": {
       "pro": {
@@ -205,5 +205,9 @@
     "customize": "Customise",
     "save": "Save my choices",
     "footer_link": "Cookies"
+  },
+  "videos": {
+    "title": "On video",
+    "play": "Play video"
   }
 }
