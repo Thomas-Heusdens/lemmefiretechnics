@@ -269,7 +269,7 @@ export default function Gallery() {
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="relative w-full max-w-6xl max-h-[92vh] flex flex-col md:flex-row bg-board border-[3px] border-ink overflow-hidden"
+            className="relative w-full max-w-6xl max-h-[92vh] flex flex-col md:flex-row bg-board rounded-[1.5rem] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex-1 min-h-0 flex items-center justify-center bg-ink">
@@ -281,7 +281,7 @@ export default function Gallery() {
                 onDragStart={(e) => e.preventDefault()}
               />
             </div>
-            <div className="w-full md:w-80 p-6 md:p-8 border-t-[3px] md:border-t-0 md:border-l-[3px] border-ink overflow-y-auto">
+            <div className="w-full md:w-80 p-6 md:p-8 overflow-y-auto">
               <h2 className="font-display text-ink text-[1.9rem] pr-10">{selectedImage.title}</h2>
               <p className="mt-3 label text-ink-2">{getCategoryLabel(selectedImage.category)}</p>
               {selectedImage.description && <p className="mt-4 text-ink-2 leading-relaxed">{selectedImage.description}</p>}
@@ -291,7 +291,7 @@ export default function Gallery() {
               onClick={() => setSelectedImage(null)}
               aria-label={t('common.close')}
               autoFocus
-              className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center bg-ink text-white rounded-[3px] hover:bg-fire"
+              className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center bg-ink text-white rounded-full hover:bg-fire transition-colors"
             >
               <X className="w-6 h-6" />
             </button>

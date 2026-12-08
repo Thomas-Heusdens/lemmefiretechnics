@@ -1,6 +1,6 @@
 ---
 name: Lemme Fire Technics
-description: Fire-safety and first-aid training by a Brussels professional firefighter, laid out as the station's duty board.
+description: Fire-safety and first-aid training by a Brussels professional firefighter: bold slabs of station colour, real photos, big condensed type.
 colors:
   board-enamel: "#F2F1EC"
   board-enamel-deep: "#E8E6DF"
@@ -25,9 +25,9 @@ typography:
     fontVariation: "'wdth' 68"
   headline:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.9rem, 4.6vw, 3.25rem)"
+    fontSize: "clamp(2.75rem, 7.5vw, 5.75rem)"
     fontWeight: 800
-    lineHeight: 1
+    lineHeight: 0.92
     fontVariation: "'wdth' 68"
   title:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
@@ -47,17 +47,20 @@ typography:
     letterSpacing: "0.04em"
     fontVariation: "'wdth' 75"
 rounded:
-  tag: "3px"
-  field: "2px"
+  panel: "28px"
+  card: "16px"
+  tag: "10px"
+  field: "14px"
+  pill: "9999px"
 spacing:
   gutter-mobile: "20px"
   gutter-desktop: "40px"
-  section: "96px"
+  section: "112px"
 components:
   button-primary:
     backgroundColor: "{colors.marker-red}"
     textColor: "{colors.paper-white}"
-    rounded: "{rounded.tag}"
+    rounded: "{rounded.pill}"
     padding: "8px 28px"
     height: "56px"
   button-primary-hover:
@@ -65,12 +68,12 @@ components:
   button-ink:
     backgroundColor: "{colors.tape-ink}"
     textColor: "{colors.paper-white}"
-    rounded: "{rounded.tag}"
+    rounded: "{rounded.pill}"
     height: "52px"
   button-line:
     backgroundColor: "transparent"
     textColor: "{colors.tape-ink}"
-    rounded: "{rounded.tag}"
+    rounded: "{rounded.pill}"
     height: "48px"
   tag-fire-team:
     backgroundColor: "{colors.tag-yellow}"
@@ -87,6 +90,14 @@ components:
     textColor: "{colors.paper-white}"
     rounded: "{rounded.tag}"
     padding: "10px 14px"
+  panel-white:
+    backgroundColor: "{colors.paper-white}"
+    textColor: "{colors.tape-ink}"
+    rounded: "{rounded.panel}"
+  panel-ink:
+    backgroundColor: "{colors.tape-ink}"
+    textColor: "{colors.paper-white}"
+    rounded: "{rounded.panel}"
   field:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.tape-ink}"
@@ -98,125 +109,133 @@ components:
 
 ## Overview
 
-**Creative North Star: "Le Tableau de Garde"**
+**Creative North Star: "La Caserne en Couleurs"** (the station in colour).
 
-The site is the duty board that hangs in every Belgian fire station: an enamelled white board, ruled with black vinyl tape, courses posted on it as magnetic tags, photos and notes held by round magnets, and the sergeant's red dry-erase marker circling what matters. It is a working object, not a theme: information is ruled into columns and rows, everything is legible at arm's length, and nothing glows.
+The site is built from the colours a Belgian fire station is actually made of: black turnout gear, the yellow of fire-team tags and hi-vis, first-aid green, the red of the engine, the pale enamel of the station walls. Each piece of content sits on its own slab of one of those colours, with big rounded corners, so that on a phone the page reads as a stack of distinct blocks instead of one long ruled document. Real photos of David and his groups are large and edge to edge inside the slabs.
 
-It replaced a dark page of flame gradients and glow badges. The board keeps the firefighter present through real photos, tape and tags while reading as calm and credible to a company's prevention adviser. Density is moderate: big condensed headings, generous rules, body text at a comfortable measure.
+It replaced "Le Tableau de Garde", a duty-board look built from 3px black rules, tape strips and pinned prints. The owner liked its colours but found the rules read like a Word document, unreadable on a phone. The colours, the condensed type, the course tags and the red marker strokes stayed; the rules, tape headings and board columns went.
 
 **Key Characteristics:**
-- Light enamel ground, black tape structure, aluminium frame top and bottom.
-- One condensed grotesque for display and its normal width for text.
-- Exactly three tag colours plus black; red is the marker, not a fourth tag.
-- Photos are prints pinned by magnets; notes are white paper pinned the same way.
-- Red marker strokes annotate, drawn once as they scroll into view.
+- Light enamel ground; content on rounded slabs of white, black, yellow and green.
+- Huge condensed uppercase headings, no tape strip, the lead beside the heading on desktop.
+- Bento compositions: one large photo tile next to smaller colour tiles of different sizes.
+- Pills for buttons and chips; course tags as rounded rows with an arrow.
+- One red action per view; red marker strokes under one word.
 
 ## Colors
 
-A white-board palette: enamel, ink and aluminium carry the page; three flat tag colours sort the courses; one red does the pointing.
+The palette is the station's own. Colour fills whole slabs, not borders.
 
 ### Primary
-- **Marker Red** (marker-red): the one active thing per view: the main call to action (contact, enrol, send), the selected gallery filter, focus on form fields, and the hand-drawn marker strokes. Hover deepens to Marker Red Deep.
+- **Marker Red** (#D7261E): the one primary action per view, and the hand-drawn marker strokes. Deep red (#B01D16) on hover.
 
 ### Secondary
-- **Fire-Team Yellow** (tag-yellow): tags for the Équipier de Première Intervention course and its levels, always with ink text.
-- **First-Aid Green** (tag-green): tags for Aide Médicale Urgente, with white text (darkened from a signage green to keep 5:1 contrast).
+- **Fire-Team Yellow** (#F2C200): fire-team (EPI) course tags, the qualification tile, notes (China, course goals, firefighter disclaimer), footer headings.
+- **First-Aid Green** (#187A41): first-aid course tags, the specialisation tile, check marks in competency lists.
 
 ### Neutral
-- **Board Enamel** (board-enamel): the page ground everywhere.
-- **Deep Enamel** (board-enamel-deep): one alternate band (the home "Ce que j'offre" section) to break the long board.
-- **Tape Ink** (tape-ink): text, tape strips, rules, the firefighter tag, ink buttons.
-- **Ink Secondary / Ink Muted** (ink-secondary, ink-muted): body copy and fine print.
-- **Aluminium Light** (aluminium-light) with **Aluminium Edge** (aluminium-edge) as its bottom hairline: header and footer strips, the mobile action bar.
-- **Paper White** (paper-white): print borders, pinned notes, form sheet, cookie sheet.
+- **Board Enamel** (#F2F1EC) and **Enamel Deep** (#E8E6DF): the page ground; the deep tone marks the "Ce que j'offre" band.
+- **Tape Ink** (#111111): text, black slabs (expertise, China, contact details, firefighter offer, footer), ink buttons.
+- **Ink Secondary** (#3A3A38) and **Muted** (#5E5E5A): body and meta text on light grounds. On black slabs, secondary text is white at 70 to 85% opacity.
+- **Aluminium** (#D9DBDC): the fixed header bar only.
+- **Paper White** (#FFFFFF): white slabs, cards, fields.
 
 ### Named Rules
-**The One Red Rule.** In any view, red marks one action (plus the marker strokes that point at it). Secondary buttons are ink or outlined ink; the header contact button is ink because the hero carries the red one.
+**The One Red Rule.** In any view, red marks one action (plus marker strokes). Other buttons are ink, white (on black) or outlined ink.
 
-**The Three Tags Rule.** Yellow is the fire team, green is first aid, black is firefighter modules. No fourth tag colour, no gradients.
+**The Three Tags Rule.** Yellow is the fire team, green is first aid, black is firefighter modules (white when it sits on a black slab). No fourth tag colour, no gradients except the dark scrim under a title set on a photo.
+
+**The No Rules Rule.** No ruled lines as structure: no border-top/bottom dividers, no vertical column rules. Separate with space, slabs of colour and rounded cards.
 
 ## Typography
 
-**Display Font:** Archivo variable, condensed to 68% width (self-hosted woff2 in public/fonts, latin and latin-ext; nothing loads from Google)
-**Body Font:** Archivo at normal width
-
-**Character:** Condensed caps like the printed headers on a duty board, set heavy and tight; the same family at normal width keeps body text plain and easy to read on a phone.
+**Font:** Archivo, self-hosted variable (width 62 to 125%, weight 100 to 900).
 
 ### Hierarchy
-- **Display** (800, condensed, clamp 2.9rem to 5.9rem, line-height 0.92, uppercase): page H1s. The last word may carry a red marker underline.
-- **Headline** (800, condensed, clamp 1.9rem to 3.25rem, uppercase, white on a black tape strip): every section H2.
-- **Title** (800, condensed, 1.75rem to 2.4rem, uppercase): course names, column heads, level names, note titles.
-- **Body** (400, 1.0625rem to 1.25rem, line-height 1.6): descriptions, kept at 48 to 64ch.
-- **Label** (700, 75% width, 0.875rem, 0.04em, uppercase): form labels, data labels (Durée, E-mail), button text.
+- **Display** (800, width 68%, uppercase, line-height 0.92): page H1s, clamp 2.6rem to 5.9rem; the last word may carry a red marker underline.
+- **Headline** (same face): section H2s, clamp 2.75rem to 5.75rem, ink on light, white on black; the lead paragraph sits to its right from 1024px.
+- **Title** (same face, 1.4rem to 3.75rem): tile and card headings, course names, titles set on photos.
+- **Body** (400, 17px, line-height 1.625, max about 65ch).
+- **Label** (700, width 75%, uppercase, 0.875rem, tracking 0.04em): form labels, stat labels, button text.
+- **FAQ questions** (600, 18 to 20px, sentence case).
 
 ### Named Rules
-**The Tape Heading Rule.** A section heading is a strip of black tape with white condensed caps. Never put an eyebrow or kicker above a heading; tags and meta lines go under it.
+**The No Kicker Rule.** Nothing sits above a heading. Tags, chips and meta lines go under it.
 
-**The Tabular Rule.** Durations, counts, sessions per week, phone numbers and module numbers use tabular figures.
+**The Tabular Rule.** Durations, counts, sessions and module numbers use tabular figures.
 
 ## Layout
 
-One continuous board, max width 80rem, with 20px gutters on phones, 32px on small tablets, 40px on desktop. Sections are separated by 3px ink rules and about 96px of space (64px on phones). Content is laid out as board columns: two or three columns divided by 3px vertical rules on desktop, stacking with horizontal rules on phones. List pages are rows, not card grids: a pinned print on the left (4 or 5 of 12 columns), the content on the right, a 3px rule under each row. The header is 64px on phones and 80px from 768px; the full desktop nav appears from 1024px, below that a full-height board menu. Level pages keep a fixed aluminium action bar at the bottom on phones.
+Max width 80rem with 20px gutters on phones, 32px on small tablets, 40px on desktop. Sections are about 112px apart on desktop and 80px on phones. Gaps between slabs are 16 to 24px.
+
+- **Home "Qui je suis":** bento grid of 12 columns: David's photo (5 columns, two rows), a black expertise tile (7), then a yellow qualification tile (4) and a green specialisation tile (3). A full-width black China slab follows: text and a yellow note on the left, a photo mosaic on the right; on phones and tablets the photos become a row you swipe.
+- **Home "Ce que j'offre":** two big slabs side by side on the deep enamel band: civil in white, firefighters in black. Each opens with a photo and the title set on it, then the description, topic chips, course rows and a button.
+- **Contact:** black details slab (photo, email, place) next to a white form slab; the form comes first on phones.
+- **FAQ:** under contact. Title, lead and an email button on the left, sticky on desktop; question cards on the right.
+- **Course lists:** one white slab per course, photo on the left (edge to edge), content on the right.
+- **Course page:** level cards in a grid (two columns, three when the count is a multiple of three), photo on top.
+- **Level page:** three stat tiles, a white checklist slab, a yellow goals slab (sticky on desktop), and on phones a frosted fixed action bar.
 
 ## Elevation & Depth
 
-Flat surfaces, with depth only where a real object sits on the board: tags, prints, notes and magnets. Rules and tape are flat. Shadows always carry an offset and a blur; there is no glow and no zero-blur block shadow.
+Mostly flat colour. White slabs and cards carry one soft shadow so they lift off the enamel; black, yellow and green slabs are flat. Links that are cards lift 4px on hover with a deeper shadow. Photos inside cards zoom 4% on hover.
 
 ### Shadow Vocabulary
-- **Tag edge** (`0 1px 0 rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.12)`): magnetic tags at rest.
-- **Tag lifted** (`0 1px 0 rgba(0,0,0,.2), 0 10px 16px -6px rgba(0,0,0,.3)` with translateY(-2px)): a linked tag under the pointer.
-- **Print** (`0 1px 2px rgba(0,0,0,.16), 0 12px 24px -10px rgba(0,0,0,.35)`): photo prints and pinned paper.
-- **Magnet** (inset 3px ring plus `0 1px 1px` and `0 3px 6px` drops): the round magnets.
+- **Slab** (`0 1px 2px rgba(17,17,17,.06), 0 22px 44px -28px rgba(17,17,17,.32)`): white panels and cards.
+- **Lift** (`0 1px 2px rgba(17,17,17,.06), 0 30px 50px -28px rgba(17,17,17,.45)`): hovered card links.
+- **Tag edge** (`0 1px 0 rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.12)`): course tags.
+- **Print** (`0 1px 2px rgba(0,0,0,.16), 0 12px 24px -10px rgba(0,0,0,.35)`): the hero photo print and video cards.
 
 ### Named Rules
-**The Real Object Rule.** Only things that would physically sit on a board get a shadow. Prints may tilt by up to about 1.2 degrees; text panels never do.
+**The Soft Depth Rule.** Shadows always have an offset and a blur. No glow, no zero-blur block shadow.
 
 ## Shapes
 
-Nearly square: 3px radius on tags and buttons, 2px on fields, square tape strips, perfectly round magnets. Prints are rectangles with a 7px white border. Borders are ink at 2px (fields, segmented language switch, form sheets) or 3px (rules, modal frames).
+Generous and round: 28px on slabs (22px on phones), 16px on cards and inner tiles, 10px on tags, 14px on fields, full pills on buttons, chips and the language switch. Round icon buttons (close, carousel arrows, FAQ toggle). The hero photo keeps its white print border (12px radius) and magnets as the one nod to the old board.
 
 ## Components
 
 ### Buttons
-- **Shape:** nearly square (3px), at least 48px tall; condensed uppercase label at 72% width.
-- **Primary (red):** the single main action per view. Hover: Marker Red Deep. Pressed: moves down 1px.
-- **Ink:** solid black for secondary navigation actions (Voir les formations, Voir les détails, header Contact).
-- **Line:** a 2px ink outline that fills black on hover; for tertiary actions and social links.
-- **Focus:** a 3px ink outline offset by 3px (fields: 3px red outline).
+- **Shape:** pill, min height 48px, condensed uppercase label.
+- **Primary:** Marker Red, white text; deep red on hover.
+- **Ink:** black, white text. **White:** on black slabs; yellow on hover. **Line:** 2px inset ink outline; fills ink on hover.
 
-### Chips (tags)
-- **Style:** flat yellow, green or black tags with condensed uppercase name and a small normal-width meta line (levels, duration).
-- **State:** linked tags lift 2px on hover. A gallery filter shows white when off and red when selected (the selected tag is the view's red).
+### Chips
+- Pill, 600 weight. On white slabs: enamel ground; on black: white at 10%. They state topics and are never controls.
 
-### Cards / Containers
-- **Prints:** photos in a white 7px frame, held by one or two magnets on the top edge, slight tilt.
-- **Pinned notes:** white paper with one magnet, for asides (goals of a level, the China note, the firefighter disclaimer, authenticity of certificates).
-- No rounded content cards; lists are ruled rows.
+### Course tags
+- Rounded (10px; 16px as full-width course rows) in the three tag colours, course name in condensed caps, level count or duration under it, an arrow on the right in rows. Lift 2px on hover.
 
-### Inputs / Fields
-- **Style:** white field, 2px ink border, 2px radius, condensed uppercase label above.
-- **Focus:** 3px red outline; caret is red.
-- **Success / Error:** a 2px green or red bordered line with an icon, announced politely.
+### Slabs and cards
+- **Slab:** `.panel` plus a colour (`panel-white`, `panel-ink`, `panel-yellow`, `panel-green`), overflow hidden so photos run to the edge.
+- Never nest a slab in a slab; inner tiles use 16px radius and a tint (white at 8% on black, enamel on white).
+
+### Inputs
+- White, 2px aluminium-edge border (#8A8F94), 14px radius; ink border on hover; ink border plus a 3px red outline on focus. Condensed uppercase label above.
+
+### FAQ
+- Native `details` cards (white, 16px radius). A round plus button turns 45 degrees and fills ink when open.
 
 ### Navigation
-- **Style:** aluminium strip; logo with "Lemme Fire Technics" in condensed caps (two lines on phones); links in condensed caps; the active link gets a red marker underline; FR / NL / EN as a segmented ink control; Contact as an ink button.
-- **Mobile:** a full-height board panel with 40px condensed links separated by tape rules, the course categories as tags, and the red Contact button.
+- **Desktop:** aluminium bar, condensed links, active link underlined by a marker stroke, pill language switch, ink Contact pill.
+- **Mobile:** a full-height enamel panel of white rounded blocks: Accueil, Formations (with the two category tags), Galerie, then the red Contact button.
+
+### Footer
+- Black band with rounded top corners, yellow column headings, white links, a tinted bottom strip.
 
 ### Marker strokes (signature)
-Red SVG strokes (underline, loop, arrow) drawn in the prerendered HTML. After load, strokes still below the fold are hidden and wipe in once, in the pen's direction, when they enter view; never with reduced motion. Used on the H1's last word, the active nav item, the arrow note pointing at the hero's contact button, and the loop around a page's closing contact button.
+- Red hand-drawn SVG strokes (underline, loop, arrow) drawn in with a clip-path wipe when they scroll into view. At most one per section heading or call to action.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** make each section heading a black tape strip, and put tags and meta lines under headings.
-- **Do** post courses and levels as tags in their category colour (yellow, green, black).
-- **Do** show real photos as pinned prints with magnets.
-- **Do** keep red for one action per view and the marker strokes around it.
-- **Do** use tabular figures for durations and counts.
+- **Do** put each block of content on its own slab of colour so phones show clear sections.
+- **Do** vary tile sizes in bento grids and lead with a real photo.
+- **Do** keep red for one action per view.
+- **Do** use the tag colour of the course (yellow, green, black) wherever that course appears.
 
 ### Don't:
-- **Don't** bring back dark gradient backgrounds, gradient text, glow badges or glass panels.
-- **Don't** add a fourth tag colour or use red as a category colour.
-- **Don't** place an eyebrow, kicker or tag above a heading.
-- **Don't** build pages from same-size rounded cards; use ruled rows and board columns.
-- **Don't** imitate textures (brushed metal, enamel noise) with CSS; the materials stay flat.
+- **Don't** use ruled lines (border dividers, column rules) as structure.
+- **Don't** put tape strips, eyebrows or kickers above headings.
+- **Don't** build a section from same-size icon cards, or nest slabs.
+- **Don't** add a fourth tag colour, gradient text, glass or glow.

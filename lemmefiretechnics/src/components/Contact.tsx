@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { localized, useLocale, type Lang } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
 import { responsiveImage } from '../lib/images';
-import { Magnets, SectionHead, WRAP } from './board/board';
+import { SectionHead, WRAP } from './board/board';
 
 interface FormationOption {
   id: string;
@@ -105,57 +105,55 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
   const chevron = <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-ink pointer-events-none" strokeWidth={2.5} />;
 
   return (
-    <section ref={ref} className="py-16 md:py-24">
+    <section ref={ref} className="py-20 md:py-28">
       <div className={WRAP}>
-        <div className="rule mb-12 md:mb-16" />
         <SectionHead title={`${t('contact.title_start')} ${t('contact.title_end')}`} lead={t('contact.subtitle')} />
 
-        <div className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-x-12 gap-y-12 items-start">
-          {/* LEFT: details and a pinned group photo */}
-          <div className="lg:col-span-5 order-2 lg:order-1">
-            <h3 className="font-display text-[1.75rem] text-ink">{t('contact.info_title')}</h3>
-            <dl className="mt-4 border-t-[3px] border-ink">
-              <div className="py-4 border-b border-ink/25">
-                <dt className="label text-ink-2 mb-1">{t('contact.email_label')}</dt>
-                <dd>
-                  <a
-                    href="mailto:david.leemans@fire.brussels"
-                    className="flex items-center gap-2.5 text-lg font-semibold text-ink underline decoration-2 hover:text-fire break-all"
-                  >
-                    <Mail className="w-5 h-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-                    david.leemans@fire.brussels
-                  </a>
-                </dd>
-              </div>
-              <div className="py-4 border-b border-ink/25">
-                <dt className="label text-ink-2 mb-1">{t('contact.location_label')}</dt>
-                <dd className="flex items-center gap-2.5 text-lg text-ink">
-                  <MapPin className="w-5 h-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-                  {t('contact.location_value')}
-                </dd>
-              </div>
-            </dl>
-
-            <figure className="print relative mt-10 -rotate-[0.6deg]">
-              <Magnets />
+        <div className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+          {/* LEFT: who you write to, on a black panel */}
+          <aside className="panel panel-ink lg:col-span-5 order-2 lg:order-1 flex flex-col">
+            <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[16rem] overflow-hidden">
               <img
-                {...responsiveImage('/groupe/group_with_masker.jpg', '(min-width: 1024px) 36vw, 92vw')}
+                {...responsiveImage('/groupe/group_with_masker.jpg', '(min-width: 1024px) 38vw, 100vw')}
                 alt={t('contact.photo_alt')}
-                className="block w-full aspect-[4/3] object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
                 loading="lazy"
                 onContextMenu={(e) => e.preventDefault()}
                 onDragStart={(e) => e.preventDefault()}
               />
-            </figure>
-          </div>
+            </div>
+            <div className="p-6 sm:p-9">
+              <h3 className="font-display text-[2rem]">{t('contact.info_title')}</h3>
+              <dl className="mt-5 grid gap-3">
+                <div className="rounded-2xl bg-white/[0.08] px-5 py-4">
+                  <dt className="label text-white/70 mb-1.5">{t('contact.email_label')}</dt>
+                  <dd>
+                    <a
+                      href="mailto:david.leemans@fire.brussels"
+                      className="flex items-center gap-2.5 text-[1.0625rem] sm:text-lg font-semibold text-white underline decoration-2 decoration-white/40 hover:decoration-tag-yellow hover:text-tag-yellow [overflow-wrap:anywhere]"
+                    >
+                      <Mail className="hidden sm:block w-5 h-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                      david.leemans@fire.brussels
+                    </a>
+                  </dd>
+                </div>
+                <div className="rounded-2xl bg-white/[0.08] px-5 py-4">
+                  <dt className="label text-white/70 mb-1.5">{t('contact.location_label')}</dt>
+                  <dd className="flex items-center gap-2.5 text-lg text-white">
+                    <MapPin className="hidden sm:block w-5 h-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                    {t('contact.location_value')}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
 
           {/* RIGHT: the request form, a sheet pinned to the board */}
           <div className="lg:col-span-7 order-1 lg:order-2">
             <form
               onSubmit={handleSubmit}
-              className="relative bg-white px-5 pt-8 pb-6 sm:px-8 sm:pt-10 sm:pb-8 shadow-[0_1px_2px_rgba(0,0,0,0.16),0_16px_32px_-16px_rgba(0,0,0,0.3)] space-y-5"
+              className="panel panel-white h-full p-6 sm:p-9 space-y-5"
             >
-              <Magnets />
               <div>
                 <label htmlFor="name" className="label">
                   {t('contact.form_name')} *
@@ -275,13 +273,13 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
 
               <div aria-live="polite">
                 {submitStatus === 'success' && (
-                  <p className="flex items-start gap-3 border-2 border-tag-green bg-tag-green/10 px-4 py-3 text-[0.95rem] font-medium text-[#0F5A2E]">
+                  <p className="flex items-start gap-3 rounded-2xl bg-tag-green/10 px-4 py-3 text-[0.95rem] font-medium text-[#0F5A2E]">
                     <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                     {t('contact.success_msg')}
                   </p>
                 )}
                 {submitStatus === 'error' && (
-                  <p role="alert" className="flex items-start gap-3 border-2 border-fire bg-fire/10 px-4 py-3 text-[0.95rem] font-medium text-fire-dark">
+                  <p role="alert" className="flex items-start gap-3 rounded-2xl bg-fire/10 px-4 py-3 text-[0.95rem] font-medium text-fire-dark">
                     <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                     {t('contact.error_msg')}
                   </p>

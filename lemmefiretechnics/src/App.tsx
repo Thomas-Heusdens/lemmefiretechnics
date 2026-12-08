@@ -10,6 +10,7 @@ import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import WhatWeDo from './components/WhatWeDo';
 import Contact from './components/Contact';
+import Faq from './components/Faq';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import Gallery from './components/Gallery';
@@ -96,6 +97,7 @@ function Home() {
       <div ref={contactRef}>
         <Contact />
       </div>
+      <Faq />
     </>
   );
 }

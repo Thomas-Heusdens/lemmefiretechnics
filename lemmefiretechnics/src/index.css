@@ -109,13 +109,72 @@
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-  .rule {
-    border-top: 3px solid #111111;
+
+  /* Panels: rounded slabs of colour that hold a section's content. They replace ruled lines:
+     on a phone every block reads as its own object, not a line in a long document. */
+  .panel {
+    border-radius: 1.75rem;
+    overflow: hidden;
+  }
+  .panel-white {
+    background: #ffffff;
+    color: #111111;
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.06), 0 22px 44px -28px rgba(17, 17, 17, 0.32);
+  }
+  .panel-ink {
+    background: #111111;
+    color: #ffffff;
+  }
+  .panel-yellow {
+    background: #f2c200;
+    color: #111111;
+  }
+  .panel-green {
+    background: #187a41;
+    color: #ffffff;
+  }
+  @media (max-width: 639px) {
+    .panel {
+      border-radius: 1.35rem;
+    }
+  }
+
+  /* Pill chip: a short fact or topic, never a control. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    padding: 0.45rem 0.9rem 0.42rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* Photo that zooms a little when its card is hovered. */
+  .zoom-img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    .group:hover .zoom-img {
+      transform: scale(1.04);
+    }
+  }
+
+  /* Cards that lift on hover (links only). */
+  .lift {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    .lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 1px 2px rgba(17, 17, 17, 0.06), 0 30px 50px -28px rgba(17, 17, 17, 0.45);
+    }
   }
 
   /* Magnetic tags: flat colour, a thin edge shadow, lift off the board on hover. */
   .tag {
-    border-radius: 3px;
+    border-radius: 0.6rem;
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.12);
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -157,18 +216,23 @@
   .print {
     background: #ffffff;
     padding: 7px;
+    border-radius: 0.75rem;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 12px 24px -10px rgba(0, 0, 0, 0.35);
   }
 
-  /* Buttons */
+  .print > img {
+    border-radius: 0.4rem;
+  }
+
+  /* Buttons: pills */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
     min-height: 3rem;
-    padding: 0.55rem 1.4rem 0.5rem;
-    border-radius: 3px;
+    padding: 0.55rem 1.6rem 0.5rem;
+    border-radius: 9999px;
     font-stretch: 72%;
     font-weight: 800;
     text-transform: uppercase;
@@ -198,6 +262,13 @@
   .btn-ink:hover {
     background: #2e2e2c;
   }
+  .btn-white {
+    background: #ffffff;
+    color: #111111;
+  }
+  .btn-white:hover {
+    background: #f2c200;
+  }
   .btn-line {
     color: #111111;
     box-shadow: inset 0 0 0 2px #111111;
@@ -211,9 +282,9 @@
   .field {
     width: 100%;
     background: #ffffff;
-    border: 2px solid #111111;
-    border-radius: 2px;
-    padding: 0.7rem 0.85rem;
+    border: 2px solid #8a8f94;
+    border-radius: 0.85rem;
+    padding: 0.8rem 1rem;
     color: #111111;
     font-size: 1rem;
     line-height: 1.4;
@@ -221,7 +292,11 @@
   .field::placeholder {
     color: #6b6b66;
   }
+  .field:hover {
+    border-color: #3a3a38;
+  }
   .field:focus {
+    border-color: #111111;
     outline: 3px solid #d7261e;
     outline-offset: 1px;
   }

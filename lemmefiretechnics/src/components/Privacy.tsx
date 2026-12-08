@@ -38,10 +38,10 @@ export default function Privacy() {
         <div className="max-w-[68ch]">
           <h1 className="font-display text-ink text-[clamp(2.5rem,6vw,4.25rem)]">{page.title}</h1>
           <p className="mt-4 text-sm text-ink-3">{page.updated}</p>
-          <p className="mt-8 text-lg leading-relaxed text-ink-2">{page.intro}</p>
+          <p className="mt-8 mb-10 text-lg leading-relaxed text-ink-2">{page.intro}</p>
 
           {page.sections.map((section) => (
-            <section key={section.title} className="mt-12 pt-6 border-t-[3px] border-ink">
+            <section key={section.title} className="panel panel-white mt-5 p-6 sm:p-9">
               <h2 className="font-display text-ink text-[1.75rem] md:text-[2rem]">{section.title}</h2>
               <div className="mt-4 space-y-4 text-[1.0625rem] text-ink-2 leading-relaxed">
                 {section.blocks.map((block, i) =>
@@ -53,7 +53,7 @@ export default function Privacy() {
                     <ul key={i} className="space-y-2">
                       {block.map((item) => (
                         <li key={item} className="flex items-start gap-3">
-                          <span className="mt-[0.55em] w-2 h-2 shrink-0 bg-ink" aria-hidden="true" />
+                          <span className="mt-[0.5em] w-2 h-2 shrink-0 rounded-full bg-ink" aria-hidden="true" />
                           <span>
                             <Linkified text={item} />
                           </span>

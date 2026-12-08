@@ -19,12 +19,12 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-7 w-12 flex-shrink-0 rounded-[3px] border-2 border-ink transition-colors ${
+      className={`relative inline-flex h-7 w-12 flex-shrink-0 rounded-full border-2 border-ink transition-colors ${
         checked ? 'bg-fire' : 'bg-white'
       }`}
     >
       <span
-        className={`absolute top-[2px] h-[20px] w-[20px] rounded-[2px] transition-transform ${
+        className={`absolute top-[2px] h-[20px] w-[20px] rounded-full transition-transform ${
           checked ? 'translate-x-[22px] bg-white' : 'translate-x-[2px] bg-ink'
         }`}
       />
@@ -69,7 +69,7 @@ export default function CookieConsent() {
       role="dialog"
       aria-labelledby="cookie-title"
       data-nosnippet
-      className="fixed z-[60] bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:bottom-4 sm:max-w-md bg-white border-[3px] border-ink rounded-[3px] shadow-[0_2px_0_rgba(0,0,0,0.25),0_20px_40px_-16px_rgba(0,0,0,0.45)] p-5 text-[0.95rem] text-ink-2 max-h-[85vh] overflow-y-auto"
+      className="fixed z-[60] bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:bottom-4 sm:max-w-md bg-white rounded-[1.5rem] shadow-[0_2px_6px_rgba(0,0,0,0.12),0_24px_50px_-18px_rgba(0,0,0,0.5)] p-5 sm:p-6 text-[0.95rem] text-ink-2 max-h-[85vh] overflow-y-auto"
     >
       <h2 id="cookie-title" className="font-display text-ink text-[1.6rem] mb-2">
         {t('cookies.title')}
@@ -77,29 +77,29 @@ export default function CookieConsent() {
       <p className="leading-relaxed">{t('cookies.text')}</p>
 
       {details && (
-        <div className="mt-4">
-          <div className="flex items-start justify-between gap-4 py-3 border-t border-ink/25">
+        <div className="mt-4 grid gap-2">
+          <div className="flex items-start justify-between gap-4 rounded-2xl bg-board px-4 py-3">
             <div>
               <p className="font-semibold text-ink">{t('cookies.necessary_title')}</p>
               <p className="text-sm text-ink-2 mt-1 leading-relaxed">{t('cookies.necessary_text')}</p>
             </div>
             <span className="text-sm text-ink-3 whitespace-nowrap mt-0.5">{t('cookies.always_on')}</span>
           </div>
-          <div className="flex items-start justify-between gap-4 py-3 border-t border-ink/25">
+          <div className="flex items-start justify-between gap-4 rounded-2xl bg-board px-4 py-3">
             <div>
               <p className="font-semibold text-ink">{t('cookies.analytics_title')}</p>
               <p className="text-sm text-ink-2 mt-1 leading-relaxed">{t('cookies.analytics_text')}</p>
             </div>
             <Toggle checked={analytics} onChange={setAnalytics} label={t('cookies.analytics_title')} />
           </div>
-          <div className="flex items-start justify-between gap-4 py-3 border-t border-ink/25">
+          <div className="flex items-start justify-between gap-4 rounded-2xl bg-board px-4 py-3">
             <div>
               <p className="font-semibold text-ink">{t('cookies.ads_title')}</p>
               <p className="text-sm text-ink-2 mt-1 leading-relaxed">{t('cookies.ads_text')}</p>
             </div>
             <Toggle checked={ads} onChange={setAds} label={t('cookies.ads_title')} />
           </div>
-          <p className="pt-3 border-t border-ink/25 text-sm text-ink-3 leading-relaxed">
+          <p className="pt-2 text-sm text-ink-3 leading-relaxed">
             {t('cookies.google_note')}{' '}
             <a
               href="https://policies.google.com/technologies/cookies"

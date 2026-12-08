@@ -63,19 +63,19 @@ export default function Hero() {
             </figure>
 
             {/* Crew tag */}
-            <div className="tag tag-white relative -mt-14 ml-4 mr-6 sm:-ml-6 sm:mr-10 -rotate-[0.8deg] px-5 pt-4 pb-4">
+            <div className="tag tag-white !rounded-[1.35rem] relative -mt-14 ml-4 mr-6 sm:-ml-6 sm:mr-10 -rotate-[0.8deg] p-4 sm:p-5">
               <p className="font-display text-[1.9rem]">David Leemans</p>
               <p className="mt-1.5 text-[0.95rem] leading-snug text-ink-2">{t('hero.badge')}</p>
-              <dl className="mt-3 pt-3 border-t-2 border-ink grid grid-cols-3 gap-3">
-                <div className="flex flex-col-reverse">
+              <dl className="mt-4 grid grid-cols-3 gap-2">
+                <div className="flex flex-col-reverse rounded-xl bg-board px-3 py-2.5">
                   <dt className="text-[0.8125rem] text-ink-2">{t('hero.stat_experience')}</dt>
                   <dd className="font-display tnum text-[2rem]">20+</dd>
                 </div>
-                <div className="flex flex-col-reverse">
+                <div className="flex flex-col-reverse rounded-xl bg-board px-3 py-2.5">
                   <dt className="text-[0.8125rem] text-ink-2">{t('hero.stat_students')}</dt>
                   <dd className="font-display tnum text-[2rem]">500+</dd>
                 </div>
-                <div className="flex flex-col-reverse">
+                <div className="flex flex-col-reverse rounded-xl bg-board px-3 py-2.5">
                   <dt className="text-[0.8125rem]">
                     <button
                       type="button"

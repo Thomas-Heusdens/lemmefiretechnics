@@ -7,7 +7,7 @@ import { localized, useLocale } from '../lib/locale';
 import { responsiveImage } from '../lib/images';
 import SEO from './SEO';
 import BrevetsModal from './BrevetsModal';
-import { Magnets, Page, WRAP, formationTone, toneClass, Underlined } from './board/board';
+import { Page, WRAP, formationTone, toneClass, Underlined } from './board/board';
 
 interface FormationsListProps {
   category: 'civilian' | 'firefighter';
@@ -45,7 +45,7 @@ export default function FormationsList({ category }: FormationsListProps) {
         </p>
 
         {list.length > 0 ? (
-          <div className="mt-12 md:mt-16 border-t-[3px] border-ink">
+          <div className="mt-12 md:mt-16 grid gap-5 md:gap-6">
             {list.map((formation, i) => {
               const name = localized(formation, 'name', lang) as string;
               const levels = getFormationDetail(formation.slug).levels;
@@ -54,21 +54,20 @@ export default function FormationsList({ category }: FormationsListProps) {
               return (
                 <article
                   key={formation.id}
-                  className="grid md:grid-cols-12 gap-x-10 gap-y-8 py-10 md:py-14 border-b-[3px] border-ink"
+                  className="panel panel-white grid md:grid-cols-12"
                 >
-                  <figure className={`print relative md:col-span-5 lg:col-span-4 self-start ${i % 2 ? 'rotate-[0.6deg]' : '-rotate-[0.6deg]'}`}>
-                    <Magnets />
+                  <figure className="relative md:col-span-5 lg:col-span-4 aspect-[4/3] md:aspect-auto md:min-h-[20rem] overflow-hidden">
                     <img
                       {...responsiveImage(formation.image_url, '(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 92vw')}
                       alt={name}
-                      className="block w-full aspect-[4/3] object-cover"
+                      className="absolute inset-0 h-full w-full object-cover"
                       loading={i ? 'lazy' : undefined}
                       onContextMenu={(e) => e.preventDefault()}
                       onDragStart={(e) => e.preventDefault()}
                     />
                   </figure>
 
-                  <div className="md:col-span-7 lg:col-span-8">
+                  <div className="md:col-span-7 lg:col-span-8 p-6 sm:p-9 lg:p-11">
                     <h2 className="font-display text-ink text-[clamp(2rem,3.8vw,3rem)]">
                       <Link to={to(`/formation/${formation.slug}`)} className="hover:underline decoration-[3px]">
                         {name}
@@ -84,7 +83,7 @@ export default function FormationsList({ category }: FormationsListProps) {
                           <li key={level.id}>
                             <Link
                               to={to(`/formation/${formation.slug}/level/${level.display_order}`)}
-                              className={`tag ${toneClass[tone]} flex flex-col px-3.5 py-2.5 max-w-[19rem]`}
+                              className={`tag ${toneClass[tone]} flex flex-col rounded-xl px-4 py-3 max-w-[19rem]`}
                             >
                               <span className="font-display text-[1.1rem]">{localized(level, 'name', lang)}</span>
                               <span className="mt-1 text-[0.8125rem] tnum opacity-90">{localized(level, 'duration', lang)}</span>
@@ -98,7 +97,7 @@ export default function FormationsList({ category }: FormationsListProps) {
                       <button
                         type="button"
                         onClick={() => setIsModalOpen(true)}
-                        className="mt-7 flex items-start gap-3 text-left group"
+                        className="mt-7 flex items-start gap-3 rounded-2xl bg-board px-4 py-3.5 text-left group hover:bg-board-deep transition-colors"
                       >
                         <BadgeCheck className="w-6 h-6 shrink-0 text-ink" strokeWidth={2} aria-hidden="true" />
                         <span>
@@ -110,7 +109,7 @@ export default function FormationsList({ category }: FormationsListProps) {
                       </button>
                     )}
 
-                    <Link to={to(`/formation/${formation.slug}`)} className="btn btn-ink mt-8 min-h-[3.25rem]">
+                    <Link to={to(`/formation/${formation.slug}`)} className="btn btn-ink mt-8 min-h-[3.25rem] flex w-full sm:inline-flex sm:w-auto">
                       {t('formations_list.see_details')}
                       <ArrowRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
                     </Link>
@@ -120,7 +119,7 @@ export default function FormationsList({ category }: FormationsListProps) {
             })}
           </div>
         ) : (
-          <div className="mt-12 py-16 border-y-[3px] border-ink">
+          <div className="panel panel-white mt-12 p-8 sm:p-12">
             <p className="text-lg text-ink-2">{t('formations_list.no_formations')}</p>
             <Link to={to('/')} className="btn btn-line mt-6">
               {t('formations_list.back_home')}

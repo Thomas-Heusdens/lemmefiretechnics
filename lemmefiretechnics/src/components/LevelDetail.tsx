@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ShieldCheck, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next'; // 1. Import hook
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
@@ -8,7 +8,7 @@ import VideoCard from './VideoCard';
 import { responsiveImage } from '../lib/images';
 import { isoDuration, videoInfo } from '../lib/videos';
 import type { FormationVideo } from '../data/formations';
-import { Magnets, Page, WRAP, toneClass, type Tone } from './board/board';
+import { Page, WRAP, toneClass, type Tone } from './board/board';
 
 interface LevelDetailProps {
   // DB Fields (New Multilingual Schema)
@@ -137,7 +137,7 @@ export default function LevelDetail({
 
   const ctaLabel = firefighter ? t('level_detail.contact') : t('level_detail.enroll_now');
   const ctaNote = firefighter ? t('formation_detail.firefighter_disclaimer') : t('level_detail.disclaimer');
-  const subHead = 'tape text-[clamp(1.5rem,3vw,2.1rem)]';
+  const subHead = 'font-display text-ink text-[clamp(2rem,3.6vw,2.75rem)]';
 
   return (
     <Page className="pb-32 md:pb-28">
@@ -171,31 +171,31 @@ export default function LevelDetail({
             <h1 className="font-display text-ink text-[clamp(2.5rem,5.8vw,4.5rem)]">{getContent('h1') || title}</h1>
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
               {level && (
-                <span className={`tag ${toneClass[tone]} font-display text-[1rem] px-3 py-1.5`}>
+                <span className={`tag ${toneClass[tone]} font-display text-[1rem] rounded-full px-4 py-1.5`}>
                   {t('level_detail.module')} <span className="tnum">{level}</span>
                 </span>
               )}
-              <span className="tag tag-white inline-flex items-center gap-1.5 font-display text-[1rem] px-3 py-1.5">
+              <span className="tag tag-white inline-flex items-center gap-1.5 font-display text-[1rem] rounded-full px-4 py-1.5">
                 <ShieldCheck className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
                 {t('level_detail.certified_badge')}
               </span>
             </div>
 
-            {/* Practical details, ruled like the board */}
-            <dl className="mt-8 grid grid-cols-3 border-y-[3px] border-ink">
-              <div className="py-4 pr-3">
+            {/* Practical details: three tiles */}
+            <dl className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="rounded-2xl bg-white px-4 py-4 sm:px-5">
                 <dt className="label text-ink-2 mb-1">{t('level_detail.duration')}</dt>
                 <dd className="font-display tnum text-[1.6rem] md:text-[2rem] text-ink">{duration}</dd>
               </div>
-              <div className="py-4 px-3 border-l-2 border-ink">
+              <div className="rounded-2xl bg-white px-4 py-4 sm:px-5">
                 <dt className="label text-ink-2 mb-1">{t('level_detail.frequency')}</dt>
                 <dd className="font-display tnum text-[1.6rem] md:text-[2rem] text-ink">
                   {sessionsPerWeek ? `${sessionsPerWeek} ${t('level_detail.sessions_week')}` : '—'}
                 </dd>
               </div>
-              <div className="py-4 pl-3 border-l-2 border-ink">
-                <dt className="label text-ink-2 mb-1">{t('level_detail.certified')}</dt>
-                <dd className="font-display text-[1.6rem] md:text-[2rem] text-ink">{t('common.yes')}</dd>
+              <div className={`rounded-2xl px-4 py-4 sm:px-5 ${tone === 'ink' ? 'bg-ink text-white' : tone === 'green' ? 'bg-tag-green text-white' : 'bg-tag-yellow text-ink'}`}>
+                <dt className="label mb-1 opacity-80">{t('level_detail.certified')}</dt>
+                <dd className="font-display text-[1.6rem] md:text-[2rem]">{t('common.yes')}</dd>
               </div>
             </dl>
 
@@ -210,23 +210,22 @@ export default function LevelDetail({
 
           {/* Photos */}
           <div className="lg:col-span-5">
-            <figure className="print relative rotate-[0.6deg]">
-              <Magnets />
+            <figure className="panel panel-white p-2.5">
               <img
                 key={imagesToUse[selectedImageIndex]}
                 {...responsiveImage(imagesToUse[selectedImageIndex], '(min-width: 1024px) 36vw, 92vw')}
                 alt={title}
-                className="block w-full aspect-[4/3] object-cover"
+                className="block w-full aspect-[4/3] object-cover rounded-[1.1rem]"
                 onContextMenu={(e) => e.preventDefault()}
                 onDragStart={(e) => e.preventDefault()}
               />
               {imagesToUse.length > 1 && (
-                <figcaption className="flex items-center justify-between pt-2">
+                <figcaption className="flex items-center justify-between px-1 pt-2.5">
                   <button
                     type="button"
                     onClick={handlePrevImage}
                     aria-label={t('common.previous_photo')}
-                    className="w-11 h-11 flex items-center justify-center text-ink hover:bg-board"
+                    className="w-11 h-11 flex items-center justify-center rounded-full bg-board text-ink hover:bg-ink hover:text-white transition-colors"
                   >
                     <ChevronLeft className="w-6 h-6" strokeWidth={2.5} />
                   </button>
@@ -237,7 +236,7 @@ export default function LevelDetail({
                     type="button"
                     onClick={handleNextImage}
                     aria-label={t('common.next_photo')}
-                    className="w-11 h-11 flex items-center justify-center text-ink hover:bg-board"
+                    className="w-11 h-11 flex items-center justify-center rounded-full bg-board text-ink hover:bg-ink hover:text-white transition-colors"
                   >
                     <ChevronRight className="w-6 h-6" strokeWidth={2.5} />
                   </button>
@@ -258,10 +257,12 @@ export default function LevelDetail({
             {competencies && competencies.length > 0 && (
               <section>
                 <h2 className={subHead}>{t('level_detail.competencies_title')}</h2>
-                <ul className="mt-6 border-t-2 border-ink">
+                <ul className="panel panel-white mt-6 grid gap-1 p-3 sm:p-4">
                   {competencies.map((item: string, i: number) => (
-                    <li key={i} className="flex items-start gap-3 py-3 border-b border-ink/25 text-[1.0625rem] text-ink">
-                      <span className="mt-[0.5em] w-2.5 h-2.5 shrink-0 bg-ink" aria-hidden="true" />
+                    <li key={i} className="flex items-start gap-3.5 rounded-xl px-3 py-3 text-[1.0625rem] text-ink">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-tag-green text-white" aria-hidden="true">
+                        <Check className="h-4 w-4" strokeWidth={3} />
+                      </span>
                       {item}
                     </li>
                   ))}
@@ -283,7 +284,7 @@ export default function LevelDetail({
             {embedVideoUrl && (
               <section>
                 <h2 className={subHead}>{t('level_detail.video_title')}</h2>
-                <div className="print mt-6">
+                <div className="panel mt-6">
                   <div className="relative w-full aspect-video bg-ink">
                     {youtubeOn ? (
                       <iframe
@@ -299,7 +300,7 @@ export default function LevelDetail({
                         onClick={() => setYoutubeOn(true)}
                         className="group absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-4"
                       >
-                        <span className="flex items-center justify-center w-16 h-16 bg-white text-ink rounded-[3px] transition-transform duration-200 group-hover:-translate-y-0.5">
+                        <span className="flex items-center justify-center w-16 h-16 bg-white text-ink rounded-full transition-transform duration-200 group-hover:-translate-y-0.5">
                           <Play className="w-7 h-7 translate-x-0.5" fill="currentColor" aria-hidden="true" />
                         </span>
                         <span className="text-sm text-white px-6 text-center">{t('videos.youtube_note')}</span>
@@ -313,8 +314,7 @@ export default function LevelDetail({
 
           {goals && (
             <aside className="lg:col-span-5">
-              <div className="relative bg-white px-6 pt-8 pb-6 -rotate-[0.5deg] shadow-[0_1px_2px_rgba(0,0,0,0.16),0_12px_24px_-12px_rgba(0,0,0,0.3)] lg:sticky lg:top-28">
-                <Magnets single />
+              <div className="panel panel-yellow px-7 py-8 lg:sticky lg:top-28">
                 <h2 className="font-display text-[1.6rem] text-ink">{t('level_detail.goals_title')}</h2>
                 <p className="mt-3 leading-relaxed text-ink-2">{goals}</p>
               </div>
@@ -324,7 +324,7 @@ export default function LevelDetail({
       </div>
 
       {/* Phone: the action stays at hand */}
-      <div className="md:hidden alu fixed bottom-0 left-0 right-0 z-40 border-t-[3px] border-ink px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-board/90 backdrop-blur-md shadow-[0_-10px_30px_-18px_rgba(0,0,0,0.5)] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <button type="button" onClick={onEnroll} className="btn btn-fire w-full min-h-[3.25rem] text-lg">
           {firefighter ? t('level_detail.contact') : t('level_detail.enroll_short')}
           <ArrowRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />

@@ -6,19 +6,19 @@ import { responsiveImage } from '../lib/images';
 import { OPEN_CONSENT_EVENT } from '../lib/consent';
 import { WRAP } from './board/board';
 
-// The aluminium frame at the bottom of the board.
+// The closing black band of the site.
 export default function Footer() {
   const { t } = useTranslation();
   const { to } = useLocale();
 
   // Footer links are real <Link>s so crawlers can follow them; scroll to top like before.
   const scrollTop = () => window.scrollTo(0, 0);
-  const linkCls = 'font-display text-[1.05rem] text-ink-2 hover:text-ink underline-offset-[0.22em] hover:underline';
-  const heading = 'font-display text-[1.15rem] text-ink mb-4';
+  const linkCls = 'font-display text-[1.05rem] text-white/75 hover:text-white underline-offset-[0.22em] hover:underline';
+  const heading = 'font-display text-[1.15rem] text-tag-yellow mb-4';
 
   return (
-    <footer className="alu border-t-[3px] border-ink">
-      <div className={`${WRAP} pt-12 pb-8`}>
+    <footer className="bg-ink text-white rounded-t-[1.75rem] sm:rounded-t-[2.5rem]">
+      <div className={`${WRAP} pt-14 pb-8`}>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
           <div>
             <div className="flex items-center gap-3 mb-4">
@@ -28,11 +28,11 @@ export default function Footer() {
                 alt="Lemme Fire Technics"
                 width={44}
                 height={44}
-                className="w-11 h-11 object-contain shrink-0"
+                className="w-11 h-11 object-contain shrink-0 rounded-xl bg-white p-1"
               />
-              <span className="font-display text-ink text-[1.5rem] leading-none">Lemme Fire Technics</span>
+              <span className="font-display text-white text-[1.5rem] leading-none">Lemme Fire Technics</span>
             </div>
-            <p className="text-ink-2 text-[0.95rem] leading-relaxed max-w-[34ch]">{t('footer.description')}</p>
+            <p className="text-white/70 text-[0.95rem] leading-relaxed max-w-[34ch]">{t('footer.description')}</p>
           </div>
 
           <div>
@@ -65,7 +65,7 @@ export default function Footer() {
             <h3 className={heading}>{t('contact.title_end')}</h3>
             <a
               href="mailto:david.leemans@fire.brussels"
-              className="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-ink underline decoration-2 hover:text-fire break-all"
+              className="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-white underline decoration-2 decoration-white/40 hover:text-tag-yellow break-all"
             >
               <Mail className="w-4 h-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
               david.leemans@fire.brussels
@@ -79,7 +79,7 @@ export default function Footer() {
                 href="https://www.instagram.com/lemmefiretechnics/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-line min-h-[2.75rem] px-4 text-base"
+                className="btn min-h-[2.75rem] px-4 text-base bg-white/10 text-white hover:bg-white hover:text-ink"
               >
                 <Instagram className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
                 Instagram
@@ -88,7 +88,7 @@ export default function Footer() {
                 href="https://www.youtube.com/@Lemmefiretechnics"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-line min-h-[2.75rem] px-4 text-base"
+                className="btn min-h-[2.75rem] px-4 text-base bg-white/10 text-white hover:bg-white hover:text-ink"
               >
                 <Youtube className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
                 YouTube
@@ -97,19 +97,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 border-t-2 border-ink flex flex-col md:flex-row justify-between gap-3 text-sm text-ink-2">
+        <div className="rounded-2xl bg-white/[0.07] px-5 py-4 flex flex-col md:flex-row justify-between gap-3 text-sm text-white/70">
           <p>
             &copy; {new Date().getFullYear()} Lemme Fire Technics. {t('footer.copyright')}
             {' · '}
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
-              className="underline hover:text-ink"
+              className="underline hover:text-white"
             >
               {t('cookies.footer_link')}
             </button>
             {' · '}
-            <Link to={to('/privacy')} className="underline hover:text-ink">
+            <Link to={to('/privacy')} className="underline hover:text-white">
               {t('privacy.link')}
             </Link>
           </p>
@@ -119,7 +119,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/thomas-heusdens-0bba19258/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-ink underline hover:text-fire"
+              className="font-semibold text-white underline hover:text-tag-yellow"
             >
               Thomas Heusdens
             </a>

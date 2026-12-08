@@ -16,22 +16,30 @@ export const toneClass: Record<Tone, string> = {
   ink: 'tag-ink',
 };
 
-/** Section heading: a strip of black tape, then an optional lead paragraph. */
+/** Section heading: big condensed caps on the left, the lead beside it on wide screens. */
 export function SectionHead({
   title,
   lead,
   as: Tag = 'h2',
   className = '',
+  invert = false,
 }: {
   title: ReactNode;
   lead?: ReactNode;
   as?: 'h1' | 'h2';
   className?: string;
+  invert?: boolean;
 }) {
   return (
-    <div className={className}>
-      <Tag className="tape text-[clamp(1.9rem,4.6vw,3.25rem)]">{title}</Tag>
-      {lead && <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink-2">{lead}</p>}
+    <div className={`grid gap-5 lg:grid-cols-12 lg:gap-10 lg:items-end ${className}`}>
+      <Tag className={`font-display text-[clamp(2.75rem,7.5vw,5.75rem)] lg:col-span-7 ${invert ? 'text-white' : 'text-ink'}`}>
+        {title}
+      </Tag>
+      {lead && (
+        <p className={`lg:col-span-5 max-w-[52ch] text-lg leading-relaxed lg:pb-1 ${invert ? 'text-white/80' : 'text-ink-2'}`}>
+          {lead}
+        </p>
+      )}
     </div>
   );
 }

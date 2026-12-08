@@ -68,11 +68,11 @@ export default function Navigation() {
 
   const langSwitch = (size: 'sm' | 'md') => (
     <div
-      className={`flex items-stretch rounded-[3px] border-2 border-ink overflow-hidden ${
+      className={`flex items-stretch gap-0.5 rounded-full bg-white/70 p-1 shadow-[inset_0_0_0_1px_rgba(17,17,17,0.12)] ${
         size === 'sm' ? 'text-[0.8125rem]' : 'text-sm'
       }`}
     >
-      {LANGS.map((l, idx) => (
+      {LANGS.map((l) => (
         <Link
           key={l}
           to={langHref(l)}
@@ -81,8 +81,8 @@ export default function Navigation() {
           aria-label={LANG_NAMES[l]}
           aria-current={lang === l ? 'true' : undefined}
           onClick={() => changeLanguage(l)}
-          className={`font-display tracking-[0.04em] flex items-center ${size === 'sm' ? 'px-2 py-1.5' : 'px-2.5 py-1.5'} ${
-            idx ? 'border-l-2 border-ink' : ''
+          className={`font-display tracking-[0.04em] flex items-center rounded-full transition-colors ${
+            size === 'sm' ? 'px-2.5 py-1.5' : 'px-3 py-1.5'
           } ${lang === l ? 'bg-ink text-white' : 'text-ink hover:bg-white'}`}
         >
           {l.toUpperCase()}
@@ -141,7 +141,7 @@ export default function Navigation() {
 
               {isFormationOpen && (
                 <div className="absolute top-full left-0 pt-3 w-60">
-                  <div className="bg-board border-2 border-ink rounded-[3px] shadow-[0_14px_28px_-12px_rgba(0,0,0,0.35)] p-2 space-y-2">
+                  <div className="panel panel-white !rounded-2xl p-2 space-y-2">
                     <Link
                       to={to('/formations/civilian')}
                       onClick={closeMenus}
@@ -189,31 +189,30 @@ export default function Navigation() {
         </div>
       </div>
 
-      {/* MOBILE MENU: the board itself, big condensed links between strips of tape */}
+      {/* MOBILE MENU: big blocks, one per destination */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-board border-t-[3px] border-ink h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
-          <div className={`${WRAP} py-6`}>
-            <Link to={to('/')} onClick={closeMenus} className="block font-display text-[2.5rem] py-3 text-ink">
+        <div className="lg:hidden bg-board h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
+          <div className={`${WRAP} py-5 grid gap-2.5`}>
+            <Link to={to('/')} onClick={closeMenus} className="panel panel-white !rounded-2xl block font-display text-[2.25rem] px-5 py-4 text-ink">
               {t('nav.home')}
             </Link>
-            <div className="rule" />
-            <Link to={to('/formations')} onClick={closeMenus} className="block font-display text-[2.5rem] pt-3 pb-3 text-ink">
-              {t('nav.formations')}
-            </Link>
-            <div className="flex flex-wrap gap-2.5 pb-5">
-              <Link to={to('/formations/civilian')} onClick={closeMenus} className="tag tag-yellow font-display text-xl px-3.5 py-2.5">
-                {t('nav.civilians')}
+            <div className="panel panel-white !rounded-2xl px-5 pt-4 pb-5">
+              <Link to={to('/formations')} onClick={closeMenus} className="block font-display text-[2.25rem] text-ink">
+                {t('nav.formations')}
               </Link>
-              <Link to={to('/formations/firefighter')} onClick={closeMenus} className="tag tag-ink font-display text-xl px-3.5 py-2.5">
-                {t('nav.firefighters')}
-              </Link>
+              <div className="mt-3.5 grid grid-cols-2 gap-2">
+                <Link to={to('/formations/civilian')} onClick={closeMenus} className="tag tag-yellow !rounded-xl font-display text-xl px-3.5 py-3">
+                  {t('nav.civilians')}
+                </Link>
+                <Link to={to('/formations/firefighter')} onClick={closeMenus} className="tag tag-ink !rounded-xl font-display text-xl px-3.5 py-3">
+                  {t('nav.firefighters')}
+                </Link>
+              </div>
             </div>
-            <div className="rule" />
-            <Link to={to('/gallery')} onClick={closeMenus} className="block font-display text-[2.5rem] py-3 text-ink">
+            <Link to={to('/gallery')} onClick={closeMenus} className="panel panel-white !rounded-2xl block font-display text-[2.25rem] px-5 py-4 text-ink">
               {t('nav.gallery')}
             </Link>
-            <div className="rule" />
-            <Link to={to('/contact')} onClick={closeMenus} className="btn btn-fire w-full mt-6 text-xl min-h-[3.5rem]">
+            <Link to={to('/contact')} onClick={closeMenus} className="btn btn-fire w-full mt-2 text-xl min-h-[3.5rem]">
               {t('nav.contact')}
             </Link>
           </div>

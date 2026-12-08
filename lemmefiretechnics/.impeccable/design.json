@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T17:09:15.677798+00:00",
+  "generatedAt": "2026-12-08T15:00:00+00:00",
   "title": "Design System: Lemme Fire Technics",
   "extensions": {
     "colorMeta": {
@@ -35,8 +35,8 @@
         "purpose": "Page H1s, condensed caps; last word may carry a red marker underline."
       },
       "headline": {
-        "displayName": "Tape headline",
-        "purpose": "Section H2s, white on a black tape strip."
+        "displayName": "Section headline",
+        "purpose": "Section H2s, huge condensed caps; lead beside it on desktop."
       },
       "label": {
         "displayName": "Label",
@@ -44,6 +44,11 @@
       }
     },
     "shadows": [
+      {
+        "name": "slab",
+        "value": "0 1px 2px rgba(17,17,17,.06), 0 22px 44px -28px rgba(17,17,17,.32)",
+        "purpose": "White panels and cards."
+      },
       {
         "name": "tag-edge",
         "value": "0 1px 0 rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.12)",
