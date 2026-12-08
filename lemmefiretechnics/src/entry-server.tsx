@@ -7,6 +7,7 @@ import App from './App';
 import { langFromPath } from './lib/locale';
 
 export { getContentPaths } from './lib/content';
+export { buildLlmsTxt } from './lib/llms';
 export { localizePath, LANGS, HREFLANG } from './lib/locale';
 
 // Build-time only (scripts/prerender.mjs): renders one URL to HTML.

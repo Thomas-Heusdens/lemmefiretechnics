@@ -11,6 +11,7 @@ import BrevetsModal from './BrevetsModal';
 import NotFound from './NotFound';
 import Marker from './board/Marker';
 import { Page, WRAP, formationTone, toneClass } from './board/board';
+import { COURSE_AUDIENCE, COURSE_LABELS } from '../data/courseInfo';
 
 interface FormationDetailProps {
   /** The formation's slug, from the URL. */
@@ -35,6 +36,10 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
   const description = localized(formation, 'description', lang) as string;
   const tone = formationTone(formation);
   const firefighter = formation.category === 'firefighter';
+  const L = COURSE_LABELS[lang];
+  const audience = COURSE_AUDIENCE[formation.slug]?.[lang];
+  // The fire team is the course that answers the employer's legal obligation.
+  const legal = formation.slug === 'equipier-premiere-intervention';
 
   // Course structured data (schema.org) so search engines understand what is taught.
   // Every formation can be given in French, Dutch or English.
@@ -124,6 +129,60 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
           </figure>
         </div>
 
+        {/* WHO, PRACTICAL, LAW */}
+        <div className={`mt-14 md:mt-20 grid gap-5 md:gap-6 ${legal ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
+          {audience && (
+            <section className="panel panel-white p-6 sm:p-8">
+              <h2 className="font-display text-ink text-[clamp(1.75rem,2.6vw,2.25rem)]">{L.audience}</h2>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">{audience}</p>
+            </section>
+          )}
+          <section className="panel panel-ink p-6 sm:p-8">
+            <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)]">{L.practical}</h2>
+            <dl className="mt-5 grid gap-2.5">
+              <div className="rounded-2xl bg-white/[0.08] px-4 py-3">
+                <dt className="label text-white/70 mb-1">{L.place}</dt>
+                <dd>{firefighter ? L.placePro : L.placeCivil}</dd>
+              </div>
+              <div className="rounded-2xl bg-white/[0.08] px-4 py-3">
+                <dt className="label text-white/70 mb-1">{L.languages}</dt>
+                <dd>{lang === 'nl' ? 'Nederlands · Français · English' : lang === 'en' ? 'English · Français · Nederlands' : 'Français · Nederlands · English'}</dd>
+              </div>
+              {!firefighter && (
+                <>
+                  <div className="rounded-2xl bg-white/[0.08] px-4 py-3">
+                    <dt className="label text-white/70 mb-1">{L.programme}</dt>
+                    <dd>{L.programmeCivil}</dd>
+                  </div>
+                  <div className="rounded-2xl bg-white/[0.08] px-4 py-3">
+                    <dt className="label text-white/70 mb-1">{L.durations}</dt>
+                    <dd>
+                      <ul className="grid gap-1">
+                        {levels.map((l) => (
+                          <li key={l.id} className="flex justify-between gap-4">
+                            <span>{localized(l, 'name', lang)}</span>
+                            <span className="tnum shrink-0 text-white/80">{localized(l, 'duration', lang)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                </>
+              )}
+            </dl>
+          </section>
+          {legal && (
+            <section className="panel panel-yellow p-6 sm:p-8 flex flex-col">
+              <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)]">{L.legal}</h2>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">{L.legalText}</p>
+              <Link to={to('/fire-safety-guide')} className="btn btn-ink mt-6 self-start">
+                {L.legalLink}
+                <ArrowRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
+              </Link>
+            </section>
+          )}
+        </div>
+
         {/* LEVELS */}
         {levels.length > 0 && (
           <section className="mt-16 md:mt-24">
@@ -161,9 +220,19 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
                           </span>
                         )}
                       </div>
-                      <p className="mt-3 mb-7 text-[1.0625rem] leading-relaxed text-ink-2 max-w-[64ch]">
+                      <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink-2 max-w-[64ch]">
                         {localized(level, 'description', lang)}
                       </p>
+                      {((localized(level, 'competencies', lang) as string[]) || []).length > 0 && (
+                        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={L.topics}>
+                          {(localized(level, 'competencies', lang) as string[]).map((c) => (
+                            <li key={c} className="chip bg-board text-ink text-[0.875rem]">
+                              {c}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <div className="mb-7" />
                       <Link to={href} className="btn btn-line mt-auto self-start min-h-[3rem]">
                         {firefighter ? t('formation_detail.view_module') : t('formation_detail.view_program')}
                         <ArrowRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />

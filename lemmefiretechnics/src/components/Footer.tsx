@@ -54,6 +54,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to={to('/fire-safety-guide')} onClick={scrollTop} className={linkCls}>
+                  {t('footer.guide')}
+                </Link>
+              </li>
+              <li>
                 <Link to={to('/gallery')} onClick={scrollTop} className={linkCls}>
                   {t('nav.gallery')}
                 </Link>

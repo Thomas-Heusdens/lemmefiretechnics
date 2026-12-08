@@ -18,7 +18,7 @@ const SITE_URL = 'https://www.lemmefiretechnics.be';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 
-const { render, getContentPaths, localizePath: localize, LANGS, HREFLANG } = await import(
+const { render, getContentPaths, buildLlmsTxt, localizePath: localize, LANGS, HREFLANG } = await import(
   pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href
 );
 
@@ -30,6 +30,7 @@ const pages = [
   '/formations',
   '/gallery',
   '/privacy',
+  '/fire-safety-guide',
   '/formations/firefighter',
   '/formations/civilian',
   ...getContentPaths(), // every /formation/<slug> and /formation/<slug>/level/<n>
@@ -90,5 +91,8 @@ ${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" hr
 </urlset>
 `;
 await fs.writeFile(path.join(dist, 'sitemap.xml'), sitemap);
+
+// Summary for AI tools (llmstxt.org), from the same data as the pages.
+await fs.writeFile(path.join(dist, 'llms.txt'), buildLlmsTxt());
 
 console.log(`Prerendered ${urls.length} pages (+ 404.html, sitemap.xml)`);

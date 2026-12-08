@@ -7,7 +7,9 @@ type Faq = {
   title: string;
   lead: string;
   other: string;
-  items: { q: string; a: string }[];
+  /** Link text to the guide page, shown under answers marked `guide`. */
+  guideLink: string;
+  items: { q: string; a: string; guide?: boolean }[];
 };
 
 export const FAQ: Record<Lang, Faq> = {
@@ -15,10 +17,17 @@ export const FAQ: Record<Lang, Faq> = {
     title: 'Questions fréquentes',
     lead: "Les réponses aux questions qu'on me pose le plus souvent avant une formation.",
     other: 'Une autre question ? Écrivez-moi',
+    guideLink: 'Les obligations de l’employeur en détail',
     items: [
       {
         q: 'Mon entreprise est-elle obligée de former ses travailleurs ?',
-        a: "En Belgique, le Code du bien-être au travail (livre III, titre 3) demande à l'employeur d'organiser la lutte contre l'incendie et de former les travailleurs désignés pour la première intervention. La formation Équipier de Première Intervention (EPI) répond à cette obligation.",
+        a: "Oui. En Belgique, le Code du bien-être au travail (livre III, titre 3) demande à l'employeur d'organiser un service de lutte contre l'incendie avec des travailleurs désignés, formés en théorie et en pratique. Leur nombre découle de l'analyse des risques incendie. La formation Équipier de Première Intervention (EPI) répond à cette obligation.",
+        guide: true,
+      },
+      {
+        q: 'Faut-il refaire la formation ?',
+        a: "Oui. Le code prévoit des recyclages réguliers pour l'équipe de première intervention, et des exercices d'évacuation au moins une fois par an pour tout le personnel. Je peux organiser les deux chez vous.",
+        guide: true,
       },
       {
         q: 'Où se déroule la formation ?',
@@ -50,10 +59,17 @@ export const FAQ: Record<Lang, Faq> = {
     title: 'Veelgestelde vragen',
     lead: 'Antwoorden op de vragen die ik het vaakst krijg vóór een opleiding.',
     other: 'Nog een vraag? Schrijf me',
+    guideLink: 'De verplichtingen van de werkgever in detail',
     items: [
       {
         q: 'Moet mijn bedrijf zijn werknemers opleiden?',
-        a: 'In België vraagt de Codex over het welzijn op het werk (boek III, titel 3) de werkgever om de brandbestrijding te organiseren en de aangeduide werknemers op te leiden voor de eerste interventie. De opleiding Eerste Interventieploeg (EPI) beantwoordt aan die verplichting.',
+        a: 'Ja. In België vraagt de Codex over het welzijn op het werk (boek III, titel 3) de werkgever om een brandbestrijdingsdienst te organiseren met aangeduide werknemers, opgeleid in theorie en praktijk. Hun aantal volgt uit de brandrisicoanalyse. De opleiding Eerste Interventieploeg (EPI) beantwoordt aan die verplichting.',
+        guide: true,
+      },
+      {
+        q: 'Moet de opleiding herhaald worden?',
+        a: 'Ja. De codex voorziet regelmatige herhalingsopleidingen voor de eerste interventieploeg, en minstens één evacuatieoefening per jaar voor alle personeelsleden. Ik kan beide bij u organiseren.',
+        guide: true,
       },
       {
         q: 'Waar vindt de opleiding plaats?',
@@ -85,10 +101,17 @@ export const FAQ: Record<Lang, Faq> = {
     title: 'Frequently asked questions',
     lead: 'Answers to the questions I am asked most often before a course.',
     other: 'Another question? Write to me',
+    guideLink: 'Employer obligations in detail',
     items: [
       {
         q: 'Does my company have to train its workers?',
-        a: 'In Belgium, the Code on Well-being at Work (book III, title 3) requires employers to organise fire fighting and to train the workers designated for first response. The First Response Fire Team (EPI) course meets that obligation.',
+        a: 'Yes. In Belgium, the Code on Well-being at Work (book III, title 3) requires employers to organise a fire-fighting service of designated workers, trained in theory and practice. How many follows from the fire risk assessment. The First Response Fire Team (EPI) course meets that obligation.',
+        guide: true,
+      },
+      {
+        q: 'Does the training need to be repeated?',
+        a: 'Yes. The code requires regular refresher training for the first response team, and evacuation drills at least once a year for all staff. I can organise both at your premises.',
+        guide: true,
       },
       {
         q: 'Where does the training take place?',

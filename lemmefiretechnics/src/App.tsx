@@ -11,6 +11,7 @@ import Hero from './components/Hero';
 import WhatWeDo from './components/WhatWeDo';
 import Contact from './components/Contact';
 import Faq from './components/Faq';
+import FireGuide from './components/FireGuide';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import Gallery from './components/Gallery';
@@ -112,6 +113,7 @@ const PAGES: { path: string; element: JSX.Element }[] = [
   { path: '/formations', element: <Home /> },
   { path: '/gallery', element: <Gallery /> },
   { path: '/privacy', element: <Privacy /> },
+  { path: '/fire-safety-guide', element: <FireGuide /> },
   { path: '/formations/:category', element: <FormationsListWrapper /> },
   { path: '/formation/:formationId', element: <FormationDetailWrapper /> },
   { path: '/formation/:formationId/level/:levelId', element: <LevelDetailWrapper /> },

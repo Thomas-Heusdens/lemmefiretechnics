@@ -27,12 +27,18 @@ export const LANG_PREF_KEY = 'lft_lang';
 // everywhere. "/formations" and "/contact" stay as they are in French: Google Ads
 // campaigns land on them.
 const SEGMENTS: Record<Lang, Record<string, string>> = {
-  fr: { gallery: 'galerie', level: 'niveau', firefighter: 'pompiers', civilian: 'civils', privacy: 'confidentialite' },
+  fr: {
+    gallery: 'galerie', level: 'niveau', firefighter: 'pompiers', civilian: 'civils', privacy: 'confidentialite',
+    'fire-safety-guide': 'obligations-incendie-employeur',
+  },
   nl: {
     gallery: 'galerij', formations: 'opleidingen', formation: 'opleiding', level: 'niveau',
-    firefighter: 'brandweer', civilian: 'burgers',
+    firefighter: 'brandweer', civilian: 'burgers', 'fire-safety-guide': 'brandpreventie-verplichtingen-werkgever',
   },
-  en: { formations: 'courses', formation: 'course', firefighter: 'firefighters', civilian: 'civilians' },
+  en: {
+    formations: 'courses', formation: 'course', firefighter: 'firefighters', civilian: 'civilians',
+    'fire-safety-guide': 'fire-safety-obligations-employers',
+  },
 };
 
 const SLUG_FIELD = { fr: 'slug', nl: 'slug_nl', en: 'slug_en' } as const;
