@@ -31,7 +31,7 @@ export function SectionHead({
   invert?: boolean;
 }) {
   return (
-    <div className={`grid gap-5 lg:grid-cols-12 lg:gap-10 lg:items-end ${className}`}>
+    <div data-reveal-stagger className={`grid gap-5 lg:grid-cols-12 lg:gap-10 lg:items-end ${className}`}>
       <Tag className={`font-display text-[clamp(2.75rem,7.5vw,5.75rem)] lg:col-span-7 ${invert ? 'text-white' : 'text-ink'}`}>
         {title}
       </Tag>
@@ -52,7 +52,7 @@ export function Page({ children, className = '' }: { children: ReactNode; classN
 export const WRAP = 'max-w-board mx-auto px-5 sm:px-8 lg:px-10';
 
 /** Text whose last word gets a red marker underline (it stays on one line, so the stroke fits it). */
-export function Underlined({ text, width = 5 }: { text: string; width?: number }) {
+export function Underlined({ text, width = 5, intro = false }: { text: string; width?: number; intro?: boolean }) {
   const i = text.trimEnd().lastIndexOf(' ');
   const head = i > 0 ? text.slice(0, i + 1) : '';
   const last = i > 0 ? text.slice(i + 1) : text;
@@ -61,7 +61,7 @@ export function Underlined({ text, width = 5 }: { text: string; width?: number }
       {head}
       <span className="relative inline-block">
         {last}
-        <Marker shape="underline" width={width} className="absolute left-0 -bottom-[0.14em] h-[0.2em] w-full" />
+        <Marker shape="underline" width={width} intro={intro} className="absolute left-0 -bottom-[0.14em] h-[0.2em] w-full" />
       </span>
     </>
   );

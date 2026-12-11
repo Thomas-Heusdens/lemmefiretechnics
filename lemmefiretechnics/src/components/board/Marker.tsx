@@ -20,17 +20,20 @@ export default function Marker({
   shape,
   className = '',
   width = 3,
+  intro = false,
 }: {
   shape: MarkerShape;
   className?: string;
   /** Stroke width in CSS pixels. */
   width?: number;
+  /** Draw once on page load (hero strokes, already on screen). */
+  intro?: boolean;
 }) {
   const ref = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !('IntersectionObserver' in window)) return;
+    if (intro || !el || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const box = el.getBoundingClientRect();
     if (box.top < window.innerHeight && box.bottom > 0) return; // already on screen: stays drawn
@@ -46,7 +49,7 @@ export default function Marker({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [intro]);
 
   const { viewBox, d } = SHAPES[shape];
   return (
@@ -58,6 +61,7 @@ export default function Marker({
       preserveAspectRatio="none"
       fill="none"
       data-shape={shape}
+      data-intro={intro ? '' : undefined}
       className={`marker pointer-events-none ${className}`}
     >
       <path

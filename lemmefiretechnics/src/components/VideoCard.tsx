@@ -40,7 +40,7 @@ export default function VideoCard({ url, title, className = '' }: { url: string;
               className="absolute inset-0 w-full h-full object-cover"
             />
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex items-center justify-center w-14 h-14 rounded-[3px] bg-white text-ink shadow-[0_1px_0_rgba(0,0,0,0.35),0_6px_14px_-4px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:-translate-y-0.5">
+              <span className="flex items-center justify-center w-14 h-14 rounded-full bg-white text-ink shadow-[0_1px_0_rgba(0,0,0,0.35),0_6px_14px_-4px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:-translate-y-0.5">
                 <Play className="w-6 h-6 translate-x-0.5" fill="currentColor" aria-hidden="true" />
               </span>
             </span>

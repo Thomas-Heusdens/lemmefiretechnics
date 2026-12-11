@@ -46,7 +46,7 @@ export default function FireGuide() {
         </header>
 
         <div className="mt-12 md:mt-16 grid lg:grid-cols-12 gap-5 lg:gap-6 items-start">
-          <div className="lg:col-span-8 grid gap-5">
+          <div data-reveal-stagger className="lg:col-span-8 grid gap-5">
             {g.sections.map((s) => (
               <section key={s.h2} className="panel panel-white p-6 sm:p-9">
                 <h2 className="font-display text-ink text-[clamp(1.75rem,3vw,2.4rem)]">{s.h2}</h2>
@@ -83,7 +83,7 @@ export default function FireGuide() {
           </div>
 
           <aside className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="panel panel-yellow p-6 sm:p-8">
+            <div data-reveal className="panel panel-yellow p-6 sm:p-8">
               <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)]">{g.helpTitle}</h2>
               <div className="mt-4 space-y-3 leading-relaxed text-ink-2">
                 {g.help.map((p) => (

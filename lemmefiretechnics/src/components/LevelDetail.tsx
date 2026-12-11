@@ -83,14 +83,18 @@ export default function LevelDetail({
 
   const imagesToUse = (galleryUrls && galleryUrls.length > 0) ? galleryUrls : [imageUrl];
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  // Fade only photos the visitor switched to, never the first one (it is the page's main image).
+  const [photoSwitched, setPhotoSwitched] = useState(false);
 
   const handlePrevImage = (e: React.MouseEvent) => {
     e.stopPropagation();
+    setPhotoSwitched(true);
     setSelectedImageIndex((prev) => (prev === 0 ? imagesToUse.length - 1 : prev - 1));
   };
 
   const handleNextImage = (e: React.MouseEvent) => {
     e.stopPropagation();
+    setPhotoSwitched(true);
     setSelectedImageIndex((prev) => (prev === imagesToUse.length - 1 ? 0 : prev + 1));
   };
 
@@ -215,7 +219,7 @@ export default function LevelDetail({
                 key={imagesToUse[selectedImageIndex]}
                 {...responsiveImage(imagesToUse[selectedImageIndex], '(min-width: 1024px) 36vw, 92vw')}
                 alt={title}
-                className="block w-full aspect-[4/3] object-cover rounded-[1.1rem]"
+                className={`${photoSwitched ? 'enter-fade ' : ''}block w-full aspect-[4/3] object-cover rounded-[1.1rem]`}
                 onContextMenu={(e) => e.preventDefault()}
                 onDragStart={(e) => e.preventDefault()}
               />
@@ -248,7 +252,7 @@ export default function LevelDetail({
 
         {/* CONTENT */}
         <div className="mt-16 md:mt-20 grid lg:grid-cols-12 gap-x-12 gap-y-14">
-          <div className="lg:col-span-7 space-y-14">
+          <div data-reveal-stagger className="lg:col-span-7 space-y-14">
             <section>
               <h2 className={subHead}>{t('level_detail.description_title')}</h2>
               <p className="mt-6 text-[1.0625rem] md:text-lg leading-relaxed text-ink-2 max-w-[64ch]">{description}</p>
@@ -314,7 +318,7 @@ export default function LevelDetail({
 
           {goals && (
             <aside className="lg:col-span-5">
-              <div className="panel panel-yellow px-7 py-8 lg:sticky lg:top-28">
+              <div data-reveal className="panel panel-yellow px-7 py-8 lg:sticky lg:top-28">
                 <h2 className="font-display text-[1.5rem] text-ink">{t('level_detail.goals_title')}</h2>
                 <p className="mt-3 leading-relaxed text-ink-2">{goals}</p>
               </div>

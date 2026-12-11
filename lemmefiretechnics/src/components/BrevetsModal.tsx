@@ -74,9 +74,9 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
       aria-labelledby="brevets-title"
       className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6"
     >
-      <div className="absolute inset-0 bg-ink/85" onClick={handleClose}></div>
+      <div className="enter-backdrop absolute inset-0 bg-ink/85" onClick={handleClose}></div>
 
-      <div className="relative w-full max-w-5xl h-[88vh] bg-board rounded-[1.5rem] sm:rounded-[1.75rem] flex flex-col overflow-hidden shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)]">
+      <div className="enter-dialog relative w-full max-w-5xl h-[88vh] bg-board rounded-[1.5rem] sm:rounded-[1.75rem] flex flex-col overflow-hidden shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)]">
         {/* Header */}
         <div className="bg-white flex items-center justify-between gap-4 px-4 md:px-6 py-3">
           {selectedPdf ? (
@@ -106,7 +106,7 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
 
         <div className="flex-1 overflow-hidden relative">
           {selectedPdf ? (
-            <div className="w-full h-full flex flex-col">
+            <div key="pdf" className="enter-fade w-full h-full flex flex-col">
               <div className="px-4 md:px-6 py-3 bg-board-deep flex justify-between items-center gap-4 text-sm">
                 <span className="font-display text-[1.0625rem] text-ink truncate">{getContent(selectedPdf, 'name')}</span>
                 <a
@@ -125,7 +125,7 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
               />
             </div>
           ) : (
-            <div className="h-full overflow-y-auto p-4 md:p-8">
+            <div key="list" className="enter-fade h-full overflow-y-auto p-4 md:p-8">
               <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                 {Object.entries(groupedBrevets).map(([category, items]) => (
                   <div key={category}>

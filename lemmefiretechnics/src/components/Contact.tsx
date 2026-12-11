@@ -109,7 +109,7 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
       <div className={WRAP}>
         <SectionHead title={`${t('contact.title_start')} ${t('contact.title_end')}`} lead={t('contact.subtitle')} />
 
-        <div className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+        <div data-reveal-stagger className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* LEFT: who you write to, on a black panel */}
           <aside className="panel panel-ink lg:col-span-5 order-2 lg:order-1 flex flex-col">
             <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[16rem] overflow-hidden">
@@ -273,13 +273,13 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
 
               <div aria-live="polite">
                 {submitStatus === 'success' && (
-                  <p className="flex items-start gap-3 rounded-2xl bg-tag-green/10 px-4 py-3 text-[0.9375rem] font-medium text-[#0F5A2E]">
+                  <p className="enter-status flex items-start gap-3 rounded-2xl bg-tag-green/10 px-4 py-3 text-[0.9375rem] font-medium text-[#0F5A2E]">
                     <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                     {t('contact.success_msg')}
                   </p>
                 )}
                 {submitStatus === 'error' && (
-                  <p role="alert" className="flex items-start gap-3 rounded-2xl bg-fire/10 px-4 py-3 text-[0.9375rem] font-medium text-fire-dark">
+                  <p role="alert" className="enter-status flex items-start gap-3 rounded-2xl bg-fire/10 px-4 py-3 text-[0.9375rem] font-medium text-fire-dark">
                     <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                     {t('contact.error_msg')}
                   </p>

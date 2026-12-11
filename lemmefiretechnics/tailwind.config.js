@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 // Design tokens: "Le Tableau de Garde", the fire-station duty board (see DESIGN.md).
 export default {
+  // hover: utilities only on devices that really hover (no sticky hover after a tap on phones).
+  future: { hoverOnlyWhenSupported: true },
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {

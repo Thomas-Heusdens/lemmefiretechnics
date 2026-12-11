@@ -123,6 +123,8 @@ export default function Gallery() {
   const rows = getGalleryRows();
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [filter, setFilter] = useState<string>('all');
+  // The grid fades when the visitor changes the filter, not on page load.
+  const [filterChanged, setFilterChanged] = useState(false);
 
   const getContent = (obj: any, field: string) => {
     if (!obj) return '';
@@ -222,7 +224,10 @@ export default function Gallery() {
               key={cat.id}
               type="button"
               aria-pressed={filter === cat.id}
-              onClick={() => setFilter(cat.id)}
+              onClick={() => {
+                setFilter(cat.id);
+                setFilterChanged(true);
+              }}
               className={`tag font-display text-[1.0625rem] px-3.5 py-2 ${
                 filter === cat.id ? 'bg-fire text-white' : 'tag-white'
               }`}
@@ -233,13 +238,13 @@ export default function Gallery() {
         </div>
 
         {/* GRID: prints with their caption */}
-        <ul className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
+        <ul key={filter} data-reveal-stagger className={`${filterChanged ? 'enter-fade ' : ''}mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8`}>
           {filteredImages.map((image) => (
             <li key={image.id}>
               <button
                 type="button"
                 onClick={() => setSelectedImage(image)}
-                className="print group block w-full text-left transition-transform duration-200 hover:-translate-y-0.5"
+                className="print group block w-full text-left transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <img
                   {...responsiveImage(image.url, GRID_SIZES)}
@@ -265,11 +270,11 @@ export default function Gallery() {
           role="dialog"
           aria-modal="true"
           aria-label={selectedImage.title}
-          className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-ink/90"
+          className="enter-backdrop fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-ink/90"
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="relative w-full max-w-6xl max-h-[92vh] flex flex-col md:flex-row bg-board rounded-[1.5rem] overflow-hidden"
+            className="enter-dialog relative w-full max-w-6xl max-h-[92vh] flex flex-col md:flex-row bg-board rounded-[1.5rem] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex-1 min-h-0 flex items-center justify-center bg-ink">

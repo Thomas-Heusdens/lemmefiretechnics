@@ -130,7 +130,7 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
         </div>
 
         {/* WHO, PRACTICAL, LAW */}
-        <div className={`mt-14 md:mt-20 grid gap-5 md:gap-6 ${legal ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
+        <div data-reveal-stagger className={`mt-14 md:mt-20 grid gap-5 md:gap-6 ${legal ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
           {audience && (
             <section className="panel panel-white p-6 sm:p-8">
               <h2 className="font-display text-ink text-[clamp(1.75rem,2.6vw,2.25rem)]">{L.audience}</h2>
@@ -186,8 +186,8 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
         {/* LEVELS */}
         {levels.length > 0 && (
           <section className="mt-16 md:mt-24">
-            <h2 className="font-display text-ink text-[clamp(2.5rem,5.5vw,4.25rem)]">{t('formation_detail.levels_title')}</h2>
-            <ol className={`mt-8 grid md:grid-cols-2 gap-5 md:gap-6 ${levels.length % 3 === 0 ? 'lg:grid-cols-3' : ''}`}>
+            <h2 data-reveal className="font-display text-ink text-[clamp(2.5rem,5.5vw,4.25rem)]">{t('formation_detail.levels_title')}</h2>
+            <ol data-reveal-stagger className={`mt-8 grid md:grid-cols-2 gap-5 md:gap-6 ${levels.length % 3 === 0 ? 'lg:grid-cols-3' : ''}`}>
               {levels.map((level) => {
                 const levelName = localized(level, 'name', lang) as string;
                 const href = to(`/formation/${formation.slug}/level/${level.display_order}`);
@@ -245,7 +245,7 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
           </section>
         )}
 
-        <div className="mt-14 md:mt-20 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+        <div data-reveal className="mt-14 md:mt-20 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
           <span className="relative self-start">
             <Link to={to('/contact')} className="btn btn-fire min-h-[3.5rem] px-7 text-lg">
               {t('formation_detail.contact_us')}

@@ -45,7 +45,7 @@ export default function FormationsList({ category }: FormationsListProps) {
         </p>
 
         {list.length > 0 ? (
-          <div className="mt-12 md:mt-16 grid gap-5 md:gap-6">
+          <div data-reveal-stagger className="mt-12 md:mt-16 grid gap-5 md:gap-6">
             {list.map((formation, i) => {
               const name = localized(formation, 'name', lang) as string;
               const levels = getFormationDetail(formation.slug).levels;
@@ -119,7 +119,7 @@ export default function FormationsList({ category }: FormationsListProps) {
             })}
           </div>
         ) : (
-          <div className="panel panel-white mt-12 p-8 sm:p-12">
+          <div data-reveal className="panel panel-white mt-12 p-8 sm:p-12">
             <p className="text-lg text-ink-2">{t('formations_list.no_formations')}</p>
             <Link to={to('/')} className="btn btn-line mt-6">
               {t('formations_list.back_home')}
@@ -127,7 +127,7 @@ export default function FormationsList({ category }: FormationsListProps) {
           </div>
         )}
 
-        <div className="mt-14 md:mt-20 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+        <div data-reveal className="mt-14 md:mt-20 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
           <Link to={to('/contact')} className="btn btn-fire min-h-[3.5rem] px-7 text-lg self-start">
             {t('hero.cta_contact')}
             <ArrowRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />

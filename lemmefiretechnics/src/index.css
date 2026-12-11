@@ -26,6 +26,11 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* One motion vocabulary for the whole site. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
   html {
     background: #f2f1ec;
     color: #111111;
@@ -76,6 +81,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
@@ -153,19 +159,23 @@
 
   /* Photo that zooms a little when its card is hovered. */
   .zoom-img {
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.6s var(--ease-out);
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .group:hover .zoom-img {
-      transform: scale(1.04);
+      transform: scale(1.03);
     }
   }
 
   /* Cards that lift on hover (links only). */
   .lift {
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
   }
-  @media (hover: hover) {
+  .lift:active {
+    transform: scale(0.99);
+    transition-duration: 0.1s;
+  }
+  @media (hover: hover) and (pointer: fine) {
     .lift:hover {
       transform: translateY(-2px);
       box-shadow: 0 1px 2px rgba(17, 17, 17, 0.06), 0 30px 50px -28px rgba(17, 17, 17, 0.45);
@@ -176,9 +186,14 @@
   .tag {
     border-radius: 0.6rem;
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.12);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
   }
-  @media (hover: hover) {
+  a.tag:active,
+  button.tag:active {
+    transform: scale(0.98);
+    transition-duration: 0.1s;
+  }
+  @media (hover: hover) and (pointer: fine) {
     a.tag:hover,
     button.tag:hover {
       transform: translateY(-2px);
@@ -229,10 +244,10 @@
     letter-spacing: 0.02em;
     font-size: 1.0625rem;
     line-height: 1.1;
-    transition: background-color 0.15s ease-out, color 0.15s ease-out, box-shadow 0.15s ease-out, transform 0.1s ease-out;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.16s var(--ease-out);
   }
   .btn:active {
-    transform: translateY(1px);
+    transform: scale(0.97);
   }
   .btn:disabled {
     cursor: not-allowed;
@@ -310,7 +325,7 @@
   .marker {
     overflow: visible;
     clip-path: inset(-20% -5% -20% -5%);
-    transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    transition: clip-path 0.85s var(--ease-out) 0.1s;
   }
   .marker[data-armed] {
     clip-path: inset(-20% 105% -20% -5%);
@@ -319,4 +334,97 @@
   .marker[data-armed][data-shape='arrow'] {
     clip-path: inset(-20% -5% -20% 105%);
   }
+  /* Hero strokes: drawn once on first paint (pure CSS, so the prerendered page never flashes). */
+  .marker[data-intro] {
+    animation: marker-draw 0.7s var(--ease-out) 0.35s both;
+  }
+  .marker[data-intro][data-shape='arrow'] {
+    animation-name: marker-draw-back;
+    animation-delay: 0.9s;
+    animation-duration: 0.5s;
+  }
+
+  /* Scroll reveal (src/lib/reveal.ts): armed blocks wait below the fold, then rise in. */
+  [data-rv='armed'] {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  [data-rv='in'] {
+    transition:
+      opacity 0.6s ease var(--rv-delay, 0ms),
+      transform 0.8s var(--ease-out) var(--rv-delay, 0ms);
+  }
+
+  /* Hero, first load only: the photo settles into its frame and David's card lands on it. */
+  .intro-settle {
+    animation: settle 1.4s var(--ease-out) both;
+  }
+  .intro-card {
+    animation: card-in 0.7s var(--ease-out) 0.45s both;
+  }
+
+  /* Entrances. Exits are instant: the user asked it to go, it goes. */
+  .enter-pop {
+    transform-origin: top left;
+    animation: pop-in 0.15s var(--ease-out);
+  }
+  .enter-menu {
+    animation: menu-in 0.18s var(--ease-out);
+  }
+  /* Content swapped in place (carousel photo, gallery filter, certificate view). */
+  .enter-fade {
+    animation: fade-in 0.22s ease;
+  }
+  /* Form result: the message rises in, the success tick lands a beat later. */
+  .enter-status {
+    animation: rise-in 0.3s var(--ease-out);
+  }
+  .enter-status > svg {
+    animation: icon-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both;
+  }
+  .enter-backdrop {
+    animation: fade-in 0.2s ease;
+  }
+  .enter-dialog {
+    animation: dialog-in 0.26s var(--ease-out);
+  }
+  .enter-toast {
+    animation: rise-in 0.4s var(--ease-out) 0.6s both;
+  }
+  details[open] > .faq-answer {
+    animation: rise-in 0.24s var(--ease-out);
+  }
+}
+
+@keyframes marker-draw {
+  from { clip-path: inset(-20% 105% -20% -5%); }
+  to { clip-path: inset(-20% -5% -20% -5%); }
+}
+@keyframes marker-draw-back {
+  from { clip-path: inset(-20% -5% -20% 105%); }
+  to { clip-path: inset(-20% -5% -20% -5%); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-2px) scale(0.98); }
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes settle {
+  from { transform: scale(1.06); }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes icon-pop {
+  from { opacity: 0; transform: scale(0.6); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
 }

@@ -226,6 +226,18 @@ Generous and round: 28px on slabs (22px on phones), 16px on cards and inner tile
 ### Marker strokes (signature)
 - Red hand-drawn SVG strokes (underline, loop, arrow) drawn in with a clip-path wipe when they scroll into view. At most one per section heading or call to action.
 
+## Motion
+
+One curve for everything: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` (src/index.css). Only `transform` and `opacity` move. Reduced motion: no reveals, no delays.
+
+- **Scroll reveal** (src/lib/reveal.ts): `data-reveal` on a block, or `data-reveal-stagger` on a container whose children reveal one by one. Blocks rise 32px and fade in (0.8s); blocks entering together cascade 70ms apart in reading order. Only blocks below the fold are hidden, after load: the prerendered HTML never hides anything. Never nest a revealed block inside another.
+- **Hero, first load only:** the photo settles from 106% (1.4s), David's card lands (0.7s, 0.45s delay), the red underline and arrow draw themselves. The hero text never animates.
+- **Marker strokes** below the fold draw in once when they scroll into view.
+- **Entrances:** dropdown 150ms, mobile menu 180ms, modals 260ms (scale from 0.96), cookie banner 0.4s after 0.6s, FAQ answers 240ms, form result 300ms with the tick popping in. Exits are instant.
+- **Swaps** (level photos, gallery filter, certificate view): 220ms fade, only after the visitor's click.
+- **Press:** buttons scale to 0.97, tags 0.98, card links 0.99. Hover lifts are 2px, only on devices with a mouse.
+- **Not animated:** page changes, the language switch, the hero text, the 20+/500+/10+ figures, starting a video.
+
 ## Do's and Don'ts
 
 ### Do:

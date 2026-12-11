@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -8,12 +8,21 @@ import BrevetsModal from './BrevetsModal';
 import Marker from './board/Marker';
 import { WRAP, Underlined } from './board/board';
 
+// The hero strokes draw themselves on the first page load only, not each time the visitor
+// comes back to the home page. The server never runs effects, so it always renders them
+// drawing, which matches the first client render.
+let heroStrokesDrawn = false;
+
 // First view of the home page: the top of the duty board. Headline and the contact action on the
 // left; David's photo pinned on the right with his crew tag.
 export default function Hero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t } = useTranslation();
   const { to } = useLocale();
+  const [intro] = useState(() => !heroStrokesDrawn);
+  useEffect(() => {
+    heroStrokesDrawn = true;
+  }, []);
 
   return (
     <section className="relative pt-24 md:pt-32">
@@ -22,7 +31,7 @@ export default function Hero() {
         <div className="lg:col-span-7">
           <h1 className="font-display text-ink text-[clamp(2.9rem,7.4vw,5.9rem)]">
             <span className="block">{t('hero.title_start')}</span>{' '}
-            <Underlined text={t('hero.title_end')} width={5} />
+            <Underlined text={t('hero.title_end')} width={5} intro={intro} />
           </h1>
 
           <p className="mt-8 md:mt-10 text-lg md:text-xl leading-relaxed text-ink-2 max-w-[48ch]">
@@ -40,7 +49,7 @@ export default function Hero() {
           </div>
 
           <p className="mt-4 ml-2 flex items-start gap-2 text-fire font-display text-[1.5rem] leading-tight">
-            <Marker shape="arrow" width={3} className="w-12 h-8 shrink-0 -mt-1" />
+            <Marker shape="arrow" width={3} intro={intro} className="w-12 h-8 shrink-0 -mt-1" />
             <span className="pt-2">{t('hero.note')}</span>
           </p>
         </div>
@@ -55,14 +64,14 @@ export default function Hero() {
                 alt={t('hero.photo_alt')}
                 width={1067}
                 height={1600}
-                className="block w-full aspect-[4/5] object-cover object-[50%_25%]"
+                className={`${intro ? 'intro-settle ' : ''}block w-full aspect-[4/5] object-cover object-[50%_25%]`}
                 onContextMenu={(e) => e.preventDefault()}
                 onDragStart={(e) => e.preventDefault()}
               />
             </figure>
 
             {/* Crew tag */}
-            <div className="panel panel-white !rounded-[1.25rem] relative -mt-14 ml-4 mr-6 sm:-ml-6 sm:mr-10 p-4 sm:p-5">
+            <div className={`${intro ? 'intro-card ' : ''}panel panel-white !rounded-[1.25rem] relative -mt-14 ml-4 mr-6 sm:-ml-6 sm:mr-10 p-4 sm:p-5`}>
               <p className="font-display text-[2rem]">David Leemans</p>
               <p className="mt-1.5 text-[0.9375rem] leading-snug text-ink-2">{t('hero.badge')}</p>
               <dl className="mt-4 grid grid-cols-3 gap-2">

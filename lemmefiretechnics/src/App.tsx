@@ -21,6 +21,7 @@ import FormationDetail from './components/FormationDetail';
 import LevelDetail from './components/LevelDetail';
 import Formations from './components/Formations';
 import { formationTone } from './components/board/board';
+import { useReveal } from './lib/reveal';
 
 // --- HOME COMPONENT ---
 function Home() {
@@ -136,6 +137,9 @@ function App() {
       window.scrollTo(0, 0);
     }
   }, [location.pathname, location.hash]);
+
+  // Scroll reveal for the page's blocks (runs after the scroll above).
+  useReveal(location.pathname);
 
   return (
     <div className="min-h-screen bg-board text-ink flex flex-col">

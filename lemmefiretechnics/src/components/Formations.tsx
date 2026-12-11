@@ -34,7 +34,7 @@ const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
           lead={t('home_formations.subtitle')}
         />
 
-        <div className="mt-10 md:mt-14 grid lg:grid-cols-2 gap-5 lg:gap-6">
+        <div data-reveal-stagger className="mt-10 md:mt-14 grid lg:grid-cols-2 gap-5 lg:gap-6">
           {COLUMNS.map((col) => {
             const courses = all
               .filter((f) => f.category === col.category)
@@ -94,7 +94,7 @@ const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
                               </span>
                             </span>
                             <ArrowUpRight
-                              className="w-6 h-6 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              className="w-6 h-6 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                               strokeWidth={2.5}
                               aria-hidden="true"
                             />

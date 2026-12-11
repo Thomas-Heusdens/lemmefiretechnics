@@ -26,7 +26,7 @@ export default function WhatWeDo() {
         <SectionHead title={`${t('what_we_do.title_start')} ${t('what_we_do.title_end')}`} lead={t('what_we_do.intro')} />
 
         {/* Bento: David on the left, three blocks of colour on the right */}
-        <div className="mt-10 md:mt-14 grid gap-4 md:gap-5 md:grid-cols-2 lg:grid-cols-12">
+        <div data-reveal-stagger className="mt-10 md:mt-14 grid gap-4 md:gap-5 md:grid-cols-2 lg:grid-cols-12">
           <figure className="panel relative md:col-span-2 lg:col-span-5 lg:row-span-2 min-h-[22rem] bg-ink">
             <img
               {...responsiveImage('/david/david_spa.jpeg', '(min-width: 1024px) 40vw, 100vw')}
@@ -64,7 +64,7 @@ export default function WhatWeDo() {
         </div>
 
         {/* China */}
-        <div className="panel panel-ink mt-4 md:mt-5 grid lg:grid-cols-12 gap-10 lg:gap-12 p-7 sm:p-10 lg:p-14">
+        <div data-reveal className="panel panel-ink mt-4 md:mt-5 grid lg:grid-cols-12 gap-10 lg:gap-12 p-7 sm:p-10 lg:p-14">
           <div className="lg:col-span-5 flex flex-col">
             <h3 className="font-display text-[clamp(2.2rem,4.4vw,3.5rem)]">
               {t('what_we_do.china_title_prefix')} <Underlined text={t('what_we_do.china_title_suffix')} width={4} />

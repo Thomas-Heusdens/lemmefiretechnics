@@ -133,14 +133,14 @@ export default function Navigation() {
                   className="p-1 text-ink-2 hover:text-ink"
                 >
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${isFormationOpen ? 'rotate-180' : ''}`}
+                    className={`w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${isFormationOpen ? 'rotate-180' : ''}`}
                     strokeWidth={2.5}
                   />
                 </button>
               </div>
 
               {isFormationOpen && (
-                <div className="absolute top-full left-0 pt-3 w-60">
+                <div className="enter-pop absolute top-full left-0 pt-3 w-60">
                   <div className="panel panel-white !rounded-2xl p-2 space-y-2">
                     <Link
                       to={to('/formations/civilian')}
@@ -192,7 +192,7 @@ export default function Navigation() {
       {/* MOBILE MENU: big blocks, one per destination */}
       {isMobileMenuOpen && (
         <div className="lg:hidden bg-board h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
-          <div className={`${WRAP} py-5 grid gap-2.5`}>
+          <div className={`${WRAP} enter-menu py-5 grid gap-2.5`}>
             <Link to={to('/')} onClick={closeMenus} className="panel panel-white !rounded-2xl block font-display text-[2.25rem] px-5 py-4 text-ink">
               {t('nav.home')}
             </Link>
