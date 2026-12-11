@@ -11,6 +11,7 @@ import Hero from './components/Hero';
 import WhatWeDo from './components/WhatWeDo';
 import Contact from './components/Contact';
 import Faq from './components/Faq';
+import { listenForClicks, trackPageType } from './lib/analytics';
 import FireGuide from './components/FireGuide';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
@@ -129,6 +130,10 @@ function App() {
   useEffect(() => {
     if (i18n.language !== lang) i18n.changeLanguage(lang);
   }, [lang, i18n]);
+
+  // Analytics events (src/lib/analytics.ts): email and contact clicks, course and level views.
+  useEffect(() => listenForClicks(), []);
+  useEffect(() => trackPageType(location.pathname), [location.pathname]);
 
   useEffect(() => {
     const page = stripLang(location.pathname);

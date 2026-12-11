@@ -5,6 +5,7 @@ import { FAQ } from '../data/faq';
 import { FACTS } from '../data/facts';
 import { useLocale } from '../lib/locale';
 import { WRAP } from './board/board';
+import { track } from '../lib/analytics';
 
 /** Questions under the contact form: the title stays in view on the left, the answers open on the right. */
 export default function Faq() {
@@ -61,7 +62,11 @@ export default function Faq() {
 
         <div data-reveal-stagger className="lg:col-span-8 grid gap-3">
           {faq.items.map((item) => (
-            <details key={item.q} className="group panel panel-white !rounded-2xl">
+            <details
+              key={item.q}
+              className="group panel panel-white !rounded-2xl"
+              onToggle={(e) => e.currentTarget.open && track('faq_open', { question: item.q.slice(0, 100), lang })}
+            >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-5 sm:px-7 sm:py-6 [&::-webkit-details-marker]:hidden">
                 <h3 className="text-[1.125rem] sm:text-xl font-semibold leading-snug text-ink [text-wrap:pretty]">{item.q}</h3>
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-board text-ink transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-open:rotate-45 group-open:bg-ink group-open:text-white">

@@ -7,6 +7,7 @@ import { localized, useLocale, type Lang } from '../lib/locale';
 import { useTranslation } from 'react-i18next'; // Import hook
 import { responsiveImage } from '../lib/images';
 import { SectionHead, WRAP } from './board/board';
+import { track } from '../lib/analytics';
 
 interface FormationOption {
   id: string;
@@ -92,10 +93,18 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
     try {
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
       setSubmitStatus('success');
+      // The request that matters most: mark generate_lead as a key event in GA4.
+      track('generate_lead', {
+        form: 'contact',
+        program: formData.program,
+        course: formData.specific_formation || undefined,
+        lang: currentLang,
+      });
       setFormData({ name: '', email: '', phone: '', program: '', specific_formation: '', message: '' });
     } catch (error) {
       console.error('EmailJS Error:', error);
       setSubmitStatus('error');
+      track('form_error', { form: 'contact' });
     } finally {
       setIsSubmitting(false);
     }
