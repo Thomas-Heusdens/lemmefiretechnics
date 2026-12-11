@@ -36,7 +36,7 @@ export default function WhatWeDo() {
               {...noSave}
             />
             <figcaption className="absolute left-4 bottom-4 sm:left-5 sm:bottom-5">
-              <span className="chip bg-white text-ink shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)]">David Leemans</span>
+              <span className="chip bg-white text-ink shadow-[0_2px_8px_-2px_rgba(0,0,0,0.3)]">David Leemans</span>
             </figcaption>
           </figure>
 
@@ -52,7 +52,7 @@ export default function WhatWeDo() {
               {t('what_we_do.card_qualification_text_2')}
             </p>
             <button type="button" onClick={() => setIsModalOpen(true)} className="btn btn-ink mt-7 self-start">
-              <BadgeCheck className="w-5 h-5" strokeWidth={2.25} aria-hidden="true" />
+              <BadgeCheck className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
               {t('hero.stat_brevets')}
             </button>
           </div>
@@ -73,8 +73,8 @@ export default function WhatWeDo() {
               <p>{t('what_we_do.china_text_1')}</p>
               <p>{t('what_we_do.china_text_2')}</p>
             </div>
-            <div className="mt-8 rounded-2xl bg-tag-yellow text-ink px-6 py-5 -rotate-1 self-start max-w-md shadow-[0_18px_30px_-18px_rgba(0,0,0,0.8)]">
-              <h4 className="font-display text-[1.45rem]">{t('what_we_do.china_card_title')}</h4>
+            <div className="mt-8 rounded-2xl bg-tag-yellow text-ink px-6 py-5 self-start max-w-md">
+              <h4 className="font-display text-[1.5rem]">{t('what_we_do.china_card_title')}</h4>
               <p className="mt-2 leading-relaxed text-ink-2">{t('what_we_do.china_card_text')}</p>
             </div>
           </div>

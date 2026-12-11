@@ -44,18 +44,6 @@ export function SectionHead({
   );
 }
 
-/** Two round magnets on the top edge of a print or a note. */
-export function Magnets({ single = false }: { single?: boolean }) {
-  return single ? (
-    <span className="magnet -top-2 left-1/2 -translate-x-1/2" aria-hidden="true" />
-  ) : (
-    <>
-      <span className="magnet -top-2 left-6" aria-hidden="true" />
-      <span className="magnet -top-2 right-6" aria-hidden="true" />
-    </>
-  );
-}
-
 /** Page wrapper below the fixed header. */
 export function Page({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`pt-24 md:pt-32 pb-20 md:pb-28 ${className}`}>{children}</div>;

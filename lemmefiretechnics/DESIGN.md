@@ -42,10 +42,9 @@ typography:
     lineHeight: 1.625
   label:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 700
-    letterSpacing: "0.04em"
-    fontVariation: "'wdth' 75"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.3
 rounded:
   panel: "28px"
   card: "16px"
@@ -156,7 +155,8 @@ The palette is the station's own. Colour fills whole slabs, not borders.
 - **Headline** (same face): section H2s, clamp 2.75rem to 5.75rem, ink on light, white on black; the lead paragraph sits to its right from 1024px.
 - **Title** (same face, 1.4rem to 3.75rem): tile and card headings, course names, titles set on photos.
 - **Body** (400, 17px, line-height 1.625, max about 65ch).
-- **Label** (700, width 75%, uppercase, 0.875rem, tracking 0.04em): form labels, stat labels, button text.
+- **Label** (600, normal width, sentence case, 0.9375rem, no tracking): form labels and fact labels (contact details, "En bref", course and level facts). Button text keeps the condensed caps.
+- **Size scale:** 0.8125, 0.9375, 1.0625 (body), 1.125 (leads), 1.25, 1.5, 2 and 2.25rem, plus the display clamps. No other one-off sizes.
 - **FAQ questions** (600, 18 to 20px, sentence case).
 
 ### Named Rules
@@ -178,20 +178,20 @@ Max width 80rem with 20px gutters on phones, 32px on small tablets, 40px on desk
 
 ## Elevation & Depth
 
-Mostly flat colour. White slabs and cards carry one soft shadow so they lift off the enamel; black, yellow and green slabs are flat. Links that are cards lift 4px on hover with a deeper shadow. Photos inside cards zoom 4% on hover.
+Mostly flat colour. White slabs and cards carry one soft shadow so they lift off the enamel; black, yellow and green slabs are flat. Links that are cards lift 2px on hover with a deeper shadow. Photos inside cards zoom 4% on hover.
 
 ### Shadow Vocabulary
 - **Slab** (`0 1px 2px rgba(17,17,17,.06), 0 22px 44px -28px rgba(17,17,17,.32)`): white panels and cards.
 - **Lift** (`0 1px 2px rgba(17,17,17,.06), 0 30px 50px -28px rgba(17,17,17,.45)`): hovered card links.
 - **Tag edge** (`0 1px 0 rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.12)`): course tags.
-- **Print** (`0 1px 2px rgba(0,0,0,.16), 0 12px 24px -10px rgba(0,0,0,.35)`): the hero photo print and video cards.
+- **Print** (`0 1px 2px rgba(0,0,0,.16), 0 12px 24px -10px rgba(0,0,0,.35)`): video cards and gallery prints.
 
 ### Named Rules
 **The Soft Depth Rule.** Shadows always have an offset and a blur. No glow, no zero-blur block shadow.
 
 ## Shapes
 
-Generous and round: 28px on slabs (22px on phones), 16px on cards and inner tiles, 10px on tags, 14px on fields, full pills on buttons, chips and the language switch. Round icon buttons (close, carousel arrows, FAQ toggle). The hero photo keeps its white print border (12px radius) and magnets as the one nod to the old board.
+Generous and round: 28px on slabs (22px on phones), 16px on cards and inner tiles, 10px on tags, 14px on fields, full pills on buttons, chips and the language switch. Round icon buttons (close, carousel arrows, FAQ toggle). The hero photo is a plain rounded slab with David's card overlapping its bottom edge. Nothing is tilted: no magnets, no rotated notes or cards; the red marker strokes are the only hand-made touch.
 
 ## Components
 
@@ -211,7 +211,7 @@ Generous and round: 28px on slabs (22px on phones), 16px on cards and inner tile
 - Never nest a slab in a slab; inner tiles use 16px radius and a tint (white at 8% on black, enamel on white).
 
 ### Inputs
-- White, 2px aluminium-edge border (#8A8F94), 14px radius; ink border on hover; ink border plus a 3px red outline on focus. Condensed uppercase label above.
+- White, 2px aluminium-edge border (#8A8F94), 14px radius; ink border on hover; ink border plus a 3px red outline on focus. Sentence-case label above (600).
 
 ### FAQ
 - Native `details` cards (white, 16px radius). A round plus button turns 45 degrees and fills ink when open.
@@ -233,9 +233,11 @@ Generous and round: 28px on slabs (22px on phones), 16px on cards and inner tile
 - **Do** vary tile sizes in bento grids and lead with a real photo.
 - **Do** keep red for one action per view.
 - **Do** use the tag colour of the course (yellow, green, black) wherever that course appears.
+- **Do** keep Lucide icons at one stroke (2.5): 16px inline, 20px in buttons, 24px for controls.
 
 ### Don't:
 - **Don't** use ruled lines (border dividers, column rules) as structure.
 - **Don't** put tape strips, eyebrows or kickers above headings.
 - **Don't** build a section from same-size icon cards, or nest slabs.
 - **Don't** add a fourth tag colour, gradient text, glass or glow.
+- **Don't** tilt cards, notes or photos, or bring back magnets: the marker stroke is the one signature.

@@ -103,7 +103,7 @@ export default function Navigation() {
               height={44}
               className="w-9 h-9 md:w-11 md:h-11 object-contain shrink-0"
             />
-            <span className="font-display text-ink text-[1.1rem] sm:text-[1.3rem] md:text-[1.6rem] leading-[0.88]">
+            <span className="font-display text-ink text-[1.0625rem] sm:text-[1.25rem] md:text-[1.5rem] leading-[0.88]">
               <span className="block sm:inline">Lemme Fire</span> <span className="block sm:inline">Technics</span>
             </span>
           </Link>
@@ -183,7 +183,7 @@ export default function Navigation() {
               aria-label={t('nav.menu')}
               className="w-11 h-11 flex items-center justify-center text-ink"
             >
-              {isMobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>

@@ -32,7 +32,7 @@
     "cta_formations": "Bekijk opleidingen",
     "cta_contact": "Neem contact op",
     "stat_experience": "Ervaring",
-    "stat_students": "Studenten",
+    "stat_students": "Opgeleide mensen",
     "stat_brevets": "Brevetten",
     "note": "Op locatie, in het NL, FR of EN",
     "photo_alt": "David Leemans, beroepsbrandweerman, in interventiekledij"
@@ -88,7 +88,7 @@
     "phone_label": "Telefoon",
     "location_label": "Opleidingslocatie",
     "location_value": "Bij mij of bij u op kantoor",
-    "form_name": "Volledige Naam",
+    "form_name": "Volledige naam",
     "placeholder_name": "Jan Janssen",
     "form_email": "E-mail",
     "form_phone": "Telefoon",

@@ -40,14 +40,14 @@ export default function Faq() {
             </h2>
             <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-ink-2">{faq.lead}</p>
             <a href="mailto:david.leemans@fire.brussels" className="btn btn-line mt-7">
-              <Mail className="w-5 h-5" strokeWidth={2.25} aria-hidden="true" />
+              <Mail className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
               {faq.other}
             </a>
 
             {/* Key facts, easy to quote */}
             <div className="panel panel-ink mt-8 p-5 sm:p-6">
-              <h3 className="font-display text-[1.6rem] text-tag-yellow">{facts.title}</h3>
-              <dl className="mt-3 grid gap-2.5 text-[0.95rem]">
+              <h3 className="font-display text-[1.5rem] text-tag-yellow">{facts.title}</h3>
+              <dl className="mt-3 grid gap-2.5 text-[0.9375rem]">
                 {facts.rows.map(([k, v]) => (
                   <div key={k}>
                     <dt className="label text-white/60 !mb-0.5">{k}</dt>

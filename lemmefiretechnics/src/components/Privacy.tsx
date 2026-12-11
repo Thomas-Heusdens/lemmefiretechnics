@@ -42,7 +42,7 @@ export default function Privacy() {
 
           {page.sections.map((section) => (
             <section key={section.title} className="panel panel-white mt-5 p-6 sm:p-9">
-              <h2 className="font-display text-ink text-[1.75rem] md:text-[2rem]">{section.title}</h2>
+              <h2 className="font-display text-ink text-[1.5rem] md:text-[2rem]">{section.title}</h2>
               <div className="mt-4 space-y-4 text-[1.0625rem] text-ink-2 leading-relaxed">
                 {section.blocks.map((block, i) =>
                   typeof block === 'string' ? (

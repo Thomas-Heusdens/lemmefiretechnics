@@ -83,13 +83,13 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
             <button
               type="button"
               onClick={() => setSelectedPdf(null)}
-              className="inline-flex items-center gap-2 font-display text-[1.1rem] text-ink hover:text-fire min-h-[2.75rem]"
+              className="inline-flex items-center gap-2 font-display text-[1.0625rem] text-ink hover:text-fire min-h-[2.75rem]"
             >
               <ArrowLeft className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
               {t('brevets.back')}
             </button>
           ) : (
-            <h3 id="brevets-title" className="font-display text-ink text-[1.6rem] md:text-[2rem]">
+            <h3 id="brevets-title" className="font-display text-ink text-[1.5rem] md:text-[2rem]">
               {t('brevets.my_certifications')}
             </h3>
           )}
@@ -108,7 +108,7 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
           {selectedPdf ? (
             <div className="w-full h-full flex flex-col">
               <div className="px-4 md:px-6 py-3 bg-board-deep flex justify-between items-center gap-4 text-sm">
-                <span className="font-display text-[1.1rem] text-ink truncate">{getContent(selectedPdf, 'name')}</span>
+                <span className="font-display text-[1.0625rem] text-ink truncate">{getContent(selectedPdf, 'name')}</span>
                 <a
                   href={selectedPdf.pdf_url}
                   download
@@ -129,7 +129,7 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
               <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                 {Object.entries(groupedBrevets).map(([category, items]) => (
                   <div key={category}>
-                    <h4 className="font-display text-ink text-[1.6rem]">{category}</h4>
+                    <h4 className="font-display text-ink text-[1.5rem]">{category}</h4>
                     <ul className="mt-3 grid gap-2">
                       {items.map((brevet) => (
                         <li key={brevet.id}>
@@ -138,7 +138,7 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
                             onClick={() => setSelectedPdf(brevet)}
                             className="w-full group flex items-start gap-3 rounded-2xl bg-white px-4 py-3.5 text-left lift"
                           >
-                            <FileText className="w-5 h-5 text-ink mt-0.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                            <FileText className="w-5 h-5 text-ink mt-0.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                             <span>
                               <span className="block font-semibold text-ink group-hover:underline">{getContent(brevet, 'name')}</span>
                               <span className="block text-sm text-ink-2 mt-0.5 line-clamp-2">
@@ -154,7 +154,7 @@ export default function BrevetsModal({ isOpen, onClose }: BrevetsModalProps) {
               </div>
 
               <div className="mt-12 max-w-xl rounded-2xl bg-tag-yellow px-6 py-5">
-                <h4 className="font-display text-[1.3rem] text-ink">{t('brevets.authenticity_title')}</h4>
+                <h4 className="font-display text-[1.25rem] text-ink">{t('brevets.authenticity_title')}</h4>
                 <p className="mt-2 text-sm text-ink-2">{t('brevets.authenticity_text')}</p>
               </div>
             </div>

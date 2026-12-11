@@ -76,9 +76,9 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
       <div className={WRAP}>
         <Link
           to={to(`/formations/${formation.category}`)}
-          className="inline-flex items-center gap-2 font-display text-[1.05rem] text-ink-2 hover:text-ink"
+          className="inline-flex items-center gap-2 font-display text-[1.0625rem] text-ink-2 hover:text-ink"
         >
-          <ArrowLeft className="w-4 h-4" strokeWidth={2.75} aria-hidden="true" />
+          <ArrowLeft className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
           {t('formation_detail.back_formations')}
         </Link>
 
@@ -91,14 +91,14 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
             <p className="mt-7 text-lg md:text-xl leading-relaxed text-ink-2 max-w-[54ch]">{description}</p>
             <Link
               to={to(`/formations/${formation.category}`)}
-              className={`tag ${toneClass[tone]} inline-block mt-6 font-display text-[1rem] rounded-full px-4 py-1.5`}
+              className={`tag ${toneClass[tone]} inline-block mt-6 font-display text-[0.9375rem] rounded-full px-4 py-1.5`}
             >
               {firefighter ? t('nav.firefighters') : t('nav.civilians')}
             </Link>
 
             {brevet && (
               <button type="button" onClick={() => setIsModalOpen(true)} className="mt-8 flex items-start gap-3 rounded-2xl bg-white px-5 py-4 text-left group lift shadow-[0_1px_2px_rgba(17,17,17,0.06),0_16px_32px_-22px_rgba(17,17,17,0.35)]">
-                <BadgeCheck className="w-7 h-7 shrink-0 text-ink" strokeWidth={2} aria-hidden="true" />
+                <BadgeCheck className="w-6 h-6 shrink-0 text-ink" strokeWidth={2.5} aria-hidden="true" />
                 <span>
                   <span className="block label mb-0.5 text-ink-2">{t('formation_detail.brevet_required')}</span>
                   <span className="block text-lg font-semibold text-ink underline decoration-2 underline-offset-[0.2em] group-hover:text-fire">
@@ -112,7 +112,7 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
             )}
 
             {firefighter && (
-              <p className="mt-8 max-w-[54ch] rounded-2xl bg-tag-yellow px-5 py-4 text-ink font-medium -rotate-[0.6deg]">
+              <p className="mt-8 max-w-[54ch] rounded-2xl bg-tag-yellow px-5 py-4 text-ink font-medium">
                 {t('formation_detail.firefighter_disclaimer')}
               </p>
             )}
@@ -210,7 +210,7 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
                         </Link>
                       </h3>
                       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <span className={`tag ${toneClass[tone]} font-display text-[0.95rem] rounded-full px-3 py-1`}>
+                        <span className={`tag ${toneClass[tone]} font-display text-[0.9375rem] rounded-full px-3 py-1`}>
                           {t('formation_detail.module')} <span className="tnum">{level.display_order}</span>
                         </span>
                         {!firefighter && (
@@ -226,7 +226,7 @@ export default function FormationDetail({ formationId }: FormationDetailProps) {
                       {((localized(level, 'competencies', lang) as string[]) || []).length > 0 && (
                         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={L.topics}>
                           {(localized(level, 'competencies', lang) as string[]).map((c) => (
-                            <li key={c} className="chip bg-board text-ink text-[0.875rem]">
+                            <li key={c} className="chip bg-board text-ink text-[0.8125rem]">
                               {c}
                             </li>
                           ))}

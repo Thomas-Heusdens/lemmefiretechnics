@@ -50,7 +50,7 @@ export default function VideoCard({ url, title, className = '' }: { url: string;
           </button>
         )}
       </div>
-      <figcaption className="pt-2.5 pb-1 px-0.5 font-display text-[1.05rem] text-ink min-w-0 break-words hyphens-auto">
+      <figcaption className="pt-2.5 pb-1 px-0.5 font-display text-[1.0625rem] text-ink min-w-0 break-words hyphens-auto">
         {title}
       </figcaption>
     </figure>

@@ -223,7 +223,7 @@ export default function Gallery() {
               type="button"
               aria-pressed={filter === cat.id}
               onClick={() => setFilter(cat.id)}
-              className={`tag font-display text-[1.05rem] px-3.5 py-2 ${
+              className={`tag font-display text-[1.0625rem] px-3.5 py-2 ${
                 filter === cat.id ? 'bg-fire text-white' : 'tag-white'
               }`}
             >
@@ -250,7 +250,7 @@ export default function Gallery() {
                   onDragStart={(e) => e.preventDefault()}
                 />
                 <span className="flex items-baseline justify-between gap-3 pt-2.5 pb-1 px-0.5">
-                  <span className="font-display text-[1.1rem] text-ink truncate">{image.title}</span>
+                  <span className="font-display text-[1.0625rem] text-ink truncate">{image.title}</span>
                   <span className="shrink-0 text-[0.8125rem] text-ink-3 truncate max-w-[50%]">{getCategoryLabel(image.category)}</span>
                 </span>
               </button>
@@ -282,7 +282,7 @@ export default function Gallery() {
               />
             </div>
             <div className="w-full md:w-80 p-6 md:p-8 overflow-y-auto">
-              <h2 className="font-display text-ink text-[1.9rem] pr-10">{selectedImage.title}</h2>
+              <h2 className="font-display text-ink text-[2rem] pr-10">{selectedImage.title}</h2>
               <p className="mt-3 label text-ink-2">{getCategoryLabel(selectedImage.category)}</p>
               {selectedImage.description && <p className="mt-4 text-ink-2 leading-relaxed">{selectedImage.description}</p>}
             </div>

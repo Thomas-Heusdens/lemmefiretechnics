@@ -31,8 +31,8 @@ export default function FormationsList({ category }: FormationsListProps) {
     <Page>
       <SEO title={t(`seo.formations_list.${seoKey}.title`)} description={t(`seo.formations_list.${seoKey}.description`)} />
       <div className={WRAP}>
-        <Link to={to('/')} className="inline-flex items-center gap-2 font-display text-[1.05rem] text-ink-2 hover:text-ink">
-          <ArrowLeft className="w-4 h-4" strokeWidth={2.75} aria-hidden="true" />
+        <Link to={to('/')} className="inline-flex items-center gap-2 font-display text-[1.0625rem] text-ink-2 hover:text-ink">
+          <ArrowLeft className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
           {t('formations_list.back_home')}
         </Link>
 
@@ -85,7 +85,7 @@ export default function FormationsList({ category }: FormationsListProps) {
                               to={to(`/formation/${formation.slug}/level/${level.display_order}`)}
                               className={`tag ${toneClass[tone]} flex flex-col rounded-xl px-4 py-3 max-w-[19rem]`}
                             >
-                              <span className="font-display text-[1.1rem]">{localized(level, 'name', lang)}</span>
+                              <span className="font-display text-[1.0625rem]">{localized(level, 'name', lang)}</span>
                               <span className="mt-1 text-[0.8125rem] tnum opacity-90">{localized(level, 'duration', lang)}</span>
                             </Link>
                           </li>
@@ -99,7 +99,7 @@ export default function FormationsList({ category }: FormationsListProps) {
                         onClick={() => setIsModalOpen(true)}
                         className="mt-7 flex items-start gap-3 rounded-2xl bg-board px-4 py-3.5 text-left group hover:bg-board-deep transition-colors"
                       >
-                        <BadgeCheck className="w-6 h-6 shrink-0 text-ink" strokeWidth={2} aria-hidden="true" />
+                        <BadgeCheck className="w-6 h-6 shrink-0 text-ink" strokeWidth={2.5} aria-hidden="true" />
                         <span>
                           <span className="block label mb-0.5 text-ink-2">{t('formations_list.brevet_required')}</span>
                           <span className="block font-semibold text-ink underline decoration-2 underline-offset-[0.2em] group-hover:text-fire">

@@ -13,8 +13,8 @@ export default function Footer() {
 
   // Footer links are real <Link>s so crawlers can follow them; scroll to top like before.
   const scrollTop = () => window.scrollTo(0, 0);
-  const linkCls = 'font-display text-[1.05rem] text-white/75 hover:text-white underline-offset-[0.22em] hover:underline';
-  const heading = 'font-display text-[1.15rem] text-tag-yellow mb-4';
+  const linkCls = 'font-display text-[1.0625rem] text-white/75 hover:text-white underline-offset-[0.22em] hover:underline';
+  const heading = 'font-display text-[1.25rem] text-tag-yellow mb-4';
 
   return (
     <footer className="bg-ink text-white rounded-t-[1.75rem] sm:rounded-t-[2.5rem]">
@@ -32,12 +32,12 @@ export default function Footer() {
               />
               <span className="font-display text-white text-[1.5rem] leading-none">Lemme Fire Technics</span>
             </div>
-            <p className="text-white/70 text-[0.95rem] leading-relaxed max-w-[34ch]">{t('footer.description')}</p>
+            <p className="text-white/70 text-[0.9375rem] leading-relaxed max-w-[34ch]">{t('footer.description')}</p>
           </div>
 
           <div>
             <h3 className={heading}>{t('footer.quick_links')}</h3>
-            <ul className="space-y-2.5 text-[0.95rem]">
+            <ul className="space-y-2.5 text-[0.9375rem]">
               <li>
                 <Link to={to('/')} onClick={scrollTop} className={linkCls}>
                   {t('nav.home')}
@@ -70,9 +70,9 @@ export default function Footer() {
             <h3 className={heading}>{t('contact.title_end')}</h3>
             <a
               href="mailto:david.leemans@fire.brussels"
-              className="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-white underline decoration-2 decoration-white/40 hover:text-tag-yellow break-all"
+              className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-white underline decoration-2 decoration-white/40 hover:text-tag-yellow break-all"
             >
-              <Mail className="w-4 h-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+              <Mail className="w-4 h-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               david.leemans@fire.brussels
             </a>
           </div>
@@ -86,7 +86,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="btn min-h-[2.75rem] px-4 text-base bg-white/10 text-white hover:bg-white hover:text-ink"
               >
-                <Instagram className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                <Instagram className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
                 Instagram
               </a>
               <a
@@ -95,7 +95,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="btn min-h-[2.75rem] px-4 text-base bg-white/10 text-white hover:bg-white hover:text-ink"
               >
-                <Youtube className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                <Youtube className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
                 YouTube
               </a>
             </div>

@@ -132,7 +132,7 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
                       href="mailto:david.leemans@fire.brussels"
                       className="flex items-center gap-2.5 text-[1.0625rem] sm:text-lg font-semibold text-white underline decoration-2 decoration-white/40 hover:decoration-tag-yellow hover:text-tag-yellow [overflow-wrap:anywhere]"
                     >
-                      <Mail className="hidden sm:block w-5 h-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                      <Mail className="hidden sm:block w-5 h-5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                       david.leemans@fire.brussels
                     </a>
                   </dd>
@@ -140,7 +140,7 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
                 <div className="rounded-2xl bg-white/[0.08] px-5 py-4">
                   <dt className="label text-white/70 mb-1.5">{t('contact.location_label')}</dt>
                   <dd className="flex items-center gap-2.5 text-lg text-white">
-                    <MapPin className="hidden sm:block w-5 h-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                    <MapPin className="hidden sm:block w-5 h-5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                     {t('contact.location_value')}
                   </dd>
                 </div>
@@ -273,13 +273,13 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
 
               <div aria-live="polite">
                 {submitStatus === 'success' && (
-                  <p className="flex items-start gap-3 rounded-2xl bg-tag-green/10 px-4 py-3 text-[0.95rem] font-medium text-[#0F5A2E]">
+                  <p className="flex items-start gap-3 rounded-2xl bg-tag-green/10 px-4 py-3 text-[0.9375rem] font-medium text-[#0F5A2E]">
                     <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                     {t('contact.success_msg')}
                   </p>
                 )}
                 {submitStatus === 'error' && (
-                  <p role="alert" className="flex items-start gap-3 rounded-2xl bg-fire/10 px-4 py-3 text-[0.95rem] font-medium text-fire-dark">
+                  <p role="alert" className="flex items-start gap-3 rounded-2xl bg-fire/10 px-4 py-3 text-[0.9375rem] font-medium text-fire-dark">
                     <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                     {t('contact.error_msg')}
                   </p>
@@ -302,7 +302,7 @@ const Contact = forwardRef<HTMLDivElement>((_, ref) => {
                 ) : (
                   <>
                     <span>{t('contact.send_btn')}</span>
-                    <Send className="w-5 h-5" strokeWidth={2.25} aria-hidden="true" />
+                    <Send className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
                   </>
                 )}
               </button>

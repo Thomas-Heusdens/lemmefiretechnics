@@ -69,9 +69,9 @@ export default function CookieConsent() {
       role="dialog"
       aria-labelledby="cookie-title"
       data-nosnippet
-      className="fixed z-[60] bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:bottom-4 sm:max-w-md bg-white rounded-[1.5rem] shadow-[0_2px_6px_rgba(0,0,0,0.12),0_24px_50px_-18px_rgba(0,0,0,0.5)] p-5 sm:p-6 text-[0.95rem] text-ink-2 max-h-[85vh] overflow-y-auto"
+      className="fixed z-[60] bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:bottom-4 sm:max-w-md bg-white rounded-[1.5rem] shadow-[0_2px_6px_rgba(0,0,0,0.12),0_24px_50px_-18px_rgba(0,0,0,0.5)] p-5 sm:p-6 text-[0.9375rem] text-ink-2 max-h-[85vh] overflow-y-auto"
     >
-      <h2 id="cookie-title" className="font-display text-ink text-[1.6rem] mb-2">
+      <h2 id="cookie-title" className="font-display text-ink text-[1.5rem] mb-2">
         {t('cookies.title')}
       </h2>
       <p className="leading-relaxed">{t('cookies.text')}</p>

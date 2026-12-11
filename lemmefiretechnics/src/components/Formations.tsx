@@ -88,8 +88,8 @@ const Formations = forwardRef<HTMLDivElement>((_props, ref) => {
                             className={`tag ${tagClass} group flex items-center justify-between gap-4 rounded-2xl px-5 py-4`}
                           >
                             <span>
-                              <span className="block font-display text-[1.4rem]">{localized(f, 'name', lang)}</span>
-                              <span className="mt-1 block text-[0.875rem] tnum opacity-85">
+                              <span className="block font-display text-[1.5rem]">{localized(f, 'name', lang)}</span>
+                              <span className="mt-1 block text-[0.8125rem] tnum opacity-85">
                                 {t('board.levels', { count: getFormationDetail(f.slug).levels.length })}
                               </span>
                             </span>

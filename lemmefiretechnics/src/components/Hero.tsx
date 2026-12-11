@@ -6,7 +6,7 @@ import { useLocale } from '../lib/locale';
 import { responsiveImage } from '../lib/images';
 import BrevetsModal from './BrevetsModal';
 import Marker from './board/Marker';
-import { Magnets, WRAP, Underlined } from './board/board';
+import { WRAP, Underlined } from './board/board';
 
 // First view of the home page: the top of the duty board. Headline and the contact action on the
 // left; David's photo pinned on the right with his crew tag.
@@ -17,9 +17,9 @@ export default function Hero() {
 
   return (
     <section className="relative pt-24 md:pt-32">
-      <div className={`${WRAP} grid lg:grid-cols-12 gap-x-12 gap-y-10 pb-14 md:pb-20`}>
+      <div className={`${WRAP} grid lg:grid-cols-12 lg:items-center gap-x-12 gap-y-10 pb-14 md:pb-20`}>
         {/* LEFT: the offer */}
-        <div className="lg:col-span-7 lg:pt-6">
+        <div className="lg:col-span-7">
           <h1 className="font-display text-ink text-[clamp(2.9rem,7.4vw,5.9rem)]">
             <span className="block">{t('hero.title_start')}</span>{' '}
             <Underlined text={t('hero.title_end')} width={5} />
@@ -39,7 +39,7 @@ export default function Hero() {
             </Link>
           </div>
 
-          <p className="mt-4 ml-2 flex items-start gap-2 text-fire font-display text-[1.35rem] leading-tight -rotate-1 origin-left">
+          <p className="mt-4 ml-2 flex items-start gap-2 text-fire font-display text-[1.5rem] leading-tight">
             <Marker shape="arrow" width={3} className="w-12 h-8 shrink-0 -mt-1" />
             <span className="pt-2">{t('hero.note')}</span>
           </p>
@@ -48,8 +48,7 @@ export default function Hero() {
         {/* RIGHT: pinned photo and crew tag */}
         <div className="lg:col-span-5">
           <div className="relative mx-auto max-w-[26rem] lg:max-w-none">
-            <figure className="print relative rotate-[0.6deg]">
-              <Magnets />
+            <figure className="panel relative bg-ink">
               <img
                 {...responsiveImage('/david/david_main.jpeg', '(min-width: 1024px) 34vw, (min-width: 480px) 26rem, 92vw')}
                 {...{ fetchpriority: 'high' }}
@@ -63,19 +62,19 @@ export default function Hero() {
             </figure>
 
             {/* Crew tag */}
-            <div className="tag tag-white !rounded-[1.35rem] relative -mt-14 ml-4 mr-6 sm:-ml-6 sm:mr-10 -rotate-[0.8deg] p-4 sm:p-5">
-              <p className="font-display text-[1.9rem]">David Leemans</p>
-              <p className="mt-1.5 text-[0.95rem] leading-snug text-ink-2">{t('hero.badge')}</p>
+            <div className="panel panel-white !rounded-[1.25rem] relative -mt-14 ml-4 mr-6 sm:-ml-6 sm:mr-10 p-4 sm:p-5">
+              <p className="font-display text-[2rem]">David Leemans</p>
+              <p className="mt-1.5 text-[0.9375rem] leading-snug text-ink-2">{t('hero.badge')}</p>
               <dl className="mt-4 grid grid-cols-3 gap-2">
-                <div className="flex flex-col-reverse rounded-xl bg-board px-3 py-2.5">
+                <div className="flex flex-col-reverse justify-between gap-1 rounded-xl bg-board px-3 py-2.5">
                   <dt className="text-[0.8125rem] text-ink-2">{t('hero.stat_experience')}</dt>
                   <dd className="font-display tnum text-[2rem]">20+</dd>
                 </div>
-                <div className="flex flex-col-reverse rounded-xl bg-board px-3 py-2.5">
+                <div className="flex flex-col-reverse justify-between gap-1 rounded-xl bg-board px-3 py-2.5">
                   <dt className="text-[0.8125rem] text-ink-2">{t('hero.stat_students')}</dt>
                   <dd className="font-display tnum text-[2rem]">500+</dd>
                 </div>
-                <div className="flex flex-col-reverse rounded-xl bg-board px-3 py-2.5">
+                <div className="flex flex-col-reverse justify-between gap-1 rounded-xl bg-board px-3 py-2.5">
                   <dt className="text-[0.8125rem]">
                     <button
                       type="button"

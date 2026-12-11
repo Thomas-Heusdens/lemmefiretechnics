@@ -154,13 +154,13 @@ export default function LevelDetail({
       )}
       <div className={WRAP}>
         {backTo ? (
-          <Link to={backTo} className="inline-flex items-center gap-2 font-display text-[1.05rem] text-ink-2 hover:text-ink">
-            <ArrowLeft className="w-4 h-4" strokeWidth={2.75} aria-hidden="true" />
+          <Link to={backTo} className="inline-flex items-center gap-2 font-display text-[1.0625rem] text-ink-2 hover:text-ink">
+            <ArrowLeft className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
             {formationName}
           </Link>
         ) : (
-          <button type="button" onClick={onClose} className="inline-flex items-center gap-2 font-display text-[1.05rem] text-ink-2 hover:text-ink">
-            <ArrowLeft className="w-4 h-4" strokeWidth={2.75} aria-hidden="true" />
+          <button type="button" onClick={onClose} className="inline-flex items-center gap-2 font-display text-[1.0625rem] text-ink-2 hover:text-ink">
+            <ArrowLeft className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
             {formationName}
           </button>
         )}
@@ -171,11 +171,11 @@ export default function LevelDetail({
             <h1 className="font-display text-ink text-[clamp(2.5rem,5.8vw,4.5rem)]">{getContent('h1') || title}</h1>
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
               {level && (
-                <span className={`tag ${toneClass[tone]} font-display text-[1rem] rounded-full px-4 py-1.5`}>
+                <span className={`tag ${toneClass[tone]} font-display text-[0.9375rem] rounded-full px-4 py-1.5`}>
                   {t('level_detail.module')} <span className="tnum">{level}</span>
                 </span>
               )}
-              <span className="tag tag-white inline-flex items-center gap-1.5 font-display text-[1rem] rounded-full px-4 py-1.5">
+              <span className="tag tag-white inline-flex items-center gap-1.5 font-display text-[0.9375rem] rounded-full px-4 py-1.5">
                 <ShieldCheck className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
                 {t('level_detail.certified_badge')}
               </span>
@@ -185,17 +185,17 @@ export default function LevelDetail({
             <dl className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-3">
               <div className="rounded-2xl bg-white px-4 py-4 sm:px-5">
                 <dt className="label text-ink-2 mb-1">{t('level_detail.duration')}</dt>
-                <dd className="font-display tnum text-[1.6rem] md:text-[2rem] text-ink">{duration}</dd>
+                <dd className="font-display tnum text-[1.5rem] md:text-[2rem] text-ink">{duration}</dd>
               </div>
               <div className="rounded-2xl bg-white px-4 py-4 sm:px-5">
                 <dt className="label text-ink-2 mb-1">{t('level_detail.frequency')}</dt>
-                <dd className="font-display tnum text-[1.6rem] md:text-[2rem] text-ink">
+                <dd className="font-display tnum text-[1.5rem] md:text-[2rem] text-ink">
                   {sessionsPerWeek ? `${sessionsPerWeek} ${t('level_detail.sessions_week')}` : '—'}
                 </dd>
               </div>
               <div className={`rounded-2xl px-4 py-4 sm:px-5 ${tone === 'ink' ? 'bg-ink text-white' : tone === 'green' ? 'bg-tag-green text-white' : 'bg-tag-yellow text-ink'}`}>
                 <dt className="label mb-1 opacity-80">{t('level_detail.certified')}</dt>
-                <dd className="font-display text-[1.6rem] md:text-[2rem]">{t('common.yes')}</dd>
+                <dd className="font-display text-[1.5rem] md:text-[2rem]">{t('common.yes')}</dd>
               </div>
             </dl>
 
@@ -261,7 +261,7 @@ export default function LevelDetail({
                   {competencies.map((item: string, i: number) => (
                     <li key={i} className="flex items-start gap-3.5 rounded-xl px-3 py-3 text-[1.0625rem] text-ink">
                       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-tag-green text-white" aria-hidden="true">
-                        <Check className="h-4 w-4" strokeWidth={3} />
+                        <Check className="h-4 w-4" strokeWidth={2.5} />
                       </span>
                       {item}
                     </li>
@@ -315,7 +315,7 @@ export default function LevelDetail({
           {goals && (
             <aside className="lg:col-span-5">
               <div className="panel panel-yellow px-7 py-8 lg:sticky lg:top-28">
-                <h2 className="font-display text-[1.6rem] text-ink">{t('level_detail.goals_title')}</h2>
+                <h2 className="font-display text-[1.5rem] text-ink">{t('level_detail.goals_title')}</h2>
                 <p className="mt-3 leading-relaxed text-ink-2">{goals}</p>
               </div>
             </aside>
